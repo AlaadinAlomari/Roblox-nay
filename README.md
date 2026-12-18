@@ -48,7 +48,7 @@ It also uses two extra hand-built outfits (`characters/cherry_nohat`, `character
 3. Make the video folder and copy the plan in:
    `python make_video.py new cherry_on_top --script ../Roblox-nay/videos/cherry_on_top/script.txt`, then copy
    `plan.json` into `bounce/clips/cherry_on_top/`.
-4. `python make_video.py voice cherry_on_top --target 60` (Kokoro Bella), then `python make_video.py check cherry_on_top`
+4. Set `"speed": 1.2` in `settings.json` (this video used Bella at 1.2 so 255 words fit in 60 s), run `python make_video.py voice cherry_on_top --target 60`, then `python make_video.py check cherry_on_top`
    (should say 0 problems), then `python make_video.py final cherry_on_top`.
 
 The video ends up at `bounce/clips/cherry_on_top/out.mp4` (1080x1920).
