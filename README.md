@@ -31,3 +31,24 @@ Kokoro **Bella** (`af_bella`), soft and natural, at speed 0.95. In `town-story-e
 ```
 
 Install it once with `python setup_check.py --kokoro`.
+
+## Video: "Cherry on Top" (60 s)
+
+Everything for it is in `videos/cherry_on_top/` (script, `plan.json` staging, word timings).
+It also uses two extra hand-built outfits (`characters/cherry_nohat`, `characters/jax_cherry`) and a new prop
+(the flying whipped-cream hat) added to the engine by `engine-changes/town-story-engine.patch`.
+
+### Make the full-HD version on your own computer
+
+1. Copy each character in `characters/` into `town-story-engine`:
+   `characters/<name>/assets/` → `assets/avatars_classic/<name>/` and `characters/<name>/<name>.json` →
+   `avatars_classic/<name>.json` (for `cherry`, `cherry_nohat` and `jax_cherry`).
+2. In the `town-story-engine` folder, apply the engine change: `git apply ../Roblox-nay/engine-changes/town-story-engine.patch`
+   (or ask Claude to do it).
+3. Make the video folder and copy the plan in:
+   `python make_video.py new cherry_on_top --script ../Roblox-nay/videos/cherry_on_top/script.txt`, then copy
+   `plan.json` into `bounce/clips/cherry_on_top/`.
+4. `python make_video.py voice cherry_on_top --target 60` (Kokoro Bella), then `python make_video.py check cherry_on_top`
+   (should say 0 problems), then `python make_video.py final cherry_on_top`.
+
+The video ends up at `bounce/clips/cherry_on_top/out.mp4` (1080x1920).

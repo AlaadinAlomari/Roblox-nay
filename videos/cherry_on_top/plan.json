@@ -1,0 +1,1848 @@
+{
+ "cast": {
+  "me": "cherry",
+  "me_bare": "cherry_nohat",
+  "boss": "jax_cherry",
+  "jax": "jax",
+  "mom": "mom",
+  "teacher": "rosa",
+  "mayor": "mayor",
+  "kid1": "theo",
+  "kid2": "ben",
+  "kid3": "milo",
+  "nora": "nora",
+  "kai": "kai",
+  "lily": "lily",
+  "lunchlady": "lunchlady"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "text": "In this town, disobey the cherry on top and you sink forever.",
+   "set": "school_hall",
+   "place": {
+    "boss": [
+     -7,
+     0,
+     -90
+    ],
+    "kid1": [
+     -2,
+     0.5,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "kid1",
+     "do": "run",
+     "to": [
+      9,
+      0.5
+     ],
+     "at": 0,
+     "plow": true
+    },
+    {
+     "who": "kid1",
+     "do": "face",
+     "face": "scream",
+     "at": 0
+    },
+    {
+     "who": "kid1",
+     "do": "sink",
+     "to": 1.6,
+     "slam": true,
+     "at": "w3"
+    },
+    {
+     "who": "boss",
+     "do": "point",
+     "xy": [
+      4,
+      0.5
+     ],
+     "face": "evil",
+     "at": "w2"
+    },
+    {
+     "who": "kid1",
+     "do": "sink",
+     "to": 5.6,
+     "slam": true,
+     "dur": 0.5,
+     "at": "w10"
+    }
+   ],
+   "followers": [
+    {
+     "leader": "boss",
+     "n": 9,
+     "cols": 3,
+     "gap": 4.3,
+     "back": 3.6,
+     "row": 3.2
+    }
+   ],
+   "life": [
+    0,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kid1",
+     "size": "medium",
+     "az": -35,
+     "follow": true,
+     "amount": 0.45
+    },
+    {
+     "at": "w5",
+     "on": [
+      "boss",
+      "kid1"
+     ],
+     "size": "wide",
+     "az": 0
+    },
+    {
+     "at": "w10-0.15",
+     "on": "kid1",
+     "size": "wide",
+     "az": 20,
+     "kick": "w10"
+    }
+   ]
+  },
+  {
+   "text": "Whoever wears the cherry is everybody's boss.",
+   "set": "school_hall",
+   "place": {
+    "boss": [
+     -9,
+     0,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "boss",
+     "do": "walk",
+     "to": [
+      3,
+      0
+     ],
+     "at": 0
+    },
+    {
+     "who": "boss",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    }
+   ],
+   "followers": [
+    {
+     "leader": "boss",
+     "n": 12,
+     "cols": 3,
+     "gap": 4.3,
+     "back": 3.6,
+     "row": 3.2
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Say no, and the floor swallows you.",
+   "set": "school_hall",
+   "place": {
+    "kid3": [
+     2,
+     0.5,
+     15
+    ],
+    "boss": [
+     -3.5,
+     -0.5,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "kid3",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "angry",
+     "at": 0
+    },
+    {
+     "who": "boss",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "kid3",
+     "do": "face",
+     "face": "scream",
+     "at": "w4-0.2"
+    },
+    {
+     "who": "kid3",
+     "do": "sink",
+     "to": 5.6,
+     "slam": true,
+     "dur": 0.5,
+     "at": "w4"
+    }
+   ],
+   "life": [
+    0,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kid3",
+     "size": "medium",
+     "az": 10
+    },
+    {
+     "at": "w4-0.3",
+     "on": "kid3",
+     "size": "wide",
+     "az": -15,
+     "height": "ground",
+     "kick": "w4"
+    }
+   ]
+  },
+  {
+   "text": "One kid wouldn't share his pizza. Knee deep, right in the cafeteria.",
+   "set": "cafeteria",
+   "place": {
+    "kid2": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kid2",
+     "do": "hold",
+     "item": "pizza_slice",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "kid2",
+     "do": "sink",
+     "to": 1.4,
+     "slam": true,
+     "at": "w6"
+    },
+    {
+     "who": "kid2",
+     "do": "face",
+     "face": "shock",
+     "at": "w6"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "One teacher gave too much homework. Now she teaches from a hole.",
+   "set": "school_hall",
+   "place": {
+    "teacher": [
+     0,
+     -0.5,
+     0
+    ],
+    "lily": [
+     4.5,
+     2,
+     -110
+    ]
+   },
+   "do": [
+    {
+     "who": "teacher",
+     "do": "give",
+     "to": "lily",
+     "item": "homework",
+     "at": "w2",
+     "until": "w5"
+    },
+    {
+     "who": "teacher",
+     "do": "sink",
+     "to": 2.4,
+     "slam": true,
+     "at": "w6"
+    },
+    {
+     "who": "teacher",
+     "do": "point",
+     "xy": [
+      0,
+      8
+     ],
+     "face": "sad",
+     "at": "w8"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "teacher",
+     "size": "medium",
+     "az": -20,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "teacher",
+     "size": "wide",
+     "az": -20,
+     "height": "ground",
+     "kick": "w6",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Even the mayor said no once. Now he's just a hat on the sidewalk.",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "angry",
+     "at": 0
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "shock",
+     "at": "w6-0.2"
+    },
+    {
+     "who": "mayor",
+     "do": "sink",
+     "to": 4.6,
+     "slam": true,
+     "dur": 0.45,
+     "at": "w6"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "medium",
+     "az": 20
+    },
+    {
+     "at": "w6+0.25",
+     "on": "mayor",
+     "size": "close",
+     "az": -25,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "There's only one cherry, and every spring it lands on someone new.",
+   "set": "park",
+   "place": {
+    "nora": [
+     -3.5,
+     -1,
+     0
+    ],
+    "kai": [
+     3.5,
+     -1,
+     0
+    ],
+    "lily": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w8"
+    },
+    {
+     "who": "kai",
+     "do": "hop",
+     "at": "w9"
+    },
+    {
+     "who": "lily",
+     "do": "wave",
+     "at": "w10"
+    }
+   ],
+   "signs": [
+    {
+     "text": "ONLY 1 CHERRY",
+     "pos": [
+      0,
+      -1,
+      8.2
+     ],
+     "show": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lily",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w7",
+     "on": [
+      "nora",
+      "kai",
+      "lily"
+     ],
+     "size": "wide",
+     "az": 0
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "This spring, it landed on me.",
+   "set": "park",
+   "place": {
+    "me_bare": [
+     0,
+     0.5,
+     0
+    ],
+    "me": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "me_bare",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    },
+    {
+     "who": "me_bare",
+     "do": "hide",
+     "at": "w3"
+    },
+    {
+     "who": "me",
+     "do": "show",
+     "at": "w3"
+    },
+    {
+     "who": "me",
+     "do": "cure",
+     "at": "w3"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "blushing",
+     "at": "w5"
+    }
+   ],
+   "contacts": [
+    [
+     "me",
+     "me_bare",
+     0,
+     "end"
+    ]
+   ],
+   "not_shown": {
+    "landed": "the cherry hat appears on her head with a sparkle"
+   }
+  },
+  {
+   "text": "Problem is, I'm way too shy to boss anyone around. I can't even ask for extra ketchup.",
+   "set": "cafeteria",
+   "place": {
+    "me": [
+     1,
+     0.5,
+     0
+    ],
+    "lunchlady": [
+     -5,
+     -1,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "tray",
+     "at": 0,
+     "until": "w9"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "blushing",
+     "at": "w4"
+    },
+    {
+     "who": "lunchlady",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "cover",
+     "face": "sad",
+     "at": "w10"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 10
+    },
+    {
+     "at": "w4",
+     "on": "me",
+     "size": "close",
+     "az": -10
+    },
+    {
+     "at": "w10",
+     "on": "me",
+     "size": "medium",
+     "az": 15
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "The only thing I'm good at is kicking a ball.",
+   "set": "park",
+   "place": {
+    "me": [
+     -1,
+     0.5,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "hop",
+     "at": "w7"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "joy",
+     "at": "w7"
+    }
+   ],
+   "props": [
+    {
+     "prop": "soccer_ball",
+     "name": "ball",
+     "pos": [
+      0.6,
+      1.4,
+      0
+     ],
+     "path": [
+      [
+       0,
+       0.6,
+       1.4,
+       0,
+       0
+      ],
+      [
+       "w7",
+       0.6,
+       1.4,
+       0,
+       0
+      ],
+      [
+       "w7+0.5",
+       9,
+       -6,
+       200,
+       4.5
+      ],
+      [
+       "w7+1.0",
+       18,
+       -14,
+       400,
+       1
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 20
+    },
+    {
+     "at": "w6",
+     "on": [
+      "me",
+      "prop:ball"
+     ],
+     "size": "wide",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Fun fact nobody remembers: if the cherry falls, whoever catches it is the new boss.",
+   "set": "school_hall",
+   "place": {
+    "nora": [
+     -2.8,
+     0.5,
+     20
+    ],
+    "kai": [
+     2.8,
+     0.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "jump",
+     "at": "w9"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "joy",
+     "at": "w9"
+    },
+    {
+     "who": "nora",
+     "do": "point",
+     "xy": [
+      2.8,
+      0.5
+     ],
+     "face": "shock",
+     "at": "w12"
+    }
+   ],
+   "signs": [
+    {
+     "text": "FUN FACT",
+     "pos": [
+      0,
+      0,
+      8.2
+     ],
+     "show": 0,
+     "hide": "w4"
+    },
+    {
+     "text": "CATCH IT = BOSS",
+     "pos": [
+      0,
+      0,
+      8.2
+     ],
+     "show": "w8"
+    }
+   ],
+   "not_shown": {
+    "falls": "the sign explains the rule about the cherry falling"
+   },
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Jax remembered. He tripped me in the hallway,",
+   "set": "school_hall",
+   "place": {
+    "jax": [
+     -4,
+     -5,
+     -20
+    ],
+    "me": [
+     7,
+     0.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "evil",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "walk",
+     "to": [
+      1,
+      0.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "fall",
+     "face": "shock",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": -40,
+     "follow": true
+    },
+    {
+     "at": "w3-0.35",
+     "on": "me",
+     "size": "wide",
+     "az": -50,
+     "height": "ground",
+     "kick": "w3"
+    }
+   ],
+   "life": [
+    0,
+    1
+   ]
+  },
+  {
+   "text": "and my cherry landed right on his head.",
+   "set": "school_hall",
+   "place": {
+    "me_bare": [
+     -3.5,
+     1,
+     0
+    ],
+    "jax": [
+     2,
+     -1.5,
+     -15
+    ],
+    "boss": [
+     2,
+     -1.5,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "me_bare",
+     "do": "lie",
+     "x": -3.5,
+     "y": 1,
+     "yaw": 90,
+     "face": "dizzy",
+     "at": 0
+    },
+    {
+     "who": "boss",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "jax",
+     "do": "hide",
+     "at": "w3"
+    },
+    {
+     "who": "boss",
+     "do": "show",
+     "at": "w3"
+    },
+    {
+     "who": "boss",
+     "do": "cure",
+     "at": "w3"
+    },
+    {
+     "who": "boss",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "evil",
+     "at": "w3"
+    }
+   ],
+   "contacts": [
+    [
+     "jax",
+     "boss",
+     0,
+     "end"
+    ]
+   ],
+   "not_shown": {
+    "landed": "the hat appears on Jax's head with a sparkle"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "boss",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "boss",
+     "size": "close",
+     "az": 10,
+     "punch": "w3"
+    }
+   ]
+  },
+  {
+   "text": "By lunch, the whole school was following him. Every single one of them.",
+   "set": "cafeteria",
+   "place": {
+    "boss": [
+     -11,
+     1,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "boss",
+     "do": "walk",
+     "to": [
+      6,
+      1
+     ],
+     "at": 0
+    },
+    {
+     "who": "boss",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    }
+   ],
+   "followers": [
+    {
+     "leader": "boss",
+     "n": 12,
+     "cols": 3,
+     "gap": 4.3,
+     "back": 3.6,
+     "row": 3.2
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "boss",
+     "size": "medium",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": "boss",
+     "size": "wide",
+     "az": 30,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "Carry my tray. Do my homework. Give me your pizza.",
+   "set": "cafeteria",
+   "place": {
+    "boss": [
+     -6,
+     0,
+     -35
+    ],
+    "kid1": [
+     0,
+     1,
+     0
+    ],
+    "kid3": [
+     3.5,
+     -1,
+     10
+    ],
+    "kid2": [
+     -3,
+     0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "boss",
+     "do": "point",
+     "xy": [
+      -1,
+      1.5
+     ],
+     "face": "evil",
+     "at": 0
+    },
+    {
+     "who": "kid1",
+     "do": "hold",
+     "item": "tray",
+     "at": 0
+    },
+    {
+     "who": "kid1",
+     "do": "carry",
+     "to": [
+      1.5,
+      5
+     ],
+     "at": "w0+0.2"
+    },
+    {
+     "who": "kid3",
+     "do": "hold",
+     "item": "homework",
+     "face": "sad",
+     "at": "w3"
+    },
+    {
+     "who": "kid2",
+     "do": "give",
+     "to": "boss",
+     "item": "pizza_slice",
+     "at": "w6"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "boss",
+     "size": "medium",
+     "az": 10
+    },
+    {
+     "at": "w2",
+     "on": [
+      "kid1",
+      "kid3"
+     ],
+     "size": "wide",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "kid2",
+     "size": "medium",
+     "az": 35
+    }
+   ],
+   "contacts": [
+    [
+     "kid2",
+     "boss",
+     "w6-0.5",
+     "end"
+    ]
+   ]
+  },
+  {
+   "text": "Then he came to my house and pointed at my mom.",
+   "set": "driveway",
+   "place": {
+    "boss": [
+     6,
+     7,
+     140
+    ],
+    "mom": [
+     -2,
+     0,
+     10
+    ],
+    "me_bare": [
+     -5.5,
+     2.5,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "boss",
+     "do": "walk",
+     "to": [
+      2.5,
+      2
+     ],
+     "at": 0
+    },
+    {
+     "who": "boss",
+     "do": "point",
+     "xy": [
+      -2,
+      0
+     ],
+     "face": "evil",
+     "at": "w7"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "shock",
+     "at": "w9"
+    },
+    {
+     "who": "me_bare",
+     "do": "face",
+     "face": "worried",
+     "at": "w8"
+    }
+   ],
+   "life": [
+    1,
+    0
+   ]
+  },
+  {
+   "text": "Wash my bike, he said. Mom said no. Jax just smiled.",
+   "set": "driveway",
+   "place": {
+    "boss": [
+     2.5,
+     1.5,
+     30
+    ],
+    "mom": [
+     -2,
+     0,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "boss",
+     "do": "point",
+     "xy": [
+      5,
+      -2.5
+     ],
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "angry",
+     "at": "w6"
+    },
+    {
+     "who": "boss",
+     "do": "face",
+     "face": "evil",
+     "at": "w8"
+    }
+   ],
+   "props": [
+    {
+     "prop": "bike",
+     "name": "bike",
+     "pos": [
+      5.5,
+      -2.5,
+      0
+     ],
+     "yaw": 90
+    }
+   ]
+  },
+  {
+   "text": "And she started to sink. Knees. Waist. Chest.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     -1,
+     0,
+     0
+    ],
+    "boss": [
+     3.5,
+     1.5,
+     -20
+    ],
+    "me_bare": [
+     -5.5,
+     2,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "terror",
+     "at": "w2"
+    },
+    {
+     "who": "mom",
+     "do": "sink",
+     "to": 0.8,
+     "slam": true,
+     "at": "w2"
+    },
+    {
+     "who": "mom",
+     "do": "sink",
+     "to": 1.4,
+     "at": "w5"
+    },
+    {
+     "who": "mom",
+     "do": "sink",
+     "to": 2.3,
+     "at": "w6"
+    },
+    {
+     "who": "mom",
+     "do": "sink",
+     "to": 3.3,
+     "at": "w7"
+    },
+    {
+     "who": "boss",
+     "do": "face",
+     "face": "evil",
+     "at": 0
+    },
+    {
+     "who": "me_bare",
+     "do": "shock",
+     "at": "w5"
+    }
+   ]
+  },
+  {
+   "text": "I couldn't boss anyone around. But I could kick.",
+   "set": "driveway",
+   "place": {
+    "me_bare": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me_bare",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "me_bare",
+     "do": "pose",
+     "pose": "hips",
+     "face": "angry",
+     "at": "w5"
+    }
+   ],
+   "props": [
+    {
+     "prop": "soccer_ball",
+     "name": "ball",
+     "pos": [
+      1.6,
+      1.6,
+      0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me_bare",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "me_bare",
+     "size": "close",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "I grabbed my soccer ball and kicked it as hard as I could.",
+   "set": "driveway",
+   "place": {
+    "me_bare": [
+     -2,
+     1.5,
+     -70
+    ]
+   },
+   "do": [
+    {
+     "who": "me_bare",
+     "do": "face",
+     "face": "angry",
+     "at": 0
+    },
+    {
+     "who": "me_bare",
+     "do": "hop",
+     "at": "w6"
+    }
+   ],
+   "props": [
+    {
+     "prop": "soccer_ball",
+     "name": "soccer ball",
+     "pos": [
+      -0.4,
+      1.6,
+      0
+     ],
+     "path": [
+      [
+       0,
+       -0.4,
+       1.6,
+       0,
+       0
+      ],
+      [
+       "w6",
+       -0.4,
+       1.6,
+       0,
+       0
+      ],
+      [
+       "w6+0.45",
+       9,
+       0.5,
+       300,
+       4.5
+      ],
+      [
+       "w6+0.9",
+       22,
+       -2,
+       600,
+       5
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me_bare",
+      "prop:soccer ball"
+     ],
+     "size": "medium",
+     "az": 50
+    },
+    {
+     "at": "w6-0.1",
+     "on": "me_bare",
+     "size": "wide",
+     "az": 60,
+     "height": "ground"
+    }
+   ]
+  },
+  {
+   "text": "It smacked Jax right on the head.",
+   "set": "driveway",
+   "place": {
+    "boss": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "boss",
+     "do": "face",
+     "face": "shock",
+     "at": "w1-0.3"
+    },
+    {
+     "who": "boss",
+     "do": "fall_back",
+     "at": "w1"
+    },
+    {
+     "who": "boss",
+     "do": "sfx",
+     "name": "punch_light",
+     "gain": 0.9,
+     "at": "w1"
+    }
+   ],
+   "props": [
+    {
+     "prop": "soccer_ball",
+     "name": "ball",
+     "pos": [
+      -14,
+      2,
+      4
+     ],
+     "path": [
+      [
+       0,
+       -14,
+       2,
+       0,
+       4
+      ],
+      [
+       "w1",
+       -0.6,
+       0.2,
+       300,
+       5.0
+      ],
+      [
+       "w1+0.5",
+       -4,
+       4,
+       500,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "boss",
+     "size": "wide",
+     "az": 0,
+     "kick": "w1"
+    }
+   ]
+  },
+  {
+   "text": "The cherry shot into the air.",
+   "set": "driveway",
+   "place": {
+    "jax": [
+     0,
+     0,
+     0
+    ],
+    "nora": [
+     -4.5,
+     2.5,
+     20
+    ],
+    "kai": [
+     4.5,
+     2.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "lie",
+     "x": 0,
+     "y": 0,
+     "yaw": 0,
+     "face": "dizzy",
+     "at": 0
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "kai",
+     "do": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "kai",
+     "do": "sfx",
+     "name": "whoosh",
+     "gain": 0.7,
+     "at": "w1"
+    }
+   ],
+   "props": [
+    {
+     "prop": "cherry_hat",
+     "name": "cherry",
+     "pos": [
+      0.3,
+      0.5,
+      6.5
+     ],
+     "path": [
+      [
+       0,
+       0.3,
+       0.5,
+       0,
+       1.5
+      ],
+      [
+       "w4",
+       0.3,
+       0.5,
+       540,
+       8.5
+      ]
+     ],
+     "scale": 1.4
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "nora",
+      "kai",
+      "prop:cherry"
+     ],
+     "size": "wide",
+     "az": 0,
+     "height": "ground"
+    },
+    {
+     "at": "w2",
+     "on": "prop:cherry",
+     "size": "medium",
+     "az": 0,
+     "height": "ground"
+    }
+   ]
+  },
+  {
+   "text": "Everybody jumped for it. Even Jax.",
+   "set": "driveway",
+   "place": {
+    "nora": [
+     -6,
+     0.5,
+     0
+    ],
+    "kai": [
+     6,
+     1,
+     0
+    ],
+    "me_bare": [
+     -1,
+     4,
+     0
+    ],
+    "jax": [
+     2,
+     -1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "jump",
+     "at": "w1"
+    },
+    {
+     "who": "kai",
+     "do": "jump",
+     "at": "w1+0.12"
+    },
+    {
+     "who": "me_bare",
+     "do": "jump",
+     "at": "w1+0.2"
+    },
+    {
+     "who": "jax",
+     "do": "jump",
+     "at": "w5"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "angry",
+     "at": "w4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "cherry_hat",
+     "name": "cherry",
+     "pos": [
+      0,
+      1,
+      11
+     ],
+     "path": [
+      [
+       0,
+       0,
+       1,
+       0,
+       11.5
+      ],
+      [
+       "w5",
+       0,
+       1,
+       180,
+       10.5
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "nora",
+      "kai",
+      "me_bare",
+      "jax"
+     ],
+     "size": "wide",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "I caught it with one hand.",
+   "set": "driveway",
+   "place": {
+    "me_bare": [
+     0,
+     1,
+     0
+    ],
+    "me": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "me_bare",
+     "do": "pose",
+     "pose": "wave",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "me_bare",
+     "do": "hide",
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "show",
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "cure",
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w1"
+    }
+   ],
+   "props": [
+    {
+     "prop": "cherry_hat",
+     "name": "cherry",
+     "pos": [
+      0,
+      1,
+      9
+     ],
+     "hide": "w1",
+     "path": [
+      [
+       0,
+       0.6,
+       1,
+       180,
+       10
+      ],
+      [
+       "w1",
+       0.6,
+       1,
+       270,
+       5.6
+      ]
+     ]
+    }
+   ],
+   "contacts": [
+    [
+     "me",
+     "me_bare",
+     0,
+     "end"
+    ]
+   ]
+  },
+  {
+   "text": "My first order? Everybody pops back up.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     -2,
+     0
+    ],
+    "mom": [
+     -4,
+     1.5,
+     15,
+     3.3
+    ],
+    "kid1": [
+     4,
+     1.5,
+     -15,
+     4.0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "point",
+     "xy": [
+      -4,
+      1.5
+     ],
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "pop",
+     "at": "w4"
+    },
+    {
+     "who": "kid1",
+     "do": "pop",
+     "at": "w4+0.2"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "joy",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w4-0.1",
+     "on": [
+      "mom",
+      "kid1"
+     ],
+     "size": "wide",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "My second order? Jax washes the bike. Forever.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     -4.5,
+     2.5,
+     20
+    ],
+    "jax": [
+     1.5,
+     0.8,
+     -60
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "hips",
+     "face": "smug",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "loop",
+     "kind": "scrub",
+     "at": "w3"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "sob",
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "bike",
+     "name": "bike",
+     "pos": [
+      3.2,
+      -0.6,
+      0
+     ],
+     "yaw": 90
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": [
+      "jax",
+      "prop:bike"
+     ],
+     "size": "medium",
+     "az": 40
+    }
+   ]
+  }
+ ]
+}
