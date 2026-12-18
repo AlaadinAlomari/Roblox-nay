@@ -1,0 +1,18 @@
+{
+  "name": "cherry",
+  "role": "sweet girl with a whipped-cream hat (hand-built from a photo; not rebuildable with new_character.py)",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#ECD4C6",
+    "torso": "#ECD4C6",
+    "left_arm": "#ECD4C6",
+    "right_arm": "#ECD4C6",
+    "left_leg": "#ECD4C6",
+    "right_leg": "#ECD4C6"
+  },
+  "face": "assets/avatars_classic/cherry/face.png",
+  "accessories": [],
+  "shirt": null,
+  "pants": null,
+  "hand_built": true
+}
