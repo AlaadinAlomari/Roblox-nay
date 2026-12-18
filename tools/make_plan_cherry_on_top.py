@@ -280,6 +280,11 @@ B[21]["shots"] = [S(0, ["nora", "kai", "prop:cherry"], "wide", 0, height="ground
 B[21]["props"][0].update(pos=[0.3, 0.5, 6.5], scale=1.4)
 B[21]["shots"].append(S("w2", "prop:cherry", "medium", 0, height="ground"))
 
+# ---------------------------------------------------------------- round 7 (after watching the preview)
+B[9]["shots"][1] = S("w6", ["me", "prop:ball"], "medium", 20)      # was wide: camera ended inside a park tree
+B[13]["shots"][1] = S("w5", "boss", "medium", -20, follow=True)    # was wide az 30: camera inside the wall
+B[20]["shots"] = [S(0, "boss", "medium", 20, kick="w1")]           # the hit was too small to read
+
 words = [w for b in B for w in b["text"].split()]
 assert words == script, [(i, a, b) for i, (a, b) in enumerate(zip(words, script)) if a != b][:3]
 json.dump({"cast": cast, "belly": False, "beats": B}, open(clip + "/plan.json", "w"), indent=1)

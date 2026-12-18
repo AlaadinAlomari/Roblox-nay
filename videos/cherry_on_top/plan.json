@@ -665,8 +665,8 @@
       "me",
       "prop:ball"
      ],
-     "size": "wide",
-     "az": 0
+     "size": "medium",
+     "az": 20
     }
    ]
   },
@@ -940,8 +940,8 @@
     {
      "at": "w5",
      "on": "boss",
-     "size": "wide",
-     "az": 30,
+     "size": "medium",
+     "az": -20,
      "follow": true
     }
    ]
@@ -1422,8 +1422,8 @@
     {
      "at": 0,
      "on": "boss",
-     "size": "wide",
-     "az": 0,
+     "size": "medium",
+     "az": 20,
      "kick": "w1"
     }
    ]
