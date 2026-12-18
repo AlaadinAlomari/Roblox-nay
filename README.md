@@ -21,3 +21,13 @@ Copy two things into your `town-story-engine` folder:
 Then use `"cherry"` in a video's cast. She is hand-built (not from Roblox catalog items), so don't rebuild her
 with `new_character.py`. To change her look, edit and rerun `tools/make_cherry.py <path to town-story-engine>`.
 It starts from the bundled character `nora`.
+
+## Narrator voice
+
+Kokoro **Bella** (`af_bella`), soft and natural, at speed 0.95. In `town-story-engine/settings.json`:
+
+```json
+"voice": { "provider": "kokoro", "kokoro_voice": "af_bella", "speed": 0.95 }
+```
+
+Install it once with `python setup_check.py --kokoro`.
