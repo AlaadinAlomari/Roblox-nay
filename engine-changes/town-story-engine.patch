@@ -12,23 +12,194 @@ index 78892b2..fc24968 100644
      if os.path.getsize(path) < 2000:
          raise RuntimeError("Microsoft sent back an empty voice file")
      return path
+diff --git a/bounce/core/picture_words.json b/bounce/core/picture_words.json
+index 960043f..ee2f68a 100644
+--- a/bounce/core/picture_words.json
++++ b/bounce/core/picture_words.json
+@@ -576,7 +576,8 @@
+    ],
+    "need": [
+     "bug:antennae",
+-    "verb:pop"
++    "verb:pop",
++    "verb:unturkey"
+    ]
+   },
+   {
+@@ -995,6 +996,40 @@
+     "verb:run",
+     "prop:finish_ribbon"
+    ]
++  },
++  {
++   "words": [
++    "dance",
++    "dances",
++    "dancing",
++    "danced",
++    "dancer",
++    "dancers"
++   ],
++   "need": [
++    "verb:dance",
++    "loop:dance"
++   ]
++  },
++  {
++   "words": [
++    "boombox",
++    "music",
++    "song"
++   ],
++   "need": [
++    "prop:boombox"
++   ]
++  },
++  {
++   "words": [
++    "spin",
++    "spun",
++    "spinning"
++   ],
++   "need": [
++    "dance:spin"
++   ]
+   }
+  ]
+ }
+\ No newline at end of file
 diff --git a/bounce/core/propinfo.py b/bounce/core/propinfo.py
-index 505fd48..aef2347 100644
+index 505fd48..8962533 100644
 --- a/bounce/core/propinfo.py
 +++ b/bounce/core/propinfo.py
-@@ -50,6 +50,7 @@ PROPS = {
+@@ -50,6 +50,8 @@ PROPS = {
      "mailbag":      dict(size=(1.5, 0.6, 1.4), hand=True),
      "microphone":   dict(size=(1.2, 1.2, 4.9)),
      "soccer_ball":  dict(size=(1.3, 1.3, 1.3)),
++    "boombox":      dict(size=(6.6, 2.4, 4.6)),
 +    "cherry_hat":   dict(size=(1.3, 1.3, 1.9)),
      "cereal_bowl":  dict(size=(1.6, 1.6, 0.7)),
      "wedding_arch": dict(size=(8.0, 1.0, 7.8)),
      "rocking_chair": dict(size=(2.2, 2.8, 4.0)),
+diff --git a/bounce/moves/act.py b/bounce/moves/act.py
+index fb4b085..200b8fb 100644
+--- a/bounce/moves/act.py
++++ b/bounce/moves/act.py
+@@ -519,4 +519,109 @@ def loop(a, t0, t1, kind="scrub", scene=None):
+             i += 1
+         a.move(tt, 2 * F, {"torso.roll": 0, "head.tilt": 0})
+         return t1
++    if kind in DANCES or kind == "mix":
++        return dance(a, t0, t1, kind)
+     raise ValueError(kind)
++
++
++# ------------------------------------------------------------------ dances
++
++DANCE_BEAT = 0.5          # seconds per beat (120 BPM); every dancer in a shot moves on the same beat
++
++
++def _hop(b):
++    """Little bounce on every beat: up fast, down fast, a short rest on the floor (b = beats, float)."""
++    u = b % 1.0
++    return math.sin(math.pi * u / 0.6) if u < 0.6 else 0.0
++
++
++def _dance_groove(t, b):
++    s = math.sin(math.pi * b)            # one side per beat
++    return {"root.z": 0.32 * _hop(b), "torso.roll": 9 * s, "head.tilt": -7 * s, "head.nod": -4 * _hop(b),
++            "rarm.swing": 55 * max(0.0, s) - 12 * max(0.0, -s), "larm.swing": 55 * max(0.0, -s) - 12 * max(0.0, s),
++            "lleg.raise": 14 * max(0.0, s), "rleg.raise": 14 * max(0.0, -s), "torso.twist": 6 * s}
++
++
++def _dance_disco(t, b):
++    u = b % 2.0                           # up-right on beat 1, down-across on beat 2
++    k = 0.5 - 0.5 * math.cos(math.pi * min(1.0, u / 0.35)) if u < 1.0 else \
++        0.5 + 0.5 * math.cos(math.pi * min(1.0, (u - 1.0) / 0.35))
++    return {"rarm.swing": 100 * k - 30 * (1 - k), "rarm.raise": -20 * k + 18 * (1 - k), "rarm.twist": -25 * (1 - k),
++            "torso.twist": -10 + 20 * k, "torso.roll": -6 + 12 * k, "head.nod": 8 - 20 * k, "head.turn": -12 + 18 * k,
++            "root.z": 0.22 * _hop(b), "lleg.swing": 14 * (1 - k), "rleg.raise": 10 * k}
++
++
++def _dance_roof(t, b):
++    s = math.sin(math.pi * b)
++    return {"arms.swing": 22 * abs(s), "root.z": 0.36 * _hop(b), "torso.roll": 7 * s, "head.nod": 10 * abs(s) - 6,
++            "lleg.raise": 10 * max(0.0, s), "rleg.raise": 10 * max(0.0, -s)}
++
++
++def _dance_flail(t, b):
++    """The worst dance in town: arms windmill out of time, knees kick, the body lurches. Never repeats cleanly."""
++    p = t / DANCE_BEAT
++    return {"rarm.swing": 95 * math.sin(math.pi * 1.0 * p), "larm.swing": 95 * math.sin(math.pi * 1.37 * p + 1.7),
++            "rarm.raise": 35 * math.sin(math.pi * 0.71 * p), "larm.raise": 40 * math.sin(math.pi * 0.93 * p + 0.6),
++            "torso.roll": 17 * math.sin(math.pi * 0.62 * p), "torso.pitch": 10 * math.sin(math.pi * 1.13 * p + 2.0),
++            "torso.twist": 14 * math.sin(math.pi * 0.83 * p + 0.4),
++            "head.tilt": -15 * math.sin(math.pi * 0.62 * p - 0.5), "head.nod": 12 * math.sin(math.pi * 1.9 * p),
++            "lleg.swing": 38 * max(0.0, math.sin(math.pi * 1.1 * p)),
++            "rleg.swing": 38 * max(0.0, math.sin(math.pi * 1.1 * p + math.pi)),
++            "lleg.raise": 12 * max(0.0, math.sin(math.pi * 0.77 * p)),
++            "root.z": 0.4 * abs(math.sin(math.pi * 1.1 * p)) ** 3}
++
++
++def _dance_spin(t, b):
++    return {"root.z": 0.2 * _hop(b), "head.tilt": 10}
++
++
++# kind: (base pose keyed at the start, layer).  arms: swing +forward/up, raise +out to the side.
++DANCES = {
++    "dance": ({"arms.swing": (75, 75), "arms.raise": (18, 18), "arms.twist": (10, 10)}, _dance_groove),
++    "groove": ({"arms.swing": (75, 75), "arms.raise": (18, 18), "arms.twist": (10, 10)}, _dance_groove),
++    "disco": ({"larm.raise": 26.2, "larm.swing": -5.3, "larm.twist": 22.7, "rarm.swing": 60}, _dance_disco),
++    "roof": ({"arms.swing": (150, 150), "arms.raise": (-28, -28), "head.nod": -8}, _dance_roof),
++    "flail": ({"arms.swing": (60, 60), "arms.raise": (30, 30)}, _dance_flail),
++    "spin": ({"arms.swing": (10, 10), "arms.raise": (80, 80)}, _dance_spin),
++}
++
++
++def dance(a, t0, t1, kind="dance"):
++    """A dance loop from t0 to t1 (plan: {"do": "dance", "style": "groove|disco|roof|flail|spin", "until": "w9"}, or
++    {"do": "loop", "kind": "<style>"}; followers: "loop": "<style>"). The base pose is keyed (sprung) at t0, the
++    beat (DANCE_BEAT, the same clock for everyone) is an unsprung additive layer that ramps in/out over 3 frames,
++    and the dancer settles back to rest at t1. Returns t1."""
++    if kind == "mix":                     # a crowd: each dancer gets one of the everyday styles, the same every time
++        name = str(getattr(a, "name", id(a)))
++        kind = ("groove", "disco", "roof")[sum(ord(c) for c in name) % 3]
++    base, fn = DANCES[kind]
++    pose(a, t0, base, dip=False)
++    ramp = 3 * F
++
++    def layer(actor, t):
++        if t <= t0 or t >= t1 + ramp:
++            return {}
++        e = min(1.0, (t - t0) / ramp, max(0.0, (t1 + ramp - t) / ramp))
++        e = e * e * (3 - 2 * e)
++        out = {}
++        for c, v in fn(t, t / DANCE_BEAT).items():
++            if c in ("arms.swing", "arms.raise", "arms.twist"):
++                out["larm." + c[5:]] = out.get("larm." + c[5:], 0.0) + v * e
++                out["rarm." + c[5:]] = out.get("rarm." + c[5:], 0.0) + v * e
++            else:
++                out[c] = v * e
++        return out
++    a.layer(layer)
++    if kind == "spin":                    # whole turns only (one per 2 beats), so the dancer ends facing front
++        n = max(1, int(round((t1 - t0) / (2 * DANCE_BEAT))))
++
++        def turn(actor, t):
++            if t <= t0 or t >= t1:
++                return {}
++            u = (t - t0) / (t1 - t0)
++            return {"root.yaw": 360.0 * n * (u * u * (3 - 2 * u))}
++        a.layer(turn)
++        a.spinning = getattr(a, "spinning", []) + [(t0, t1)]     # shot_check: a spin shows the back on purpose
++    if t1 < 1e5:
++        pose(a, t1, "rest", dip=False)
++    return t1
 diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
-index 87e808e..d3cbd83 100644
+index 87e808e..c007fbf 100644
 --- a/bounce/render/proplib.py
 +++ b/bounce/render/proplib.py
-@@ -606,12 +606,24 @@ def finish_ribbon(k):
+@@ -606,12 +606,46 @@ def finish_ribbon(k):
          k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
  
  
@@ -44,13 +215,135 @@ index 87e808e..d3cbd83 100644
 +    k.cyl(0.02, 0.4, (0.06, 0, z + 0.55), "#5f3c1e", rot=(0, 18, 0), sides=8, bevel=0.0)
 +
 +
++def boombox(k):
++    """Jax's giant boombox (front = +y): two glowing speakers, a tape deck, a handle; sits on the floor."""
++    body, dark = "#1f2937", "#0b0f19"
++    k.box((6.4, 2.0, 3.4), (0, 0, 1.75), body, rough=0.45, bevel=0.18)
++    k.box((6.6, 2.1, 0.25), (0, 0, 0.12), dark, bevel=0.06)                             # base trim
++    for sx in (-1, 1):
++        x = sx * 2.0
++        k.cyl(1.25, 0.2, (x, 1.0, 1.75), "#9ca3af", rot=(90, 0, 0), sides=32, bevel=0.03)   # rim
++        k.cyl(1.08, 0.2, (x, 1.06, 1.75), dark, rot=(90, 0, 0), sides=32, bevel=0.0)        # cone
++        k.torus(0.95, 0.07, (x, 1.17, 1.75), "#ec4899", rot=(90, 0, 0), emit=2.0)           # neon ring
++        k.cyl(0.42, 0.2, (x, 1.12, 1.75), "#4b5563", rot=(90, 0, 0), sides=24)              # dust cap
++        k.cyl(0.18, 0.1, (x, 1.22, 1.75), "#22d3ee", rot=(90, 0, 0), emit=1.6, bevel=0.0)
++    k.box((1.5, 0.1, 1.0), (0, 1.0, 2.05), "#111827", bevel=0.03)                         # tape deck
++    k.box((1.2, 0.05, 0.35), (0, 1.06, 2.3), "#22d3ee", emit=1.5, bevel=0.0)              # display
++    for i, c in enumerate(("#ef4444", "#facc15", "#22c55e")):                              # buttons
++        k.box((0.3, 0.2, 0.18), (-0.45 + i * 0.45, 1.0, 1.25), c, bevel=0.03)
++    k.box((0.12, 0.12, 1.0), (-2.4, 0, 3.9), "#9ca3af", bevel=0.03)                       # handle
++    k.box((0.12, 0.12, 1.0), (2.4, 0, 3.9), "#9ca3af", bevel=0.03)
++    k.box((4.9, 0.16, 0.16), (0, 0, 4.4), "#9ca3af", bevel=0.04)
++    k.cyl(0.05, 2.0, (2.9, 0, 4.4), "#d1d5db", rot=(0, 70, 0), sides=8, bevel=0.0)        # antenna
++
++
  BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
      "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
      "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
-     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
+-    "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
++    "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball boombox cereal_bowl wedding_arch "
      "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
 -    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
 +    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cherry_hat").split()}
  
  
  def build(name, parent=None):
+diff --git a/bounce/scenes/dancetest.py b/bounce/scenes/dancetest.py
+new file mode 100644
+index 0000000..643f63d
+--- /dev/null
++++ b/bounce/scenes/dancetest.py
+@@ -0,0 +1,21 @@
++"""Dance check: python bounce/run.py bounce/scenes/dancetest.py --fps 24 --out <dir> -> every dance style."""
++import os, sys
++B = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path[:0] = [os.path.join(B, "core"), os.path.join(B, "moves"), os.path.join(B, "camera")]
++import anim, shots as C, act as A, propinfo, use as U  # noqa
++
++STYLES = [("groove", "cherry"), ("disco", "nora"), ("roof", "jax"), ("flail", "cherry"), ("spin", "mia")]
++
++
++def build():
++    S = anim.Scene("dancetest", duration=2.0 * len(STYLES), set_name=os.environ.get("SET", "cafeteria"))
++    S.props.append(dict(kind="lib", prop="boombox", name="boombox", pos=(0.0, -7.0, 0.0), yaw=0,
++                        size=propinfo.size("boombox")))
++    for i, (style, av) in enumerate(STYLES):
++        a = S.actor("d%d" % i, avatar=av, x=(i - 2) * 6.0, y=0.0, yaw=0)
++        t0 = 2.0 * i
++        a.held = []
++        a.face(t0, "joy" if style != "flail" else "dizzy")
++        A.dance(a, t0 + 0.05, t0 + 1.9, style)
++        C.shot(S, t0, a, size="wide", height="chest", az=15, move="hold", pose_t=t0 + 1.0)
++    return S
+diff --git a/bounce/tools/picture_check.py b/bounce/tools/picture_check.py
+index dfe6484..d7a5551 100644
+--- a/bounce/tools/picture_check.py
++++ b/bounce/tools/picture_check.py
+@@ -58,6 +58,10 @@ def _evidence(b):
+             ev.update({"held:" + d.get("item", "marker"), "held:*"})
+         if v == "scoop":
+             ev.update({"verb:carry", "held:*"})
++        if v == "dance":
++            ev.add("dance:" + d.get("style", "dance"))
++        if v == "loop" and d.get("kind") in ("dance", "groove", "disco", "roof", "flail", "spin", "mix"):
++            ev.update({"verb:dance", "dance:" + d["kind"]})
+     for _n, st in (b.get("bugs") or {}).items():
+         st = float(st)
+         if st > 0:
+@@ -79,6 +83,9 @@ def _evidence(b):
+     life = b.get("life", [0, 0])
+     if b.get("followers") or (life and sum(life) >= 6):
+         ev.add("crowd")
++    for fd in b.get("followers", []):
++        if fd.get("loop") in ("dance", "groove", "disco", "roof", "flail", "spin", "mix"):
++            ev.add("loop:dance")
+     return ev
+ 
+ 
+diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
+index 5d795e3..26ea1ae 100644
+--- a/bounce/tools/plan_story.py
++++ b/bounce/tools/plan_story.py
+@@ -29,7 +29,7 @@ plan.json
+ Verbs: walk run scurry carry (to [x,y], "stop": false keeps walking), fall (face, direction), fall_back,
+ drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (out of the floor), slide (dist, after a fall), backwards (dist, dur), get_up,
+ help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
+-point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
++point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), dance (style: groove disco roof flail spin, until), sit (on), stand,
+ lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
+ Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
+ <= 2.2 s, size/angle variety, follow on walkers, a low kick shot on every fall, a punch on reactions).
+@@ -617,6 +617,10 @@ def build_beat(plan, i):
+             reactions.append((t, a))
+         elif verb == "loop":                         # repeated arm motion: scrub / stir / sharpen
+             A.loop(a, t, at(d["until"]) if "until" in d else dur, kind=d.get("kind", "scrub"))
++        elif verb == "dance":                        # {"style": groove|disco|roof|flail|spin, "until": "w9"}
++            if d.get("face"):
++                a.face(t, d["face"])
++            A.dance(a, t, at(d["until"]) if "until" in d else dur + 1.0, kind=d.get("style", "dance"))
+         elif verb == "sit":                          # {"on": "chair2" | "bench1" | "bed" | "swing1" | "floor", "h"}
+             on = d.get("on", "floor")
+             if on == "floor":
+@@ -774,7 +778,7 @@ def build_beat(plan, i):
+             U.alive_layer(a, 0.0, dur)               # busy characters never freeze between actions
+     # held reaction poses relax back to rest after ~1.6 s unless something else moves the arms first
+     UPPER = ("pose", "point", "wave", "shock", "selfie", "photo", "hold", "eat", "give", "sit", "lie", "sleep",
+-             "ride", "loop", "fall", "drop", "fall_back")
++             "ride", "loop", "dance", "fall", "drop", "fall_back")
+     evs = [(at(d.get("at", 0.0)), d) for d in b.get("do", []) if d.get("do") in UPPER and "who" in d]
+     for t_, d in evs:
+         if d["do"] != "pose" or d.get("keep"):
+diff --git a/bounce/tools/shot_check.py b/bounce/tools/shot_check.py
+index 0e3aaea..65eadaf 100644
+--- a/bounce/tools/shot_check.py
++++ b/bounce/tools/shot_check.py
+@@ -151,7 +151,8 @@ def _shot_problems(S, t, cam, subj, others):
+         return out
+     if frac < 0.12 and not lying:
+         out.append("TINY: %s fills %d%% of the frame height" % (subj.name, round(frac * 100)))
+-    if not lying:
++    spinning = any(a <= t <= b for a, b in getattr(subj, "spinning", []))
++    if not lying and not spinning:
+         yaw = subj.world(t)["yaw"]
+         f = [-math.sin(yaw), math.cos(yaw)]
+         v = _norm([p[0] - head[0], p[1] - head[1], 0.0])

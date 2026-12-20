@@ -1,0 +1,2299 @@
+{
+ "cast": {
+  "me": "cherry",
+  "jax": "jax",
+  "nora": "nora",
+  "mom": "mom",
+  "mayor": "mayor",
+  "grandma": "grandma",
+  "kid1": "theo",
+  "kid2": "ben",
+  "kai": "kai",
+  "lily": "lily",
+  "zoe": "zoe",
+  "remy": "remy",
+  "tess": "tess",
+  "skye": "skye",
+  "dex": "dex",
+  "ivy": "ivy"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "text": "In this town, if you stop dancing, you turn into a pigeon.",
+   "set": "park",
+   "place": {
+    "kid1": [
+     -3.5,
+     1.5,
+     0
+    ],
+    "kai": [
+     6.5,
+     -4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kid1",
+     "do": "jump",
+     "dx": 3.5,
+     "dy": 0,
+     "height": 1.2,
+     "at": 0
+    },
+    {
+     "who": "kid1",
+     "do": "dance",
+     "style": "groove",
+     "at": "w1",
+     "until": "w5",
+     "face": "joy"
+    },
+    {
+     "who": "kid1",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "face": "worried",
+     "at": "w5"
+    },
+    {
+     "who": "kid1",
+     "do": "face",
+     "face": "shock",
+     "at": "w9"
+    },
+    {
+     "who": "kai",
+     "do": "dance",
+     "style": "roof",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "kid1",
+     "do": "turkey",
+     "id": "p1",
+     "at": "w11"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "p1",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": "kid1",
+     "show": "w11",
+     "walk": [
+      [
+       "w11+0.5",
+       2.5,
+       3.5
+      ]
+     ],
+     "pecks": [
+      "w11+1.2"
+     ]
+    }
+   ],
+   "followers": [
+    {
+     "n": 9,
+     "cols": 3,
+     "gap": 5.2,
+     "row": 4.4,
+     "back": 4.5,
+     "loop": "mix",
+     "leader": "kai"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kid1",
+     "size": "medium",
+     "az": -30,
+     "follow": true,
+     "amount": 0.5
+    },
+    {
+     "at": "w6",
+     "on": "kid1",
+     "size": "close",
+     "az": 10
+    },
+    {
+     "at": "w10+0.3",
+     "on": "kid1",
+     "size": "wide",
+     "az": 0,
+     "height": "ground"
+    }
+   ]
+  },
+  {
+   "text": "The music comes from Jax's giant boombox, and it never stops.",
+   "set": "school_front",
+   "place": {
+    "jax": [
+     6,
+     0.5,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "dance",
+     "style": "roof",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "props": [
+    {
+     "prop": "boombox",
+     "name": "boombox",
+     "pos": [
+      -2,
+      -3,
+      0
+     ],
+     "yaw": 10
+    }
+   ],
+   "followers": [
+    {
+     "n": 6,
+     "cols": 3,
+     "gap": 5.2,
+     "row": 4.4,
+     "back": 4.5,
+     "loop": "mix",
+     "leader": "jax"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "One kid sneezed in the middle of a spin. Pigeon.",
+   "set": "school_hall",
+   "place": {
+    "kid2": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kid2",
+     "do": "dance",
+     "style": "spin",
+     "at": 0,
+     "until": "w6",
+     "face": "joy"
+    },
+    {
+     "who": "kid2",
+     "do": "face",
+     "face": "shock",
+     "at": "w2-0.2"
+    },
+    {
+     "who": "kid2",
+     "do": "nod",
+     "at": "w2"
+    },
+    {
+     "who": "kid2",
+     "do": "face",
+     "face": "dizzy",
+     "at": "w6"
+    },
+    {
+     "who": "kid2",
+     "do": "turkey",
+     "id": "p2",
+     "at": "w9"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "p2",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": "kid2",
+     "show": "w9",
+     "pecks": [
+      "w9+0.6"
+     ]
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "A grandma stopped to tie her shoe. Pigeon.",
+   "set": "school_front",
+   "place": {
+    "grandma": [
+     0,
+     0.5,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "grandma",
+     "do": "dance",
+     "style": "disco",
+     "at": 0,
+     "until": "w2",
+     "face": "joy"
+    },
+    {
+     "who": "grandma",
+     "do": "pose",
+     "pose": {
+      "torso.pitch": 42,
+      "head.nod": 18,
+      "larm.swing": 60,
+      "rarm.swing": 60
+     },
+     "face": "neutral",
+     "at": "w2",
+     "keep": true
+    },
+    {
+     "who": "grandma",
+     "do": "turkey",
+     "id": "p3",
+     "at": "w7"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "p3",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": "grandma",
+     "show": "w7",
+     "pecks": [
+      "w7+0.6"
+     ]
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "The mayor stopped to answer his phone. Now he lives in the park.",
+   "set": "park",
+   "place": {
+    "mayor": [
+     -1,
+     0.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "dance",
+     "style": "groove",
+     "at": 0,
+     "until": "w2",
+     "face": "happy"
+    },
+    {
+     "who": "mayor",
+     "do": "hold",
+     "item": "phone",
+     "face": "talk",
+     "at": "w2",
+     "until": "w6"
+    },
+    {
+     "who": "mayor",
+     "do": "turkey",
+     "id": "p4",
+     "at": "w6"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "p4",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": "mayor",
+     "show": "w6",
+     "walk": [
+      [
+       "w8",
+       1.5,
+       2.5
+      ]
+     ],
+     "pecks": [
+      "w9",
+      "w11"
+     ]
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "medium",
+     "az": 15
+    },
+    {
+     "at": "w6-0.1",
+     "on": "mayor",
+     "size": "wide",
+     "az": -15,
+     "height": "ground"
+    }
+   ]
+  },
+  {
+   "text": "Problem is, I'm the worst dancer in town. Seriously, the worst.",
+   "set": "school_front",
+   "place": {
+    "me": [
+     0,
+     1,
+     0
+    ],
+    "nora": [
+     -5,
+     -1.5,
+     20
+    ],
+    "kai": [
+     5,
+     -1.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "dance",
+     "style": "flail",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "face": "shock",
+     "at": "w4"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "facepalm",
+     "at": "w8"
+    },
+    {
+     "who": "nora",
+     "do": "dance",
+     "style": "groove",
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "dance",
+     "style": "disco",
+     "at": 0,
+     "until": "w8"
+    }
+   ],
+   "life": [
+    1,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": [
+      "me",
+      "nora",
+      "kai"
+     ],
+     "size": "wide",
+     "az": 0
+    },
+    {
+     "at": "w8",
+     "on": "kai",
+     "size": "medium",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "My arms go left, my legs go right, and then I fall.",
+   "set": "school_front",
+   "place": {
+    "me": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "dance",
+     "style": "flail",
+     "at": 0,
+     "until": "w9",
+     "face": "grin"
+    },
+    {
+     "who": "me",
+     "do": "fall",
+     "face": "dizzy",
+     "at": "w10"
+    }
+   ],
+   "life": [
+    1,
+    0
+   ]
+  },
+  {
+   "text": "Fun fact nobody remembers: if the music ever stops, every pigeon turns back.",
+   "set": "park",
+   "place": {
+    "jax": [
+     5.5,
+     0,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "dance",
+     "style": "roof",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "props": [
+    {
+     "prop": "boombox",
+     "name": "boombox",
+     "pos": [
+      -1,
+      -3,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "q0",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -4,
+      2.5,
+      30
+     ],
+     "pecks": [
+      "w2"
+     ]
+    },
+    {
+     "id": "q1",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -1.5,
+      3.5,
+      -20
+     ],
+     "pecks": [
+      "w5"
+     ]
+    },
+    {
+     "id": "q2",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      1.5,
+      2.8,
+      60
+     ],
+     "pecks": [
+      "w8"
+     ]
+    },
+    {
+     "id": "q3",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -6.5,
+      1,
+      90
+     ],
+     "pecks": [
+      "w11"
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "text": "FUN FACT",
+     "pos": [
+      0,
+      -1,
+      8.2
+     ],
+     "show": 0,
+     "hide": "w4"
+    },
+    {
+     "text": "NO MUSIC = HUMAN AGAIN",
+     "pos": [
+      0,
+      -1,
+      8.2
+     ],
+     "show": "w5"
+    }
+   ],
+   "not_shown": {
+    "stops": "the sign says it: nobody has seen the music stop yet"
+   }
+  },
+  {
+   "text": "But nobody has ever seen it stop.",
+   "set": "park",
+   "place": {
+    "jax": [
+     4,
+     0.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "dance",
+     "style": "roof",
+     "at": 0,
+     "face": "evil"
+    }
+   ],
+   "props": [
+    {
+     "prop": "boombox",
+     "name": "boombox",
+     "pos": [
+      -2,
+      -2.5,
+      0
+     ],
+     "yaw": 10
+    }
+   ],
+   "life": [
+    1,
+    1
+   ]
+  },
+  {
+   "text": "Then Jax threw a dance in the cafeteria and played the longest song in the world.",
+   "set": "cafeteria",
+   "place": {
+    "jax": [
+     7.5,
+     0.5,
+     -20
+    ],
+    "me": [
+     -4,
+     2.5,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "dance",
+     "style": "roof",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "me",
+     "do": "dance",
+     "style": "flail",
+     "at": "w5",
+     "face": "worried"
+    }
+   ],
+   "props": [
+    {
+     "prop": "boombox",
+     "name": "boombox",
+     "pos": [
+      1,
+      -6.5,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "followers": [
+    {
+     "n": 6,
+     "cols": 3,
+     "gap": 5.2,
+     "row": 4.4,
+     "back": 4.5,
+     "loop": "mix",
+     "leader": "me"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Ten hours long.",
+   "set": "cafeteria",
+   "place": {
+    "jax": [
+     4.5,
+     -2,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "dance",
+     "style": "roof",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "props": [
+    {
+     "prop": "boombox",
+     "name": "boombox",
+     "pos": [
+      0,
+      -5,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "10 HOURS",
+     "pos": [
+      0,
+      -5,
+      8.6
+     ],
+     "show": "w0"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "My best friend Nora is the best dancer in school.",
+   "set": "cafeteria",
+   "place": {
+    "nora": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "dance",
+     "style": "disco",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "followers": [
+    {
+     "n": 6,
+     "cols": 3,
+     "gap": 5.2,
+     "row": 4.4,
+     "back": 4.5,
+     "loop": "mix",
+     "leader": "nora"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "az": 10
+    },
+    {
+     "at": "w5",
+     "on": "nora",
+     "size": "wide",
+     "az": -15
+    }
+   ]
+  },
+  {
+   "text": "She danced for two hours straight.",
+   "set": "cafeteria",
+   "place": {
+    "nora": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "dance",
+     "style": "groove",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "face": "worried",
+     "at": "w4"
+    }
+   ],
+   "signs": [
+    {
+     "text": "2 HOURS",
+     "pos": [
+      0,
+      -3,
+      8.2
+     ],
+     "show": "w3"
+    }
+   ],
+   "life": [
+    0,
+    1
+   ]
+  },
+  {
+   "text": "Then her legs gave up. Pigeon.",
+   "set": "cafeteria",
+   "place": {
+    "nora": [
+     -1.5,
+     1,
+     10
+    ],
+    "me": [
+     3,
+     0.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "dance",
+     "style": "groove",
+     "at": 0,
+     "until": "w2",
+     "face": "pain"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": {
+      "torso.pitch": 30,
+      "larm.swing": 40,
+      "rarm.swing": 40,
+      "head.nod": 12
+     },
+     "face": "dizzy",
+     "at": "w2",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "dance",
+     "style": "flail",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": "w5"
+    },
+    {
+     "who": "nora",
+     "do": "turkey",
+     "id": "p5",
+     "at": "w5"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "p5",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": "nora",
+     "show": "w5",
+     "pecks": [
+      "w5+0.5"
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w5-0.1",
+     "on": [
+      "nora",
+      "me"
+     ],
+     "size": "wide",
+     "az": 0
+    }
+   ],
+   "not_shown": {
+    "gave": "'her legs gave up' = she runs out of energy and bends over, dizzy"
+   }
+  },
+  {
+   "text": "Mom came to pick me up and got stuck dancing too.",
+   "set": "cafeteria",
+   "place": {
+    "mom": [
+     -9,
+     1.5,
+     -90
+    ],
+    "me": [
+     3,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "walk",
+     "to": [
+      -1.5,
+      1.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "wave",
+     "at": "w4"
+    },
+    {
+     "who": "mom",
+     "do": "dance",
+     "style": "groove",
+     "at": "w7",
+     "face": "shock"
+    },
+    {
+     "who": "me",
+     "do": "dance",
+     "style": "flail",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "life": [
+    0,
+    1
+   ]
+  },
+  {
+   "text": "She lasted one minute. Pigeon.",
+   "set": "cafeteria",
+   "place": {
+    "mom": [
+     0,
+     1,
+     0
+    ],
+    "me": [
+     4,
+     0,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "dance",
+     "style": "groove",
+     "at": 0,
+     "until": "w3",
+     "face": "pain"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "dizzy",
+     "at": "w3"
+    },
+    {
+     "who": "me",
+     "do": "dance",
+     "style": "flail",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "cry",
+     "at": "w4"
+    },
+    {
+     "who": "mom",
+     "do": "turkey",
+     "id": "p6",
+     "at": "w4"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "p6",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": "mom",
+     "show": "w4",
+     "pecks": [
+      "w4+0.6"
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "text": "1 MINUTE",
+     "pos": [
+      0,
+      -3,
+      8.2
+     ],
+     "show": "w1"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "wide",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Jax just laughed behind his boombox.",
+   "set": "cafeteria",
+   "place": {
+    "jax": [
+     3.5,
+     -6.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "dance",
+     "style": "roof",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "boombox",
+     "name": "boombox",
+     "pos": [
+      -0.5,
+      -4,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "jax",
+      "prop:boombox"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "jax",
+     "size": "close",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Who's next?",
+   "set": "cafeteria",
+   "place": {
+    "jax": [
+     3.5,
+     -2,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "point",
+     "xy": [
+      0,
+      10
+     ],
+     "face": "evil",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "boombox",
+     "name": "boombox",
+     "pos": [
+      -1.5,
+      -5,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Everybody was getting tired. Even me. My feet were on fire.",
+   "set": "cafeteria",
+   "place": {
+    "me": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "dance",
+     "style": "flail",
+     "at": 0,
+     "face": "pain"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "cry",
+     "at": "w5"
+    }
+   ],
+   "followers": [
+    {
+     "n": 9,
+     "cols": 3,
+     "gap": 5.2,
+     "row": 4.4,
+     "back": 4.5,
+     "loop": "mix",
+     "leader": "me"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "me",
+     "size": "close",
+     "az": 15
+    },
+    {
+     "at": "w7",
+     "on": "me",
+     "size": "wide",
+     "az": -10
+    }
+   ]
+  },
+  {
+   "text": "That's when I realized my dancing was so bad, it was dangerous.",
+   "set": "cafeteria",
+   "place": {
+    "me": [
+     0,
+     1,
+     0
+    ],
+    "kai": [
+     5.8,
+     0.5,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "dance",
+     "style": "flail",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    },
+    {
+     "who": "kai",
+     "do": "dance",
+     "style": "disco",
+     "at": 0,
+     "until": "w10"
+    },
+    {
+     "who": "kai",
+     "do": "fall_back",
+     "at": "w11"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "smug",
+     "at": "w11+0.4"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "me",
+     "size": "close",
+     "az": 10
+    },
+    {
+     "at": "w10",
+     "on": [
+      "me",
+      "kai"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "So I did the worst dance this town has ever seen.",
+   "set": "cafeteria",
+   "place": {
+    "me": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "dance",
+     "style": "flail",
+     "at": 0,
+     "face": "evil"
+    }
+   ],
+   "followers": [
+    {
+     "n": 9,
+     "cols": 3,
+     "gap": 5.2,
+     "row": 4.4,
+     "back": 4.5,
+     "loop": "mix",
+     "leader": "me"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Arms everywhere. Legs everywhere.",
+   "set": "cafeteria",
+   "place": {
+    "me": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "dance",
+     "style": "flail",
+     "at": 0,
+     "face": "grin"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "az": 15
+    },
+    {
+     "at": "w2",
+     "on": "me",
+     "size": "wide",
+     "az": -20,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    1
+   ]
+  },
+  {
+   "text": "I spun across the floor, tripped, and crashed right into the boombox.",
+   "set": "cafeteria",
+   "place": {
+    "me": [
+     -9,
+     0.5,
+     -90
+    ],
+    "jax": [
+     7,
+     -6,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "dance",
+     "style": "spin",
+     "at": 0,
+     "until": "w4",
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "run",
+     "to": [
+      -4.5,
+      -1.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "fall",
+     "face": "dizzy",
+     "at": "w5",
+     "direction": 1
+    },
+    {
+     "who": "jax",
+     "do": "dance",
+     "style": "roof",
+     "at": 0,
+     "until": "w7",
+     "face": "smug"
+    },
+    {
+     "who": "jax",
+     "do": "shock",
+     "at": "w8"
+    },
+    {
+     "who": "me",
+     "do": "sfx",
+     "name": "metal_heavy",
+     "gain": 0.9,
+     "at": "w8"
+    }
+   ],
+   "props": [
+    {
+     "prop": "boombox",
+     "name": "boombox",
+     "pos": [
+      0,
+      -3.5,
+      0
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       0,
+       -3.5,
+       0,
+       0,
+       0
+      ],
+      [
+       "w8",
+       0,
+       -3.5,
+       0,
+       0,
+       0
+      ],
+      [
+       "w8+0.35",
+       0.5,
+       -5.5,
+       15,
+       1.2,
+       -60
+      ],
+      [
+       "w8+0.6",
+       1,
+       -7.5,
+       20,
+       0,
+       -90
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": -90,
+     "follow": true,
+     "world_az": true
+    },
+    {
+     "at": "w5-0.2",
+     "on": "me",
+     "size": "wide",
+     "az": -60,
+     "height": "ground",
+     "world_az": true
+    },
+    {
+     "at": "w8-0.1",
+     "on": [
+      "me",
+      "prop:boombox"
+     ],
+     "size": "wide",
+     "az": -20,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "The music stopped.",
+   "set": "cafeteria",
+   "place": {
+    "jax": [
+     4,
+     -1,
+     -30
+    ],
+    "me": [
+     -2.5,
+     1.5,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "face": "terror",
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "boombox",
+     "name": "boombox",
+     "pos": [
+      1,
+      -7.5,
+      0
+     ],
+     "yaw": 20,
+     "path": [
+      [
+       0,
+       1,
+       -7.5,
+       20,
+       0,
+       -90
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "ui_scratch",
+     "w0",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "Three hundred pigeons popped back into people.",
+   "set": "cafeteria",
+   "place": {
+    "kai": [
+     -6,
+     -1,
+     0
+    ],
+    "lily": [
+     -3,
+     2,
+     0
+    ],
+    "zoe": [
+     0,
+     -2,
+     0
+    ],
+    "remy": [
+     3,
+     2,
+     0
+    ],
+    "tess": [
+     6,
+     -1,
+     0
+    ],
+    "skye": [
+     -4.5,
+     -5,
+     0
+    ],
+    "dex": [
+     1.5,
+     -5.5,
+     0
+    ],
+    "ivy": [
+     6.5,
+     -5.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kai",
+     "do": "unturkey",
+     "id": "b0",
+     "at": "w4+0.00"
+    },
+    {
+     "who": "lily",
+     "do": "unturkey",
+     "id": "b1",
+     "at": "w4+0.07"
+    },
+    {
+     "who": "zoe",
+     "do": "unturkey",
+     "id": "b2",
+     "at": "w4+0.14"
+    },
+    {
+     "who": "remy",
+     "do": "unturkey",
+     "id": "b3",
+     "at": "w4+0.21"
+    },
+    {
+     "who": "tess",
+     "do": "unturkey",
+     "id": "b4",
+     "at": "w4+0.28"
+    },
+    {
+     "who": "skye",
+     "do": "unturkey",
+     "id": "b5",
+     "at": "w4+0.35"
+    },
+    {
+     "who": "dex",
+     "do": "unturkey",
+     "id": "b6",
+     "at": "w4+0.42"
+    },
+    {
+     "who": "ivy",
+     "do": "unturkey",
+     "id": "b7",
+     "at": "w4+0.49"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w4+0.10"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w4+0.17"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w4+0.24"
+    },
+    {
+     "who": "remy",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w4+0.31"
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w4+0.38"
+    },
+    {
+     "who": "skye",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w4+0.45"
+    },
+    {
+     "who": "dex",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w4+0.52"
+    },
+    {
+     "who": "ivy",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w4+0.59"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "b0",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -6,
+      -1,
+      0
+     ],
+     "hide": "w4+0.00",
+     "pecks": [
+      "w0"
+     ]
+    },
+    {
+     "id": "b1",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -3,
+      2,
+      0
+     ],
+     "hide": "w4+0.07",
+     "pecks": [
+      "w1"
+     ]
+    },
+    {
+     "id": "b2",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      0,
+      -2,
+      0
+     ],
+     "hide": "w4+0.14",
+     "pecks": [
+      "w2"
+     ]
+    },
+    {
+     "id": "b3",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      3,
+      2,
+      0
+     ],
+     "hide": "w4+0.21",
+     "pecks": [
+      "w0"
+     ]
+    },
+    {
+     "id": "b4",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      6,
+      -1,
+      0
+     ],
+     "hide": "w4+0.28",
+     "pecks": [
+      "w1"
+     ]
+    },
+    {
+     "id": "b5",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -4.5,
+      -5,
+      0
+     ],
+     "hide": "w4+0.35",
+     "pecks": [
+      "w2"
+     ]
+    },
+    {
+     "id": "b6",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      1.5,
+      -5.5,
+      0
+     ],
+     "hide": "w4+0.42",
+     "pecks": [
+      "w0"
+     ]
+    },
+    {
+     "id": "b7",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      5,
+      -5,
+      0
+     ],
+     "hide": "w4+0.49",
+     "pecks": [
+      "w1"
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "lily",
+      "zoe",
+      "remy"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "kai",
+      "tess",
+      "skye",
+      "ivy"
+     ],
+     "size": "wide",
+     "az": 0,
+     "height": "high",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Mom. Nora. Even the mayor, still holding his phone.",
+   "set": "cafeteria",
+   "place": {
+    "mom": [
+     -4,
+     1,
+     15
+    ],
+    "nora": [
+     0,
+     0,
+     0
+    ],
+    "mayor": [
+     4,
+     1,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "unturkey",
+     "id": "m1",
+     "at": "w0"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "joy",
+     "at": "w0"
+    },
+    {
+     "who": "nora",
+     "do": "unturkey",
+     "id": "m2",
+     "at": "w1"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w1"
+    },
+    {
+     "who": "mayor",
+     "do": "unturkey",
+     "id": "m3",
+     "at": "w3"
+    },
+    {
+     "who": "mayor",
+     "do": "hold",
+     "item": "phone",
+     "face": "talk",
+     "at": "w3"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "m1",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -4,
+      1,
+      0
+     ],
+     "hide": "w0"
+    },
+    {
+     "id": "m2",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "hide": "w1"
+    },
+    {
+     "id": "m3",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      4,
+      1,
+      0
+     ],
+     "hide": "w3"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w1",
+     "on": "nora",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "mayor",
+     "size": "medium",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Jax ran over to fix his boombox.",
+   "set": "cafeteria",
+   "place": {
+    "jax": [
+     11,
+     -5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "run",
+     "to": [
+      4,
+      -6.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "furious",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "boombox",
+     "name": "boombox",
+     "pos": [
+      1,
+      -7.5,
+      0
+     ],
+     "yaw": 20,
+     "path": [
+      [
+       0,
+       1,
+       -7.5,
+       20,
+       0,
+       -90
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "az": 90,
+     "follow": true,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "jax",
+      "prop:boombox"
+     ],
+     "size": "wide",
+     "az": 30,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "So I walked over and pressed play for him.",
+   "set": "cafeteria",
+   "place": {
+    "me": [
+     -8.5,
+     -2.5,
+     -90
+    ],
+    "jax": [
+     4.5,
+     -5,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "walk",
+     "to": [
+      -2.5,
+      -3.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "angry",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "turn",
+     "yaw": -25,
+     "at": "w4"
+    },
+    {
+     "who": "me",
+     "do": "point",
+     "xy": [
+      1,
+      -7.5
+     ],
+     "face": "smug",
+     "at": "w5"
+    },
+    {
+     "who": "me",
+     "do": "sfx",
+     "name": "ui_toggle",
+     "gain": 0.8,
+     "at": "w5"
+    }
+   ],
+   "props": [
+    {
+     "prop": "boombox",
+     "name": "boombox",
+     "pos": [
+      0,
+      -6,
+      0
+     ],
+     "yaw": 20
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": -100,
+     "follow": true,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": [
+      "me",
+      "prop:boombox"
+     ],
+     "size": "wide",
+     "az": -10,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "He forgot to dance. Pigeon.",
+   "set": "cafeteria",
+   "place": {
+    "jax": [
+     2.5,
+     -1,
+     0
+    ],
+    "me": [
+     -3,
+     1,
+     15
+    ],
+    "lily": [
+     -8,
+     -3,
+     10
+    ],
+    "zoe": [
+     -5,
+     -6.5,
+     0
+    ],
+    "remy": [
+     -0.5,
+     -9,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "me",
+     "do": "dance",
+     "style": "flail",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "jax",
+     "do": "turkey",
+     "id": "p7",
+     "at": "w4"
+    },
+    {
+     "who": "lily",
+     "do": "dance",
+     "style": "groove",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "zoe",
+     "do": "dance",
+     "style": "disco",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "remy",
+     "do": "dance",
+     "style": "roof",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "boombox",
+     "name": "boombox",
+     "pos": [
+      5.5,
+      -5.5,
+      0
+     ],
+     "yaw": -20
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "p7",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": "jax",
+     "show": "w4",
+     "pecks": [
+      "w4+0.6",
+      "w4+1.2"
+     ]
+    }
+   ],
+   "followers": [],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": [
+      "me",
+      "lily",
+      "zoe",
+      "remy"
+     ],
+     "size": "wide",
+     "az": 0,
+     "height": "high",
+     "world_az": true
+    }
+   ]
+  }
+ ]
+}

@@ -52,3 +52,21 @@ It also uses two extra hand-built outfits (`characters/cherry_nohat`, `character
    (should say 0 problems), then `python make_video.py final cherry_on_top`.
 
 The video ends up at `bounce/clips/cherry_on_top/out.mp4` (1080x1920).
+
+## Video: "Dance or Pigeon" (60 s)
+
+*In this town, if you stop dancing, you turn into a pigeon.* Everything for it is in `videos/dance_or_pigeon/`
+(script, `plan.json` staging, word timings); `tools/make_plan_dance_or_pigeon.py` writes the plan.
+
+It needs the engine change in `engine-changes/town-story-engine.patch` (the same patch as above, now also with):
+
+- a **`dance` verb**: `{"who": "me", "do": "dance", "style": "groove", "at": "w2", "until": "w9"}`.
+  Styles: `groove` (side bounce, arm pumps), `disco` (point up, point down), `roof` (raise the roof), `flail`
+  (Cherry's terrible dance), `spin` (whole turns), and `mix` for crowds (each dancer gets one of the first three).
+  Everyone dances on the same 120 BPM beat. A dancing crowd: `"followers": [{"leader": "me", "loop": "mix"}]`.
+- a **giant `boombox` prop** (two glowing speakers), and the words dance / boombox / music / song / spin in the
+  picture check.
+- a test: `python bounce/run.py bounce/scenes/dancetest.py --fps 24` shows every style.
+
+Make it like "Cherry on Top" (steps 1-4), with `dance_or_pigeon` in place of `cherry_on_top`. Only `cherry`
+is needed from `characters/`. Voice: Bella at speed 1.2 (`--target 60`). `check` should say 0 problems.
