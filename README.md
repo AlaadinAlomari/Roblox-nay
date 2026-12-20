@@ -56,7 +56,8 @@ The video ends up at `bounce/clips/cherry_on_top/out.mp4` (1080x1920).
 ## Video: "Dance or Pigeon" (60 s)
 
 *In this town, if you stop dancing, you turn into a pigeon.* Everything for it is in `videos/dance_or_pigeon/`
-(script, `plan.json` staging, word timings); `tools/make_plan_dance_or_pigeon.py` writes the plan.
+(script, `plan.json` staging, word timings, and a 540x960 preview video); `tools/make_plan_dance_or_pigeon.py`
+writes the plan.
 
 It needs the engine change in `engine-changes/town-story-engine.patch` (the same patch as above, now also with):
 

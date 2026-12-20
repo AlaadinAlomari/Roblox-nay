@@ -29,8 +29,8 @@
      0
     ],
     "kai": [
-     6.5,
-     -4,
+     3.5,
+     -3,
      0
     ]
    },
@@ -101,9 +101,9 @@
     {
      "n": 9,
      "cols": 3,
-     "gap": 5.2,
-     "row": 4.4,
-     "back": 4.5,
+     "gap": 5.0,
+     "row": 4.0,
+     "back": 4.0,
      "loop": "mix",
      "leader": "kai"
     }
@@ -123,18 +123,14 @@
     },
     {
      "at": "w5",
-     "on": [
-      "kid1",
-      "kai"
-     ],
-     "size": "wide",
-     "az": 0,
-     "world_az": true
+     "on": "kid1",
+     "size": "medium",
+     "az": 20
     },
     {
      "at": "w10+0.3",
      "on": "kid1",
-     "size": "wide",
+     "size": "medium",
      "az": 0,
      "height": "ground"
     }
@@ -145,7 +141,7 @@
    "set": "school_front",
    "place": {
     "jax": [
-     6,
+     3.5,
      0.5,
      -15
     ]
@@ -164,18 +160,18 @@
      "prop": "boombox",
      "name": "boombox",
      "pos": [
-      -2,
-      -3,
+      -3.5,
+      -2.5,
       0
      ],
-     "yaw": 10
+     "yaw": 15
     }
    ],
    "followers": [
     {
      "n": 6,
-     "cols": 3,
-     "gap": 5.2,
+     "cols": 2,
+     "gap": 5.0,
      "row": 4.4,
      "back": 4.5,
      "loop": "mix",
@@ -199,7 +195,7 @@
       "jax",
       "prop:boombox"
      ],
-     "size": "wide",
+     "size": "medium",
      "az": 0,
      "world_az": true
     }
@@ -268,7 +264,7 @@
     {
      "at": 0,
      "on": "kid2",
-     "size": "wide",
+     "size": "medium",
      "az": 0
     },
     {
@@ -280,7 +276,7 @@
     {
      "at": "w9-0.1",
      "on": "kid2",
-     "size": "wide",
+     "size": "medium",
      "az": -10,
      "height": "ground"
     }
@@ -351,13 +347,13 @@
     {
      "at": "w2",
      "on": "grandma",
-     "size": "wide",
+     "size": "medium",
      "az": -25
     },
     {
      "at": "w7-0.1",
      "on": "grandma",
-     "size": "wide",
+     "size": "medium",
      "az": 0,
      "height": "ground"
     }
@@ -431,7 +427,7 @@
     {
      "at": "w6-0.1",
      "on": "mayor",
-     "size": "wide",
+     "size": "medium",
      "az": -15,
      "height": "ground"
     }
@@ -447,13 +443,13 @@
      0
     ],
     "nora": [
-     -5,
-     -1.5,
+     -4.5,
+     -2,
      20
     ],
     "kai": [
-     5,
-     -1.5,
+     4.5,
+     -2,
      -20
     ]
    },
@@ -509,7 +505,7 @@
       "nora",
       "kai"
      ],
-     "size": "wide",
+     "size": "medium",
      "az": 0
     },
     {
@@ -560,7 +556,7 @@
     {
      "at": "w4",
      "on": "me",
-     "size": "wide",
+     "size": "medium",
      "az": -20
     },
     {
@@ -2184,6 +2180,14 @@
      "item": "phone",
      "face": "talk",
      "at": "w3+0.15"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "think",
+     "face": "talk",
+     "at": "w4",
+     "keep": true
     }
    ],
    "turkeys": [
@@ -2309,7 +2313,7 @@
      "world_az": true
     },
     {
-     "at": "w4",
+     "at": "w2",
      "on": [
       "jax",
       "prop:boombox"

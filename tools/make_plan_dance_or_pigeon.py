@@ -374,6 +374,29 @@ B[7]["signs"][1].update(text="SILENCE = HUMAN", pos=[2, -1, 8.2])
 B[7]["signs"][0]["pos"] = [2, -1, 8.2]
 B[22]["props"][0]["path"][2] = ["w8+0.35", 0.5, -4.8, 15, 1.2, -60]
 
+# ---------------------------------------------------------------- round 9 (after the first preview scenes)
+# outdoors, "wide" on one person makes them tiny in a vertical frame: medium for single subjects
+B[0]["place"]["kai"] = [3.5, -3, 0]
+B[0]["followers"][0].update(gap=5.0, row=4.0, back=4.0)
+B[0]["shots"] = [S(0, "kid1", "medium", -30, follow=True, amount=0.5), S("w5", "kid1", "medium", 20),
+                 S("w10+0.3", "kid1", "medium", 0, height="ground")]
+B[1]["place"]["jax"] = [3.5, 0.5, -15]
+B[1]["props"] = [box(-3.5, -2.5, 15)]
+B[1]["followers"][0].update(cols=2, gap=5.0)
+B[1]["shots"] = [S(0, "jax", "medium", 15), S("w5", ["jax", "prop:boombox"], "medium", 0, **W)]
+B[2]["shots"] = [S(0, "kid2", "medium", 0), S("w5", "kid2", "medium", 15), S("w9-0.1", "kid2", "medium", -10, height="ground")]
+B[3]["shots"] = [S(0, "grandma", "medium", 10), S("w2", "grandma", "medium", -25),
+                 S("w7-0.1", "grandma", "medium", 0, height="ground")]
+B[4]["shots"][1]["size"] = "medium"
+B[6]["shots"][1]["size"] = "medium"
+
+B[5]["place"].update(nora=[-4.5, -2, 20], kai=[4.5, -2, -20])
+B[5]["shots"][1]["size"] = "medium"
+
+# ---------------------------------------------------------------- round 10 (after the ending scenes)
+B[25]["do"].append({"who": "mayor", "do": "pose", "pose": "think", "face": "talk", "at": "w4", "keep": True})  # phone to his ear
+B[26]["shots"] = [S(0, "jax", "medium", 100, follow=True, **W), S("w2", ["jax", "prop:boombox"], "wide", 80, **W)]
+
 words = [w for b in B for w in b["text"].split()]
 assert words == script, [(i, a, b) for i, (a, b) in enumerate(zip(words, script)) if a != b][:3]
 json.dump({"cast": cast, "belly": False, "beats": B}, open(clip + "/plan.json", "w"), indent=1)
