@@ -256,7 +256,7 @@ beat("He forgot to dance. Pigeon.", "cafeteria",
 for b in B:
     for fd in b.get("followers", []):
         fd.update(gap=5.2, row=4.4, back=4.5)
-LYING = [[0, 1, -7.5, 20, 0, -90]]                   # the boombox after the crash, on its back
+LYING = [[0, 1, -5.6, 20, 0, -90]]                   # the boombox after the crash, on its back
 B[0]["place"]["kai"] = [6.5, -4, 0]
 B[0]["shots"] = [S(0, "kid1", "medium", -30, follow=True, amount=0.5), S("w6", "kid1", "close", 10),
                  S("w10+0.3", "kid1", "wide", 0, height="ground")]
@@ -269,7 +269,7 @@ B[9]["place"]["jax"] = [5.5, -3, -20]
 B[9]["props"] = [box(1, -6.5, 0)]
 B[11]["shots"] = [S(0, "nora", "medium", 10), S("w5", "nora", "wide", -15)]
 B[13]["shots"] = [S(0, "nora", "medium", 0), S("w5-0.1", ["nora", "me"], "wide", 0)]
-B[13]["not_shown"] = {"gave": "'her legs gave up' = she runs out of energy and bends over, dizzy"}
+B[13]["not_shown"] = {"gave": "'her legs gave up' = she drops to the floor, dizzy"}
 B[15]["shots"] = [S(0, "mom", "medium", 0), S("w3", ["mom", "me"], "wide", 0)]
 B[16]["shots"] = [S(0, ["jax", "prop:boombox"], "medium", 0, world_az=True), S("w3", "jax", "close", 0)]
 B[18]["shots"] = [S(0, "me", "medium", 0), S("w4", "me", "close", 15), S("w7", "me", "wide", -10)]
@@ -325,6 +325,54 @@ B[27]["shots"] = [S(0, "me", "medium", -122, follow=True, world_az=True), S("w5"
 B[27]["place"] = {"me": [-8.5, -2.5, -90], "jax": [4.5, -5, 40]}
 B[27]["do"][0]["to"] = [-2.5, -3.5]
 B[27]["shots"][0] = S(0, "me", "medium", -100, follow=True, world_az=True)
+
+# ---------------------------------------------------------------- round 6 (after the first rendered frames)
+# dancing needs the whole body in frame: no close-ups, and every dance line gets planned shots
+W = dict(world_az=True)
+B[0]["shots"] = [S(0, "kid1", "medium", -30, follow=True, amount=0.5), S("w5", ["kid1", "kai"], "wide", 0, **W),
+                 S("w10+0.3", "kid1", "wide", 0, height="ground")]
+B[1]["shots"] = [S(0, "jax", "medium", 15), S("w5", ["jax", "prop:boombox"], "wide", 0, **W)]
+B[2]["shots"] = [S(0, "kid2", "wide", 0), S("w5", "kid2", "medium", 15), S("w9-0.1", "kid2", "wide", -10, height="ground")]
+B[3]["shots"] = [S(0, "grandma", "medium", 10), S("w2", "grandma", "wide", -25),
+                 S("w7-0.1", "grandma", "wide", 0, height="ground")]
+B[6]["shots"] = [S(0, "me", "medium", 0), S("w4", "me", "wide", -20), S("w9-0.2", "me", "wide", 25, height="ground")]
+B[7]["shots"] = [S(0, ["jax", "prop:boombox"], "wide", 0, **W), S("w6", ["jax", "prop:boombox"], "wide", -25, **W)]
+B[8]["shots"] = [S(0, ["jax", "prop:boombox"], "medium", 0, **W), S("w4", "jax", "medium", -20)]
+B[9]["shots"] = [S(0, ["jax", "prop:boombox"], "wide", 0, **W), S("w5", "me", "medium", 10),
+                 S("w10", ["me", "jax"], "wide", 0, height="high", **W)]
+B[10]["shots"] = [S(0, ["jax", "prop:boombox"], "wide", 0, **W)]
+B[12]["shots"] = [S(0, "nora", "medium", -10), S("w3", "nora", "wide", 15)]
+B[14]["shots"] = [S(0, "mom", "medium", -40, follow=True), S("w7", ["mom", "me"], "wide", 0, **W)]
+B[17]["shots"] = [S(0, "jax", "medium", 0)]
+B[20]["shots"] = [S(0, "me", "wide", 0), S("w5", "me", "medium", -20), S("w8", "me", "wide", 30, height="high")]
+B[23]["shots"] = [S(0, ["jax", "prop:boombox"], "wide", 0, **W), S("w2", "jax", "medium", 0)]
+for b in B:
+    for sh in b.get("shots", []):
+        if sh["size"] == "close":
+            sh["size"] = "medium"
+    for tk in b.get("turkeys", []):
+        if tk.get("style") == "pigeon":
+            tk["scale"] = 0.45
+
+B[14]["do"].insert(3, {"who": "mom", "do": "turn", "yaw": 15, "at": "w6"})
+
+# ---------------------------------------------------------------- round 7 (after the draft stills)
+# a deep bend drops the body's centre under the floor line and the renderer digs a pit: keep bends shallow
+B[3]["do"][1]["pose"] = {"torso.pitch": 24, "head.nod": 16, "larm.swing": 50, "rarm.swing": 50}
+B[13]["do"][1] = {"who": "nora", "do": "sit", "on": "floor", "face": "dizzy", "at": "w2"}
+B[7]["shots"][1] = S("w6", ["jax", "prop:boombox"], "wide", 20, **W)          # a park tree hid the sign
+B[14]["place"]["mom"] = [-9, 3, -90]
+B[14]["do"][0]["to"] = [-1.5, 2]
+B[14]["shots"][0] = S(0, "mom", "medium", -70, follow=True, **W)               # was inside the serving counter
+B[26]["place"]["jax"] = [11, 0.5, 90]
+B[26]["do"][0]["to"] = [3.5, -3.5]
+B[26]["shots"] = [S(0, "jax", "medium", 100, follow=True, **W), S("w4", ["jax", "prop:boombox"], "wide", 80, **W)]
+B[25]["do"][5]["at"] = "w3+0.15"
+
+# ---------------------------------------------------------------- round 8
+B[7]["signs"][1].update(text="SILENCE = HUMAN", pos=[2, -1, 8.2])
+B[7]["signs"][0]["pos"] = [2, -1, 8.2]
+B[22]["props"][0]["path"][2] = ["w8+0.35", 0.5, -4.8, 15, 1.2, -60]
 
 words = [w for b in B for w in b["text"].split()]
 assert words == script, [(i, a, b) for i, (a, b) in enumerate(zip(words, script)) if a != b][:3]
