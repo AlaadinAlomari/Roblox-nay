@@ -29,4 +29,6 @@ In this town, if you stop dancing, you turn into a pigeon. The music comes from 
 
 The giant dancing monster (added 2026-12-21, no script change) dances behind the hook, the boombox line, "nobody has ever seen it stop", and the last line, which moves outside: the whole town dances with it while Jax turns into a pigeon.
 
+Dances (2026-12-21): Nora floss + horse dance, Jax dab + horse dance, Mom and the grandma the chicken dance, the mayor the robot, the cafeteria crowd and the final town crowd the YMCA, Cherry her own terrible flail.
+
 Waiver printed by `check`: "gave" (her legs gave up = she bends over, out of energy).

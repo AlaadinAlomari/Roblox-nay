@@ -46,7 +46,7 @@
     {
      "who": "kid1",
      "do": "dance",
-     "style": "groove",
+     "style": "floss",
      "at": "w1",
      "until": "w5",
      "face": "joy"
@@ -67,7 +67,7 @@
     {
      "who": "kai",
      "do": "dance",
-     "style": "roof",
+     "style": "dab",
      "at": 0,
      "face": "joy"
     },
@@ -112,10 +112,10 @@
     {
      "n": 9,
      "cols": 3,
-     "gap": 5.0,
+     "gap": 5.6,
      "row": 4.0,
      "back": 4.0,
-     "loop": "mix",
+     "loop": "famous",
      "leader": "kai"
     }
    ],
@@ -184,7 +184,7 @@
     {
      "who": "jax",
      "do": "dance",
-     "style": "roof",
+     "style": "dab",
      "at": 0,
      "face": "smug"
     }
@@ -208,7 +208,7 @@
      "gap": 5.0,
      "row": 4.4,
      "back": 4.5,
-     "loop": "mix",
+     "loop": "famous",
      "leader": "jax"
     }
    ],
@@ -366,7 +366,7 @@
     {
      "who": "grandma",
      "do": "dance",
-     "style": "disco",
+     "style": "chicken",
      "at": 0,
      "until": "w2",
      "face": "joy"
@@ -443,7 +443,7 @@
     {
      "who": "mayor",
      "do": "dance",
-     "style": "groove",
+     "style": "robot",
      "at": 0,
      "until": "w2",
      "face": "happy"
@@ -546,13 +546,13 @@
     {
      "who": "nora",
      "do": "dance",
-     "style": "groove",
+     "style": "floss",
      "at": 0
     },
     {
      "who": "kai",
      "do": "dance",
-     "style": "disco",
+     "style": "robot",
      "at": 0,
      "until": "w8"
     }
@@ -652,7 +652,7 @@
     {
      "who": "jax",
      "do": "dance",
-     "style": "roof",
+     "style": "horse",
      "at": 0,
      "face": "smug"
     }
@@ -784,7 +784,7 @@
     {
      "who": "jax",
      "do": "dance",
-     "style": "roof",
+     "style": "dab",
      "at": 0,
      "face": "evil"
     }
@@ -873,7 +873,7 @@
     {
      "who": "jax",
      "do": "dance",
-     "style": "roof",
+     "style": "horse",
      "at": 0,
      "face": "evil"
     },
@@ -904,7 +904,7 @@
      "gap": 5.2,
      "row": 4.4,
      "back": 4.5,
-     "loop": "mix",
+     "loop": "ymca",
      "leader": "me"
     }
    ],
@@ -956,7 +956,7 @@
     {
      "who": "jax",
      "do": "dance",
-     "style": "roof",
+     "style": "dab",
      "at": 0,
      "face": "smug"
     }
@@ -1015,7 +1015,7 @@
     {
      "who": "nora",
      "do": "dance",
-     "style": "disco",
+     "style": "floss",
      "at": 0,
      "face": "joy"
     }
@@ -1027,7 +1027,7 @@
      "gap": 5.2,
      "row": 4.4,
      "back": 4.5,
-     "loop": "mix",
+     "loop": "famous",
      "leader": "nora"
     }
    ],
@@ -1064,7 +1064,7 @@
     {
      "who": "nora",
      "do": "dance",
-     "style": "groove",
+     "style": "horse",
      "at": 0,
      "face": "happy"
     },
@@ -1124,7 +1124,7 @@
     {
      "who": "nora",
      "do": "dance",
-     "style": "groove",
+     "style": "floss",
      "at": 0,
      "until": "w2",
      "face": "pain"
@@ -1203,7 +1203,7 @@
      -90
     ],
     "me": [
-     3,
+     4.8,
      0.5,
      0
     ]
@@ -1238,7 +1238,7 @@
     {
      "who": "mom",
      "do": "dance",
-     "style": "groove",
+     "style": "chicken",
      "at": "w7",
      "face": "shock"
     },
@@ -1285,7 +1285,7 @@
      0
     ],
     "me": [
-     4,
+     5.8,
      0,
      -25
     ]
@@ -1294,7 +1294,7 @@
     {
      "who": "mom",
      "do": "dance",
-     "style": "groove",
+     "style": "chicken",
      "at": 0,
      "until": "w3",
      "face": "pain"
@@ -1384,7 +1384,7 @@
     {
      "who": "jax",
      "do": "dance",
-     "style": "roof",
+     "style": "dab",
      "at": 0,
      "face": "joy"
     }
@@ -1503,7 +1503,7 @@
      "gap": 5.2,
      "row": 4.4,
      "back": 4.5,
-     "loop": "mix",
+     "loop": "famous",
      "leader": "me"
     }
    ],
@@ -1564,7 +1564,7 @@
     {
      "who": "kai",
      "do": "dance",
-     "style": "disco",
+     "style": "robot",
      "at": 0,
      "until": "w10"
     },
@@ -1635,7 +1635,7 @@
      "gap": 5.2,
      "row": 4.4,
      "back": 4.5,
-     "loop": "mix",
+     "loop": "ymca",
      "leader": "me"
     }
    ],
@@ -1747,7 +1747,7 @@
     {
      "who": "jax",
      "do": "dance",
-     "style": "roof",
+     "style": "horse",
      "at": 0,
      "until": "w7",
      "face": "smug"
@@ -2590,42 +2590,42 @@
     {
      "who": "lily",
      "do": "dance",
-     "style": "groove",
+     "style": "ymca",
      "at": 0,
      "face": "joy"
     },
     {
      "who": "zoe",
      "do": "dance",
-     "style": "disco",
+     "style": "ymca",
      "at": 0,
      "face": "joy"
     },
     {
      "who": "remy",
      "do": "dance",
-     "style": "roof",
+     "style": "ymca",
      "at": 0,
      "face": "joy"
     },
     {
      "who": "kai",
      "do": "dance",
-     "style": "disco",
+     "style": "ymca",
      "at": 0,
      "face": "joy"
     },
     {
      "who": "mom",
      "do": "dance",
-     "style": "groove",
+     "style": "ymca",
      "at": 0,
      "face": "joy"
     },
     {
      "who": "nora",
      "do": "dance",
-     "style": "roof",
+     "style": "ymca",
      "at": 0,
      "face": "joy"
     }

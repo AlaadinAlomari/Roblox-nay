@@ -82,14 +82,14 @@ index 505fd48..8962533 100644
      "wedding_arch": dict(size=(8.0, 1.0, 7.8)),
      "rocking_chair": dict(size=(2.2, 2.8, 4.0)),
 diff --git a/bounce/moves/act.py b/bounce/moves/act.py
-index fb4b085..200b8fb 100644
+index fb4b085..be9ecb8 100644
 --- a/bounce/moves/act.py
 +++ b/bounce/moves/act.py
-@@ -519,4 +519,109 @@ def loop(a, t0, t1, kind="scrub", scene=None):
+@@ -519,4 +519,199 @@ def loop(a, t0, t1, kind="scrub", scene=None):
              i += 1
          a.move(tt, 2 * F, {"torso.roll": 0, "head.tilt": 0})
          return t1
-+    if kind in DANCES or kind == "mix":
++    if kind in DANCES or kind in ("mix", "famous"):
 +        return dance(a, t0, t1, kind)
      raise ValueError(kind)
 +
@@ -145,6 +145,87 @@ index fb4b085..200b8fb 100644
 +    return {"root.z": 0.2 * _hop(b), "head.tilt": 10}
 +
 +
++# ---- well-known dances (2026-12-21). Poses are absolute (the base pose is all-zero arms): a pose per beat, snapped
++# to in the first `snap` of the beat and held, so the moves read clearly.
++
++def _steps(b, poses, snap=0.3, per=1.0):
++    k = int(math.floor(b / per))
++    u = (b / per) - k
++    a, c = poses[(k - 1) % len(poses)], poses[k % len(poses)]
++    w = min(1.0, u / snap)
++    w = w * w * (3 - 2 * w)
++    out = {}
++    for ch in set(a) | set(c):
++        out[ch] = a.get(ch, 0.0) + (c.get(ch, 0.0) - a.get(ch, 0.0)) * w
++    return out
++
++
++YMCA = [  # Y, M, C, A: one letter per beat (blocky arms can't bend: M = hands crossed onto the head)
++    {"larm.swing": 172, "rarm.swing": 172, "larm.raise": -35, "rarm.raise": -35, "head.nod": -10},
++    {"larm.swing": 165, "rarm.swing": 165, "larm.raise": 48, "rarm.raise": 48, "head.nod": 10},
++    {"larm.swing": 165, "larm.raise": -40, "rarm.swing": 160, "rarm.raise": 34, "torso.roll": -16, "head.tilt": -14},
++    {"larm.swing": 178, "rarm.swing": 178, "larm.raise": 24, "rarm.raise": 24, "head.nod": -14},
++]
++DAB = [   # dab right, bounce, dab left, bounce
++    {"larm.swing": 110, "larm.raise": -15, "larm.twist": 70, "rarm.swing": 140, "rarm.raise": -65, "head.nod": 28,
++     "head.turn": 30, "torso.roll": -6},
++    {"larm.swing": 20, "rarm.swing": 20, "larm.raise": 10, "rarm.raise": 10},
++    {"rarm.swing": 110, "rarm.raise": -15, "rarm.twist": 70, "larm.swing": 140, "larm.raise": -65, "head.nod": 28,
++     "head.turn": -30, "torso.roll": 6},
++    {"larm.swing": 20, "rarm.swing": 20, "larm.raise": 10, "rarm.raise": 10},
++]
++ROBOT = [  # stiff snaps, no bounce
++    {"rarm.swing": 90, "larm.swing": 0, "head.turn": 35, "torso.twist": 12},
++    {"rarm.swing": 90, "larm.swing": 90, "head.turn": 0, "torso.twist": 0},
++    {"rarm.swing": 0, "larm.swing": 90, "head.turn": -35, "torso.twist": -12},
++    {"rarm.swing": 160, "larm.swing": 20, "head.nod": -10, "head.turn": 0, "torso.roll": 8},
++]
++
++
++def _dance_ymca(t, b):
++    return dict(_steps(b, YMCA), **{"root.z": 0.25 * _hop(b)})
++
++
++def _dance_dab(t, b):
++    return dict(_steps(b, DAB, snap=0.2), **{"root.z": 0.2 * _hop(b)})
++
++
++def _dance_robot(t, b):
++    return _steps(b * 2, ROBOT, snap=0.12)             # two snaps per beat
++
++
++def _dance_floss(t, b):
++    s = math.sin(2 * math.pi * b)                       # one side-to-side swing per beat
++    c = math.cos(2 * math.pi * b)
++    return {"rarm.raise": 32 * s + 8, "larm.raise": -32 * s + 8,  # both arms swing to the same side...
++            "rarm.swing": 28 * c, "larm.swing": -28 * c,          # ...one in front of the body, one behind
++            "torso.roll": -9 * s, "torso.twist": 6 * c, "head.tilt": 4 * s, "root.z": 0.12 * abs(s)}
++
++
++def _dance_chicken(t, b):
++    f = abs(math.sin(2 * math.pi * b))                  # flap twice per beat
++    return {"larm.raise": 15 + 45 * f, "rarm.raise": 15 + 45 * f, "larm.swing": -10, "rarm.swing": -10,
++            "larm.twist": 30, "rarm.twist": 30, "head.nod": 14 * math.sin(4 * math.pi * b), "torso.pitch": 8,
++            "root.z": 0.2 * _hop(b * 2)}
++
++
++def _dance_horse(t, b):
++    """The horse-riding dance: wrists crossed out front, hopping from foot to foot, lasso every 4 beats."""
++    h = _hop(b * 2)
++    side = 1 if int(math.floor(b * 2)) % 2 == 0 else -1
++    out = {"larm.swing": 72 + 8 * h, "rarm.swing": 72 + 8 * h, "larm.twist": 40, "rarm.twist": 40,
++           "larm.raise": -12, "rarm.raise": -12, "root.z": 0.3 * h, "torso.pitch": 6,
++           "lleg.swing": 22 * h if side > 0 else 0.0, "rleg.swing": 22 * h if side < 0 else 0.0,
++           "head.nod": 6 * h}
++    if int(math.floor(b)) % 4 == 3:                     # lasso: right arm up, circling
++        q = 2 * math.pi * (b % 1.0) * 2
++        out.update({"rarm.swing": 165, "rarm.raise": -20 + 12 * math.sin(q), "rarm.twist": 30 * math.cos(q)})
++    return out
++
++
++ZERO = {"arms.swing": (0, 0), "arms.raise": (0, 0), "arms.twist": (0, 0)}
++FAMOUS = ("ymca", "floss", "dab", "robot", "horse", "chicken")
++
 +# kind: (base pose keyed at the start, layer).  arms: swing +forward/up, raise +out to the side.
 +DANCES = {
 +    "dance": ({"arms.swing": (75, 75), "arms.raise": (18, 18), "arms.twist": (10, 10)}, _dance_groove),
@@ -153,17 +234,26 @@ index fb4b085..200b8fb 100644
 +    "roof": ({"arms.swing": (150, 150), "arms.raise": (-28, -28), "head.nod": -8}, _dance_roof),
 +    "flail": ({"arms.swing": (60, 60), "arms.raise": (30, 30)}, _dance_flail),
 +    "spin": ({"arms.swing": (10, 10), "arms.raise": (80, 80)}, _dance_spin),
++    "ymca": (ZERO, _dance_ymca),
++    "dab": (ZERO, _dance_dab),
++    "robot": (ZERO, _dance_robot),
++    "floss": (ZERO, _dance_floss),
++    "chicken": (ZERO, _dance_chicken),
++    "horse": (ZERO, _dance_horse),
 +}
 +
 +
 +def dance(a, t0, t1, kind="dance"):
-+    """A dance loop from t0 to t1 (plan: {"do": "dance", "style": "groove|disco|roof|flail|spin", "until": "w9"}, or
++    """A dance loop from t0 to t1 (plan: {"do": "dance", "style": "groove|disco|roof|flail|spin|ymca|floss|dab|robot|horse|chicken", "until": "w9"}, or
 +    {"do": "loop", "kind": "<style>"}; followers: "loop": "<style>"). The base pose is keyed (sprung) at t0, the
 +    beat (DANCE_BEAT, the same clock for everyone) is an unsprung additive layer that ramps in/out over 3 frames,
 +    and the dancer settles back to rest at t1. Returns t1."""
 +    if kind == "mix":                     # a crowd: each dancer gets one of the everyday styles, the same every time
 +        name = str(getattr(a, "name", id(a)))
 +        kind = ("groove", "disco", "roof")[sum(ord(c) for c in name) % 3]
++    if kind == "famous":                  # a crowd doing the well-known dances, each dancer always the same one
++        name = str(getattr(a, "name", id(a)))
++        kind = FAMOUS[sum(ord(c) for c in name) % len(FAMOUS)]
 +    base, fn = DANCES[kind]
 +    pose(a, t0, base, dip=False)
 +    ramp = 3 * F
@@ -355,10 +445,10 @@ index 07ab880..5d0f323 100644
              MOVERS.append(dict(objs=_all_children(r), keys=[(k[0], k[1], k[2], k[4] if len(k) > 4 else z)
 diff --git a/bounce/scenes/dancetest.py b/bounce/scenes/dancetest.py
 new file mode 100644
-index 0000000..643f63d
+index 0000000..10597a8
 --- /dev/null
 +++ b/bounce/scenes/dancetest.py
-@@ -0,0 +1,21 @@
+@@ -0,0 +1,23 @@
 +"""Dance check: python bounce/run.py bounce/scenes/dancetest.py --fps 24 --out <dir> -> every dance style."""
 +import os, sys
 +B = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -366,10 +456,12 @@ index 0000000..643f63d
 +import anim, shots as C, act as A, propinfo, use as U  # noqa
 +
 +STYLES = [("groove", "cherry"), ("disco", "nora"), ("roof", "jax"), ("flail", "cherry"), ("spin", "mia")]
++if os.environ.get("FAMOUS"):
++    STYLES = [("ymca", "cherry"), ("floss", "nora"), ("dab", "jax"), ("robot", "theo"), ("horse", "mom"), ("chicken", "kai")]
 +
 +
 +def build():
-+    S = anim.Scene("dancetest", duration=2.0 * len(STYLES), set_name=os.environ.get("SET", "cafeteria"))
++    S = anim.Scene("dancetest", duration=2.0 * len(STYLES), set_name=os.environ.get("SET", "baseplate"))
 +    S.props.append(dict(kind="lib", prop="boombox", name="boombox", pos=(0.0, -7.0, 0.0), yaw=0,
 +                        size=propinfo.size("boombox")))
 +    for i, (style, av) in enumerate(STYLES):
@@ -378,10 +470,10 @@ index 0000000..643f63d
 +        a.held = []
 +        a.face(t0, "joy" if style != "flail" else "dizzy")
 +        A.dance(a, t0 + 0.05, t0 + 1.9, style)
-+        C.shot(S, t0, a, size="wide", height="chest", az=15, move="hold", pose_t=t0 + 1.0)
++        C.shot(S, t0, a, size="medium", height="chest", az=10, move="hold", pose_t=t0 + 1.0)
 +    return S
 diff --git a/bounce/tools/picture_check.py b/bounce/tools/picture_check.py
-index dfe6484..d7a5551 100644
+index dfe6484..a7e194d 100644
 --- a/bounce/tools/picture_check.py
 +++ b/bounce/tools/picture_check.py
 @@ -58,6 +58,10 @@ def _evidence(b):
@@ -390,7 +482,7 @@ index dfe6484..d7a5551 100644
              ev.update({"verb:carry", "held:*"})
 +        if v == "dance":
 +            ev.add("dance:" + d.get("style", "dance"))
-+        if v == "loop" and d.get("kind") in ("dance", "groove", "disco", "roof", "flail", "spin", "mix"):
++        if v == "loop" and d.get("kind") in ("dance", "groove", "disco", "roof", "flail", "spin", "mix", "famous", "ymca", "floss", "dab", "robot", "horse", "chicken"):
 +            ev.update({"verb:dance", "dance:" + d["kind"]})
      for _n, st in (b.get("bugs") or {}).items():
          st = float(st)
@@ -400,13 +492,13 @@ index dfe6484..d7a5551 100644
      if b.get("followers") or (life and sum(life) >= 6):
          ev.add("crowd")
 +    for fd in b.get("followers", []):
-+        if fd.get("loop") in ("dance", "groove", "disco", "roof", "flail", "spin", "mix"):
++        if fd.get("loop") in ("dance", "groove", "disco", "roof", "flail", "spin", "mix", "famous", "ymca", "floss", "dab", "robot", "horse", "chicken"):
 +            ev.add("loop:dance")
      return ev
  
  
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..7223df0 100644
+index 5d795e3..a2d0046 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
 @@ -29,7 +29,7 @@ plan.json
@@ -414,7 +506,7 @@ index 5d795e3..7223df0 100644
  drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (out of the floor), slide (dist, after a fall), backwards (dist, dur), get_up,
  help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
 -point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
-+point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), dance (style: groove disco roof flail spin, until), sit (on), stand,
++point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), dance (style: groove disco roof flail spin ymca floss dab robot horse chicken, until), sit (on), stand,
  lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
  Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
  <= 2.2 s, size/angle variety, follow on walkers, a low kick shot on every fall, a punch on reactions).
@@ -445,7 +537,7 @@ index 5d795e3..7223df0 100644
              reactions.append((t, a))
          elif verb == "loop":                         # repeated arm motion: scrub / stir / sharpen
              A.loop(a, t, at(d["until"]) if "until" in d else dur, kind=d.get("kind", "scrub"))
-+        elif verb == "dance":                        # {"style": groove|disco|roof|flail|spin, "until": "w9"}
++        elif verb == "dance":                        # {"style": groove|disco|roof|flail|spin|ymca|floss|dab|robot|horse|chicken, "until"}
 +            if d.get("face"):
 +                a.face(t, d["face"])
 +            A.dance(a, t, at(d["until"]) if "until" in d else dur + 1.0, kind=d.get("style", "dance"))

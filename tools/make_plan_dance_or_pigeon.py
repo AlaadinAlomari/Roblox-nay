@@ -448,6 +448,27 @@ SPOTS = {"jax": [0.5, 1.5, 0], "me": [-4.5, 0, 15], "zoe": [-2, -3, 0], "remy": 
          "kai": [7, -1, 0], "mom": [-12, -3.5, 0], "nora": [10.5, -3.5, 0]}
 B[28]["place"] = SPOTS                                     # nobody between the lens and Jax
 
+# ---------------------------------------------------------------- round 13: well-known dances (user ask, 2026-12-21)
+FAMOUS = {(0, "kid1"): "floss", (0, "kai"): "dab", (1, "jax"): "dab", (3, "grandma"): "chicken", (4, "mayor"): "robot",
+          (5, "nora"): "floss", (5, "kai"): "robot", (7, "jax"): "horse", (8, "jax"): "dab", (9, "jax"): "horse",
+          (10, "jax"): "dab", (11, "nora"): "floss", (12, "nora"): "horse", (13, "nora"): "floss",
+          (14, "mom"): "chicken", (15, "mom"): "chicken", (16, "jax"): "dab", (19, "kai"): "robot", (22, "jax"): "horse"}
+CROWD = {9: "ymca", 20: "ymca"}                       # whole rooms doing the YMCA together
+for i, b in enumerate(B):
+    for d in b["do"]:
+        if d.get("do") == "dance" and (i, d["who"]) in FAMOUS:
+            d["style"] = FAMOUS[(i, d["who"])]
+    for fd in b.get("followers", []):
+        if fd.get("loop") == "mix":
+            fd["loop"] = CROWD.get(i, "famous")
+for d in B[28]["do"]:                                 # the ending: the whole town does the YMCA with the monster
+    if d.get("do") == "dance" and d["who"] != "me":
+        d["style"] = "ymca"
+
+B[0]["followers"][0].update(gap=5.6)
+B[14]["place"]["me"] = [4.8, 0.5, 0]
+B[15]["place"]["me"] = [5.8, 0, -25]
+
 words = [w for b in B for w in b["text"].split()]
 assert words == script, [(i, a, b) for i, (a, b) in enumerate(zip(words, script)) if a != b][:3]
 json.dump({"cast": cast, "belly": False, "beats": B}, open(clip + "/plan.json", "w"), indent=1)

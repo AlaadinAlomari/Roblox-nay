@@ -65,6 +65,9 @@ It needs the engine change in `engine-changes/town-story-engine.patch` (the same
   Styles: `groove` (side bounce, arm pumps), `disco` (point up, point down), `roof` (raise the roof), `flail`
   (Cherry's terrible dance), `spin` (whole turns), and `mix` for crowds (each dancer gets one of the first three).
   Everyone dances on the same 120 BPM beat. A dancing crowd: `"followers": [{"leader": "me", "loop": "mix"}]`.
+  Well-known dances too: `ymca` (Y-M-C-A, one letter per beat), `floss`, `dab`, `robot`, `horse` (the
+  horse-riding dance) and `chicken` (the chicken dance); crowds with `"loop": "famous"` each get one of them.
+  Test them with `FAMOUS=1 python bounce/run.py bounce/scenes/dancetest.py --fps 24`.
 - a **giant `boombox` prop** (two glowing speakers), and the words dance / boombox / music / song / spin in the
   picture check.
 - a **giant dancing monster**: creature style `monster` (big, purple, horns, googly eyes). In a beat:
