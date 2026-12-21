@@ -95,6 +95,17 @@
      "pecks": [
       "w11+1.2"
      ]
+    },
+    {
+     "id": "monster",
+     "style": "monster",
+     "scale": 4.5,
+     "at": [
+      0,
+      -30,
+      0
+     ],
+     "dance": true
     }
    ],
    "followers": [
@@ -122,10 +133,18 @@
      "amount": 0.5
     },
     {
-     "at": "w5",
+     "at": "w4",
+     "on": "prop:monster",
+     "size": "medium",
+     "az": 0,
+     "height": "ground",
+     "world_az": true
+    },
+    {
+     "at": "w8",
      "on": "kid1",
      "size": "medium",
-     "az": 20
+     "az": 15
     },
     {
      "at": "w10+0.3",
@@ -133,6 +152,21 @@
      "size": "medium",
      "az": 0,
      "height": "ground"
+    }
+   ],
+   "frames": [
+    {
+     "name": "monster",
+     "pos": [
+      0,
+      -30,
+      0
+     ],
+     "size": [
+      23.400000000000002,
+      15.299999999999999,
+      43.199999999999996
+     ]
     }
    ]
   },
@@ -169,7 +203,7 @@
    ],
    "followers": [
     {
-     "n": 6,
+     "n": 4,
      "cols": 2,
      "gap": 5.0,
      "row": 4.4,
@@ -191,6 +225,14 @@
     },
     {
      "at": "w5",
+     "on": "prop:monster",
+     "size": "medium",
+     "az": 0,
+     "height": "ground",
+     "world_az": true
+    },
+    {
+     "at": "w9",
      "on": [
       "jax",
       "prop:boombox"
@@ -198,6 +240,34 @@
      "size": "medium",
      "az": 0,
      "world_az": true
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "monster",
+     "style": "monster",
+     "scale": 4.5,
+     "at": [
+      0,
+      -16,
+      0
+     ],
+     "dance": true
+    }
+   ],
+   "frames": [
+    {
+     "name": "monster",
+     "pos": [
+      0,
+      -16,
+      0
+     ],
+     "size": [
+      23.400000000000002,
+      15.299999999999999,
+      43.199999999999996
+     ]
     }
    ]
   },
@@ -738,6 +808,14 @@
    "shots": [
     {
      "at": 0,
+     "on": "prop:monster",
+     "size": "medium",
+     "az": 0,
+     "height": "ground",
+     "world_az": true
+    },
+    {
+     "at": "w4",
      "on": [
       "jax",
       "prop:boombox"
@@ -745,12 +823,34 @@
      "size": "medium",
      "az": 0,
      "world_az": true
-    },
+    }
+   ],
+   "turkeys": [
     {
-     "at": "w4",
-     "on": "jax",
-     "size": "medium",
-     "az": -20
+     "id": "monster",
+     "style": "monster",
+     "scale": 4.5,
+     "at": [
+      0,
+      -30,
+      0
+     ],
+     "dance": true
+    }
+   ],
+   "frames": [
+    {
+     "name": "monster",
+     "pos": [
+      0,
+      -30,
+      0
+     ],
+     "size": [
+      23.400000000000002,
+      15.299999999999999,
+      43.199999999999996
+     ]
     }
    ]
   },
@@ -2424,31 +2524,46 @@
   },
   {
    "text": "He forgot to dance. Pigeon.",
-   "set": "cafeteria",
+   "set": "school_front",
    "place": {
     "jax": [
-     2.5,
-     -1,
+     0.5,
+     1.5,
      0
     ],
     "me": [
-     -3,
-     1,
+     -4.5,
+     0,
      15
     ],
-    "lily": [
-     -8,
-     -3,
-     10
-    ],
     "zoe": [
-     -5,
-     -6.5,
+     -2,
+     -3,
      0
     ],
     "remy": [
-     -0.5,
+     3.5,
+     -3,
+     0
+    ],
+    "lily": [
      -9,
+     -1.5,
+     0
+    ],
+    "kai": [
+     7,
+     -1,
+     0
+    ],
+    "mom": [
+     -12,
+     -3.5,
+     0
+    ],
+    "nora": [
+     10.5,
+     -3.5,
      0
     ]
    },
@@ -2492,20 +2607,30 @@
      "style": "roof",
      "at": 0,
      "face": "joy"
-    }
-   ],
-   "props": [
+    },
     {
-     "prop": "boombox",
-     "name": "boombox",
-     "pos": [
-      5.5,
-      -5.5,
-      0
-     ],
-     "yaw": -20
+     "who": "kai",
+     "do": "dance",
+     "style": "disco",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mom",
+     "do": "dance",
+     "style": "groove",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "nora",
+     "do": "dance",
+     "style": "roof",
+     "at": 0,
+     "face": "joy"
     }
    ],
+   "props": [],
    "turkeys": [
     {
      "id": "p7",
@@ -2517,6 +2642,17 @@
       "w4+0.6",
       "w4+1.2"
      ]
+    },
+    {
+     "id": "monster",
+     "style": "monster",
+     "scale": 4.5,
+     "at": [
+      0,
+      -16,
+      0
+     ],
+     "dance": true
     }
    ],
    "followers": [],
@@ -2527,22 +2663,32 @@
    "shots": [
     {
      "at": 0,
+     "on": "prop:monster",
+     "size": "medium",
+     "az": 0,
+     "height": "ground",
+     "world_az": true
+    },
+    {
+     "at": "w2",
      "on": "jax",
      "size": "medium",
      "az": 0
-    },
+    }
+   ],
+   "frames": [
     {
-     "at": "w4",
-     "on": [
-      "me",
-      "lily",
-      "zoe",
-      "remy"
+     "name": "monster",
+     "pos": [
+      0,
+      -16,
+      0
      ],
-     "size": "wide",
-     "az": 0,
-     "height": "high",
-     "world_az": true
+     "size": [
+      23.400000000000002,
+      15.299999999999999,
+      43.199999999999996
+     ]
     }
    ]
   }

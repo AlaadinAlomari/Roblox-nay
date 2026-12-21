@@ -67,6 +67,10 @@ It needs the engine change in `engine-changes/town-story-engine.patch` (the same
   Everyone dances on the same 120 BPM beat. A dancing crowd: `"followers": [{"leader": "me", "loop": "mix"}]`.
 - a **giant `boombox` prop** (two glowing speakers), and the words dance / boombox / music / song / spin in the
   picture check.
+- a **giant dancing monster**: creature style `monster` (big, purple, horns, googly eyes). In a beat:
+  `"turkeys": [{"id": "monster", "style": "monster", "scale": 4.5, "at": [0, -16, 0], "dance": true}]` makes it
+  bounce, sway and pump its arms on the dancers' beat. Add a framing box (`"frames"`) to shoot it with
+  `"on": "prop:monster"`. In this video it dances in the park, in the street in front of the school, and at the end.
 - a test: `python bounce/run.py bounce/scenes/dancetest.py --fps 24` shows every style.
 
 Make it like "Cherry on Top" (steps 1-4), with `dance_or_pigeon` in place of `cherry_on_top`. Only `cherry`

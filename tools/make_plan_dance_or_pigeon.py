@@ -397,6 +397,57 @@ B[5]["shots"][1]["size"] = "medium"
 B[25]["do"].append({"who": "mayor", "do": "pose", "pose": "think", "face": "talk", "at": "w4", "keep": True})  # phone to his ear
 B[26]["shots"] = [S(0, "jax", "medium", 100, follow=True, **W), S("w2", ["jax", "prop:boombox"], "wide", 80, **W)]
 
+# ---------------------------------------------------------------- round 11: a giant dancing monster in town (user ask)
+def monster(x, y, sc=4.5, yaw=0):
+    """The giant monster (creature style "monster"), dancing on the beat, plus a framing box for shots on it."""
+    return ({"id": "monster", "style": "monster", "scale": sc, "at": [x, y, yaw], "dance": True},
+            {"name": "monster", "pos": [x, y, 0], "size": [5.2 * sc, 3.4 * sc, 9.6 * sc]})
+
+
+MON_PARK, BOX_PARK = monster(0, -30)
+MON_ROAD, BOX_ROAD = monster(0, -16)
+B[0]["turkeys"].append(MON_PARK)
+B[0]["frames"] = [BOX_PARK]
+B[0]["shots"] = [S(0, "kid1", "medium", -30, follow=True, amount=0.5),
+                 S("w4", "prop:monster", "wide", 0, height="ground", **W),
+                 S("w8", "kid1", "medium", 15), S("w10+0.3", "kid1", "medium", 0, height="ground")]
+B[1]["turkeys"] = [MON_ROAD]
+B[1]["followers"][0]["n"] = 4
+B[1]["frames"] = [BOX_ROAD]
+B[1]["shots"] = [S(0, "jax", "medium", 15), S("w5", "prop:monster", "wide", 0, height="ground", **W),
+                 S("w9", ["jax", "prop:boombox"], "medium", 0, **W)]
+B[8]["turkeys"] = [MON_PARK]
+B[8]["frames"] = [BOX_PARK]
+B[8]["shots"] = [S(0, "prop:monster", "wide", 15, height="ground", **W), S("w4", ["jax", "prop:boombox"], "medium", 0, **W)]
+# the ending moves outside: the music is back on and the whole town dances with the monster, except Jax
+DANCERS = [("lily", -8.2, 1, "groove"), ("zoe", -3.5, 3, "disco"), ("remy", 4, 3, "roof"), ("kai", 7.5, 1.5, "disco"),
+           ("mom", -10.5, -1, "groove"), ("nora", 10.5, -1, "roof")]
+B[28]["set"] = "school_front"
+B[28]["place"] = {"jax": [0.5, 0, 0], "me": [-4, -1.5, 15]}
+B[28]["place"].update({k: [x, y, 0] for k, x, y, _ in DANCERS})
+B[28]["do"] = [{"who": "jax", "do": "face", "face": "shock", "at": "w2"},
+               dance("me", "flail", 0, face="joy"), d7] + [dance(k, st, 0, face="joy") for k, x, y, st in DANCERS]
+B[28]["props"] = []
+B[28]["followers"] = []
+B[28]["turkeys"] = [t7, MON_ROAD]
+B[28]["frames"] = [BOX_ROAD]
+B[28]["life"] = [0, 0]
+B[28]["shots"] = [S(0, "jax", "medium", 0), S("w4-0.15", "prop:monster", "wide", 0, height="ground", **W)]
+
+# round 12: full-monster shots closer (wide backed the camera into the houses across the street)
+B[0]["shots"][1] = S("w4", "prop:monster", "medium", 0, height="ground", **W)
+B[1]["shots"][1] = S("w5", "prop:monster", "medium", 0, height="ground", **W)
+B[8]["shots"][0] = S(0, "prop:monster", "medium", 15, height="ground", **W)
+B[28]["shots"][1] = S("w4-0.15", "prop:monster", "medium", 0, height="ground", **W)
+
+B[8]["shots"][0] = S(0, "prop:monster", "medium", -20, height="ground", **W)      # a lamp post stood in front at 15
+B[28]["shots"] = [S(0, "prop:monster", "medium", 0, height="ground", **W), S("w2", "jax", "medium", 0)]   # end on Jax
+
+B[8]["shots"][0] = S(0, "prop:monster", "medium", 0, height="ground", **W)       # park trees at -20
+SPOTS = {"jax": [0.5, 1.5, 0], "me": [-4.5, 0, 15], "zoe": [-2, -3, 0], "remy": [3.5, -3, 0], "lily": [-9, -1.5, 0],
+         "kai": [7, -1, 0], "mom": [-12, -3.5, 0], "nora": [10.5, -3.5, 0]}
+B[28]["place"] = SPOTS                                     # nobody between the lens and Jax
+
 words = [w for b in B for w in b["text"].split()]
 assert words == script, [(i, a, b) for i, (a, b) in enumerate(zip(words, script)) if a != b][:3]
 json.dump({"cast": cast, "belly": False, "beats": B}, open(clip + "/plan.json", "w"), indent=1)

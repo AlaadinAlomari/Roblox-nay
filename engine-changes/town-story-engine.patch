@@ -195,6 +195,84 @@ index fb4b085..200b8fb 100644
 +    if t1 < 1e5:
 +        pose(a, t1, "rest", dip=False)
 +    return t1
+diff --git a/bounce/render/creatures.py b/bounce/render/creatures.py
+index 58ae6df..0fbfbb9 100644
+--- a/bounce/render/creatures.py
++++ b/bounce/render/creatures.py
+@@ -16,7 +16,7 @@ import math
+ 
+ import proplib
+ 
+-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper")
++STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "monster")
+ 
+ 
+ def _eyes(k, x0, y, z, r=0.32, angry=False):
+@@ -194,6 +194,55 @@ def gatekeeper(k, pose="down", red=False):
+             piv.rotation_euler = (math.radians(6), math.radians(sx * 6), 0)
+ 
+ 
++def monster(k, fur="#7c3aed"):
++    """The dancing monster (dance_or_pigeon, 2026-12-21): a big friendly purple monster, round belly, yellow horns,
++    googly eyes and a toothy grin. About 9.4 tall at scale 1 (scale 4-5 towers over the town). Its arms hang from
++    pivots named mon_arm_* (custom prop "side") so sets.py can make them dance on the beat; its head is mon_head."""
++    import bpy
++    light, belly, horn, dark = "#a78bfa", "#ddd6fe", "#facc15", "#1e1b2e"
++    for sx in (-1, 1):                                                                    # legs + big feet
++        k.box((1.4, 1.4, 1.8), (sx * 1.0, 0, 0.9), fur, rough=0.8, bevel=0.15)
++        k.box((1.8, 2.2, 0.6), (sx * 1.0, 0.3, 0.3), light, rough=0.8, bevel=0.15)
++        for fx in (-0.5, 0.0, 0.5):                                                       # toe claws
++            k.box((0.3, 0.35, 0.3), (sx * 1.0 + fx, 1.45, 0.25), "#f8fafc", bevel=0.05)
++    k.box((4.4, 3.0, 4.2), (0, 0, 3.8), fur, rough=0.8, bevel=0.35)                       # round body
++    k.box((3.0, 0.3, 3.0), (0, 1.45, 3.6), belly, rough=0.8, bevel=0.2)                    # belly
++    for (x, z, r) in ((-1.6, 5.0, 0.35), (1.7, 2.6, 0.3), (1.5, 5.3, 0.25), (-1.8, 2.4, 0.28)):   # spots
++        k.sphere(r, (x, 1.45, z), light, scale=(1, 0.3, 1))
++    head = bpy.data.objects.new("mon_head", None)
++    bpy.context.scene.collection.objects.link(head)
++    head.parent = k.root
++    head.location = (0, 0, 5.9)
++    hp = [k.box((3.8, 3.0, 2.8), (0, 0.1, 7.3), fur, rough=0.8, bevel=0.35)]               # head
++    for sx in (-1, 1):
++        hp += [k.cyl(0.35, 1.3, (sx * 1.4, 0, 9.0), horn, rot=(0, sx * 25, 0), r2=0.08, sides=12),   # horns
++               k.sphere(0.6, (sx * 0.8, 1.55, 7.7), "#ffffff", rough=0.3),                           # googly eyes
++               k.sphere(0.27, (sx * 0.8, 2.05, 7.6), dark, rough=0.2),
++               k.sphere(0.32, (sx * 1.45, 1.62, 6.75), "#f472b6", scale=(1, 0.3, 0.6))]               # blush
++    hp.append(k.box((2.2, 0.2, 0.7), (0, 1.62, 6.5), dark, bevel=0.1))                    # big grin
++    for tx in (-0.7, -0.25, 0.25, 0.7):
++        hp.append(k.box((0.3, 0.12, 0.28), (tx, 1.72, 6.75), "#ffffff", bevel=0.03))      # teeth
++    for o in hp:
++        loc = o.location.copy()
++        o.parent = head
++        o.location = loc - head.location
++    for sx, nm in ((-1, "L"), (1, "R")):                                                  # arms on pivots
++        piv = bpy.data.objects.new("mon_arm_" + nm, None)
++        bpy.context.scene.collection.objects.link(piv)
++        piv.parent = k.root
++        piv.location = (sx * 2.5, 0.1, 5.3)
++        piv["side"] = sx
++        parts = [k.box((1.1, 1.1, 3.0), (sx * 0.3, 0, -1.4), fur, rough=0.8, bevel=0.2),      # arm
++                 k.box((1.5, 1.4, 1.3), (sx * 0.3, 0.1, -3.3), light, rough=0.8, bevel=0.25)]  # hand
++        for fx in (-0.45, 0.0, 0.45):
++            parts.append(k.box((0.3, 0.35, 0.5), (sx * 0.3 + fx, 0.55, -4.1), "#f8fafc", bevel=0.05))  # claws
++        for o in parts:
++            loc = o.location.copy()
++            o.parent = piv
++            o.location = loc
++        piv.rotation_euler = (0, math.radians(sx * 12), 0)
++
++
+ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
+     style, _, arg = str(style_spec).partition(":")
+     k = proplib.Kit("bug_" + style)
+@@ -212,6 +261,8 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
+     elif style == "gatekeeper":                      # "gatekeeper", "gatekeeper:reach", "gatekeeper:wide:red"
+         opts = arg.split(":") if arg else []
+         gatekeeper(k, pose=next((o for o in opts if o in ("down", "reach", "wide")), "down"), red="red" in opts)
++    elif style == "monster":
++        monster(k, fur=arg or "#7c3aed")
+     else:
+         raise ValueError("unknown creature style %r" % style_spec)
+     k.root.location = loc
 diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
 index 87e808e..c007fbf 100644
 --- a/bounce/render/proplib.py
@@ -248,6 +326,33 @@ index 87e808e..c007fbf 100644
  
  
  def build(name, parent=None):
+diff --git a/bounce/render/sets.py b/bounce/render/sets.py
+index 07ab880..5d0f323 100644
+--- a/bounce/render/sets.py
++++ b/bounce/render/sets.py
+@@ -1293,6 +1293,22 @@ def prop(p, fps=24):
+                     w.rotation_euler = (0, math.radians(-sx * (30 + 25 * math.sin(i / fps * 2 * math.pi * rate))),
+                                         math.radians(sx * 10))           # V-shaped, beating around 30 deg up
+                     w.keyframe_insert("rotation_euler", frame=i + 1)
++        arms = [o for o in _all_children(r) if o.name.startswith("mon_arm")]
++        heads = [o for o in _all_children(r) if o.name.startswith("mon_head")]
++        if arms and p.get("path") and p.get("dance"):   # the dancing monster: arms + head on the dancers' beat
++            beat = p.get("beat", 0.5)
++            t_end = p["path"][-1][0]
++            for i in range(int(t_end * fps) + 2):
++                b = (i / fps) / beat
++                s_ = math.sin(math.pi * b)                 # one side per beat
++                for w in arms:
++                    sx = w.get("side", 1)
++                    up = max(0.0, s_ if sx > 0 else -s_)   # the arms take turns going up over the head
++                    w.rotation_euler = (math.radians(-10 + 25 * abs(s_)), math.radians(sx * (35 + 120 * up)), 0)
++                    w.keyframe_insert("rotation_euler", frame=i + 1)
++                for h in heads:
++                    h.rotation_euler = (math.radians(-6 * abs(s_)), math.radians(-12 * s_), math.radians(8 * s_))
++                    h.keyframe_insert("rotation_euler", frame=i + 1)
+         if p.get("kind") == "turkey" and p.get("path"):
+             sc = p.get("scale", 1.0) * (p.get("size_mult", 1.0))
+             MOVERS.append(dict(objs=_all_children(r), keys=[(k[0], k[1], k[2], k[4] if len(k) > 4 else z)
 diff --git a/bounce/scenes/dancetest.py b/bounce/scenes/dancetest.py
 new file mode 100644
 index 0000000..643f63d
@@ -301,7 +406,7 @@ index dfe6484..d7a5551 100644
  
  
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..26ea1ae 100644
+index 5d795e3..7223df0 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
 @@ -29,7 +29,7 @@ plan.json
@@ -313,7 +418,30 @@ index 5d795e3..26ea1ae 100644
  lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
  Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
  <= 2.2 s, size/angle variety, follow on walkers, a low kick shot on every fall, a punch on reactions).
-@@ -617,6 +617,10 @@ def build_beat(plan, i):
+@@ -260,6 +260,13 @@ def add_turkeys(S, b, at, actors):
+                     for (t, _x, _y, _yw, z, pt) in keys]
+         # cooties creatures: "z_keys" [["w3", -9], ["w5", 0]] (rise out of the sand / dive), "hover": 0.3 (buzzing
+         # bob for fliers), "scale_keys" [["w9", 1], ["w11", 0.2]] (shrink / grow, x the base scale)
++        if tk.get("dance"):                          # a dancing creature: bounce + sway on the dancers' beat
++            sc_ = tk.get("scale", 1.0)
++            if not tk.get("walk"):                   # standing still: key every frame so the bounce stays round
++                keys = [(i / 24.0, x, y, yaw, tk.get("z", 0.0), 0.0) for i in range(int(S.duration * 24) + 2)]
++            keys = [(t, x_, y_, yw + 10 * math.sin(math.pi * t / A.DANCE_BEAT),
++                     z + 0.09 * sc_ * A._hop(t / A.DANCE_BEAT), pt + 4 * abs(math.sin(math.pi * t / A.DANCE_BEAT)))
++                    for (t, x_, y_, yw, z, pt) in keys]
+         zk = [(at(w), v) for w, v in tk.get("z_keys", [])]
+         sk = [(at(w), v) for w, v in tk.get("scale_keys", [])]
+         hov = tk.get("hover", 0.0)
+@@ -280,7 +287,7 @@ def add_turkeys(S, b, at, actors):
+                      base * _lerp(sk, t, 1.0))
+                     for (t, x_, y_, yw, z, pt) in keys]
+         S.props.append(dict(kind="turkey", pos=(x, y, 0.0), yaw=yaw, scale=tk.get("scale", 1.0), path=keys,
+-                            vis=vis, style=tk.get("style", "turkey")))
++                            vis=vis, style=tk.get("style", "turkey"), dance=bool(tk.get("dance"))))
+         out[tk["id"]] = (x, y)
+     return out
+ 
+@@ -617,6 +624,10 @@ def build_beat(plan, i):
              reactions.append((t, a))
          elif verb == "loop":                         # repeated arm motion: scrub / stir / sharpen
              A.loop(a, t, at(d["until"]) if "until" in d else dur, kind=d.get("kind", "scrub"))
@@ -324,7 +452,7 @@ index 5d795e3..26ea1ae 100644
          elif verb == "sit":                          # {"on": "chair2" | "bench1" | "bed" | "swing1" | "floor", "h"}
              on = d.get("on", "floor")
              if on == "floor":
-@@ -774,7 +778,7 @@ def build_beat(plan, i):
+@@ -774,7 +785,7 @@ def build_beat(plan, i):
              U.alive_layer(a, 0.0, dur)               # busy characters never freeze between actions
      # held reaction poses relax back to rest after ~1.6 s unless something else moves the arms first
      UPPER = ("pose", "point", "wave", "shock", "selfie", "photo", "hold", "eat", "give", "sit", "lie", "sleep",

@@ -27,4 +27,6 @@ In this town, if you stop dancing, you turn into a pigeon. The music comes from 
 | pigeons pop back | | cafeteria | 8 pigeons become people with sparkles | yes (`unturkey`) |
 | press play / pigeon | boombox | cafeteria | Cherry points at it, Jax forgets to dance, pigeon; everyone dances | yes |
 
+The giant dancing monster (added 2026-12-21, no script change) dances behind the hook, the boombox line, "nobody has ever seen it stop", and the last line, which moves outside: the whole town dances with it while Jax turns into a pigeon.
+
 Waiver printed by `check`: "gave" (her legs gave up = she bends over, out of energy).
