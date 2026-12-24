@@ -1,0 +1,129 @@
+{
+ "cast": {
+  "me": "cherry",
+  "mom": "mom",
+  "jax": "jax"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "text": "thumb",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "me": [
+     0,
+     1.6,
+     0
+    ],
+    "mom": [
+     0,
+     0.6,
+     0
+    ],
+    "jax": [
+     -3.4,
+     -1.2,
+     -15
+    ]
+   },
+   "flying": {
+    "mom": 5.3,
+    "me": 0.7
+   },
+   "contacts": [
+    [
+     "me",
+     "mom",
+     0,
+     "end"
+    ]
+   ],
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       172,
+       172
+      ],
+      "arms.raise": [
+       -14,
+       -14
+      ],
+      "head.nod": -4
+     },
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       12,
+       12
+      ],
+      "arms.raise": [
+       30,
+       30
+      ],
+      "head.nod": 12
+     },
+     "face": "terror",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": "hips",
+     "face": "evil",
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "sky_portal",
+     "name": "portal",
+     "pos": [
+      0,
+      -2.5,
+      12.6
+     ],
+     "scale": 1.0
+    },
+    {
+     "prop": "town_clock_259",
+     "name": "clock",
+     "pos": [
+      4.2,
+      -2.6,
+      0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "mom"
+     ],
+     "size": "medium",
+     "height": "ground",
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    }
+   ],
+   "look": "dusk"
+  }
+ ]
+}

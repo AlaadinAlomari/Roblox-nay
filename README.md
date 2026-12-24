@@ -52,3 +52,13 @@ It also uses two extra hand-built outfits (`characters/cherry_nohat`, `character
    (should say 0 problems), then `python make_video.py final cherry_on_top`.
 
 The video ends up at `bounce/clips/cherry_on_top/out.mp4` (1080x1920).
+
+## Video: "Don't Be Last" (59 s)
+
+Everything is in `videos/last_in_line/`: script, `plan.json`, voice, thumbnail and `youtube.txt` (title, description, tags,
+pinned comment). `tools/make_plan_last_in_line.py` writes the plan; `tools/make_thumb.py` puts the text on the thumbnail.
+
+- The updated `engine-changes/town-story-engine.patch` adds the town clock, the shoes and the sky portal, and keeps 1 second
+  of silence after the last word so the end of a video is never cut off.
+- On a computer without a graphics card: `tools/stills.py` draws one picture per shot to review, and the final is rendered with
+  `python bounce/tools/story_render.py bounce/clips/last_in_line --res 1080x1920 --samples 2 --quality preview --jobs 2`.

@@ -1,0 +1,3986 @@
+{
+ "cast": {
+  "me": "cherry",
+  "mom": "mom",
+  "jax": "jax",
+  "grandma": "grandma",
+  "mayor": "mayor",
+  "tess": "tess",
+  "ben": "ben",
+  "theo": "theo",
+  "nora": "nora",
+  "zoe": "zoe",
+  "kai": "kai",
+  "lily": "lily",
+  "milo": "milo",
+  "lunchlady": "lunchlady",
+  "dex": "dex"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "text": "In this town, if you're last in line at three o'clock, you're gone. Forever.",
+   "set": "school_front",
+   "place": {
+    "tess": [
+     0,
+     0.5,
+     0
+    ],
+    "theo": [
+     -4.8,
+     0.5,
+     -30
+    ],
+    "nora": [
+     -9,
+     0.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "tess",
+     "do": "fly",
+     "at": 0,
+     "h": 4.2,
+     "dur": 0.5
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       165,
+       165
+      ],
+      "arms.raise": [
+       -40,
+       -40
+      ],
+      "legs.raise": [
+       14,
+       14
+      ],
+      "head.nod": -14
+     },
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "tess",
+     "do": "fly",
+     "at": "w11",
+     "h": 15,
+     "dur": 0.8
+    },
+    {
+     "who": "tess",
+     "do": "hide",
+     "at": "w11+0.45"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": 0.15,
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "w11",
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "theo",
+     "do": "look",
+     "at": "w12",
+     "nod": -25
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "tess",
+     "size": "medium",
+     "az": 20,
+     "world_az": true,
+     "height": "ground",
+     "follow": true
+    },
+    {
+     "at": "w8",
+     "on": "prop:clock",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w11-0.1",
+     "on": [
+      "tess",
+      "theo"
+     ],
+     "size": "wide",
+     "az": 15,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w13",
+     "on": [
+      "theo",
+      "nora"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "props": [
+    {
+     "prop": "town_clock_300",
+     "name": "clock",
+     "pos": [
+      -15,
+      -3.6,
+      0
+     ]
+    },
+    {
+     "prop": "sky_portal",
+     "name": "portal",
+     "pos": [
+      0,
+      0.5,
+      15
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.8
+    ],
+    [
+     "ding",
+     "w9",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "The sky just sucks you up. Shoes and all.",
+   "set": "school_front",
+   "place": {
+    "ben": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "pose",
+     "at": "w2",
+     "pose": {
+      "arms.swing": [
+       165,
+       165
+      ],
+      "arms.raise": [
+       -40,
+       -40
+      ],
+      "legs.raise": [
+       14,
+       14
+      ],
+      "head.nod": -14
+     },
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "ben",
+     "do": "fly",
+     "at": "w3-0.1",
+     "h": 12.5,
+     "dur": 0.8
+    },
+    {
+     "who": "ben",
+     "do": "hide",
+     "at": "w3+0.35"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "ben",
+     "size": "wide",
+     "az": -20,
+     "world_az": true,
+     "height": "ground",
+     "kick": "w3"
+    },
+    {
+     "at": "w6-0.12",
+     "on": "prop:shoes",
+     "size": "medium",
+     "az": 15,
+     "world_az": true,
+     "height": "high"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "props": [
+    {
+     "prop": "sky_portal",
+     "name": "portal",
+     "pos": [
+      0,
+      0.5,
+      12.5
+     ]
+    },
+    {
+     "prop": "shoe_pair",
+     "name": "shoes",
+     "pos": [
+      0,
+      0.5,
+      0
+     ],
+     "show": "w3",
+     "path": [
+      [
+       0,
+       0,
+       0.5,
+       0,
+       0
+      ],
+      [
+       "w8-0.1",
+       0,
+       0.5,
+       0,
+       0
+      ],
+      [
+       "w8+0.35",
+       0,
+       0.5,
+       200,
+       14
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w8",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "It's two fifty-nine right now.",
+   "set": "school_front",
+   "place": {
+    "kai": [
+     -2.6,
+     0,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0.1,
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "kai",
+     "do": "point",
+     "at": "w2",
+     "xy": [
+      2.5,
+      -3
+     ],
+     "face": "scream"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "kai",
+      "prop:clock"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "props": [
+    {
+     "prop": "town_clock_259",
+     "name": "clock",
+     "pos": [
+      1.6,
+      -3.6,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "text": "And the last one in line? My mom.",
+   "set": "school_front",
+   "place": {
+    "jax": [
+     -8.4,
+     0.5,
+     50
+    ],
+    "grandma": [
+     -5,
+     0.5,
+     50
+    ],
+    "theo": [
+     -1.6,
+     0.5,
+     50
+    ],
+    "mom": [
+     1.9,
+     0.5,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w6",
+     "pose": "hands_on_head",
+     "face": "terror"
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "at": 0.2,
+     "nod": -20
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "jax",
+      "grandma",
+      "theo",
+      "mom"
+     ],
+     "size": "medium",
+     "az": 48,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": [
+      "theo",
+      "mom"
+     ],
+     "size": "medium",
+     "az": 10,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "mom",
+     "size": "close",
+     "az": 0,
+     "world_az": true,
+     "punch": "w7"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "props": [
+    {
+     "prop": "sky_portal",
+     "name": "portal",
+     "pos": [
+      1.9,
+      0.5,
+      12.5
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     "w5",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "One minute earlier, she was safe.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     -3.6,
+     0.5,
+     50
+    ],
+    "mom": [
+     0,
+     0.5,
+     15
+    ],
+    "kai": [
+     3.6,
+     0.5,
+     50
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mom",
+     "do": "wave",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:clock",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w3-0.05",
+     "on": "mom",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "props": [
+    {
+     "prop": "town_clock_258",
+     "name": "clock",
+     "pos": [
+      7,
+      -3.6,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "text": "See, everybody finds a line before three.",
+   "set": "school_front",
+   "place": {
+    "lily": [
+     -7,
+     0.5,
+     50
+    ],
+    "theo": [
+     4,
+     0.8,
+     90
+    ],
+    "zoe": [
+     8,
+     0.2,
+     90
+    ],
+    "milo": [
+     12,
+     0.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "theo",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -3.6,
+      0.5
+     ],
+     "stop": true
+    },
+    {
+     "who": "zoe",
+     "do": "run",
+     "at": 0,
+     "to": [
+      0,
+      0.5
+     ],
+     "stop": true
+    },
+    {
+     "who": "milo",
+     "do": "run",
+     "at": 0.1,
+     "to": [
+      3.6,
+      0.5
+     ],
+     "stop": true
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "theo",
+     "do": "turn",
+     "at": "w4",
+     "yaw": 25
+    },
+    {
+     "who": "zoe",
+     "do": "turn",
+     "at": "w4",
+     "yaw": 20
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": "w5",
+     "yaw": 25
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "theo",
+     "size": "medium",
+     "az": 50,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "lily",
+      "theo",
+      "zoe",
+      "milo"
+     ],
+     "size": "medium",
+     "az": 40,
+     "world_az": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "The lunch line.",
+   "set": "cafeteria",
+   "place": {
+    "kai": [
+     -1.8,
+     0.5,
+     20
+    ],
+    "nora": [
+     1.8,
+     0.5,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": 0,
+     "item": "tray"
+    },
+    {
+     "who": "nora",
+     "do": "hold",
+     "at": 0,
+     "item": "tray"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "kai",
+      "nora"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    1
+   ]
+  },
+  {
+   "text": "The bus line.",
+   "set": "school_front",
+   "place": {
+    "theo": [
+     -4.2,
+     1,
+     50
+    ],
+    "zoe": [
+     0,
+     1,
+     25
+    ],
+    "milo": [
+     4.4,
+     1,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "zoe",
+     "do": "hop",
+     "at": "w1"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "theo",
+      "zoe",
+      "milo"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "bus": "w1"
+  },
+  {
+   "text": "Grandma cuts like a ninja.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     -4.2,
+     0.5,
+     50
+    ],
+    "grandma": [
+     6.4,
+     3.4,
+     40
+    ],
+    "kai": [
+     5,
+     -1.2,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "grandma",
+     "do": "jump",
+     "at": "w1-0.25",
+     "dx": -6.6,
+     "dy": -2.4,
+     "height": 4.5
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": "w3",
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "pose",
+     "at": "w4",
+     "pose": "arms_crossed",
+     "face": "smug"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "grandma",
+      "kai"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w3+0.1",
+     "on": [
+      "nora",
+      "grandma",
+      "kai"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w1-0.1",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "The mayor stopped to tie one shoe.",
+   "set": "school_front",
+   "place": {
+    "lily": [
+     -6.4,
+     0.5,
+     90
+    ],
+    "theo": [
+     -3,
+     0.5,
+     90
+    ],
+    "mayor": [
+     1.6,
+     0.5,
+     35
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w2-0.1",
+     "pose": {
+      "torso.pitch": 48,
+      "head.nod": 12,
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       25,
+       25
+      ]
+     },
+     "face": "neutral",
+     "keep": true
+    },
+    {
+     "who": "lily",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -9,
+      0.5
+     ]
+    },
+    {
+     "who": "theo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -5.6,
+      0.5
+     ]
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": "w6+0.25",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "theo",
+      "mayor"
+     ],
+     "size": "wide",
+     "az": 30,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "mayor",
+     "size": "medium",
+     "az": 20,
+     "world_az": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "props": [
+    {
+     "prop": "one_shoe",
+     "name": "shoe",
+     "pos": [
+      0.9,
+      2.0,
+      0
+     ],
+     "yaw": 30
+    }
+   ]
+  },
+  {
+   "text": "Now we need a new mayor.",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     1.6,
+     0.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "fly",
+     "at": 0,
+     "h": 12.5,
+     "dur": 0.6
+    },
+    {
+     "who": "mayor",
+     "do": "hide",
+     "at": 0.36
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       165,
+       165
+      ],
+      "arms.raise": [
+       -40,
+       -40
+      ],
+      "legs.raise": [
+       14,
+       14
+      ],
+      "head.nod": -14
+     },
+     "face": "scream",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w2+0.05",
+     "on": "prop:shoe",
+     "size": "medium",
+     "az": 15,
+     "world_az": true,
+     "height": "high"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "props": [
+    {
+     "prop": "sky_portal",
+     "name": "portal",
+     "pos": [
+      1.6,
+      0.5,
+      12.5
+     ]
+    },
+    {
+     "prop": "one_shoe",
+     "name": "shoe",
+     "pos": [
+      0.9,
+      2.0,
+      0
+     ],
+     "yaw": 30
+    }
+   ]
+  },
+  {
+   "text": "Me? I'm too shy to say, no cutting.",
+   "set": "school_front",
+   "place": {
+    "zoe": [
+     -3.8,
+     0.5,
+     50
+    ],
+    "me": [
+     0,
+     0.5,
+     5
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "wave",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w2",
+     "pose": "cover",
+     "face": "blushing",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "me",
+     "size": "close",
+     "az": -12,
+     "world_az": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "So everybody cuts me.",
+   "set": "school_front",
+   "place": {
+    "me": [
+     0,
+     -1.4,
+     5
+    ],
+    "kai": [
+     4.5,
+     1.6,
+     90
+    ],
+    "milo": [
+     9,
+     3.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "kai",
+     "do": "scurry",
+     "at": 0,
+     "to": [
+      -4.4,
+      1.6
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "scurry",
+     "at": 0.1,
+     "to": [
+      -0.6,
+      3.0
+     ]
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "wide",
+     "az": 25,
+     "world_az": true
+    }
+   ],
+   "life": [
+    1,
+    0
+   ]
+  },
+  {
+   "text": "Mom is the only one who saves me a spot.",
+   "set": "school_front",
+   "place": {
+    "mom": [
+     -1.8,
+     -0.8,
+     0
+    ],
+    "me": [
+     9,
+     1.8,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "run",
+     "at": "w1",
+     "to": [
+      1.9,
+      1.4
+     ],
+     "stop": true
+    },
+    {
+     "who": "mom",
+     "do": "wave",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w5",
+     "face": "joy"
+    },
+    {
+     "who": "mom",
+     "do": "hug",
+     "at": "w8",
+     "to": "me"
+    },
+    {
+     "who": "me",
+     "do": "turn",
+     "at": "w5",
+     "yaw": 20
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "me",
+     "size": "medium",
+     "az": 50,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w7",
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "not_shown": {
+    "spot": "the gap in the line that Cherry runs into"
+   }
+  },
+  {
+   "text": "Then Jax showed up.",
+   "set": "school_front",
+   "place": {
+    "jax": [
+     3,
+     0.5,
+     80
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -1,
+      0.5
+     ]
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "az": 45,
+     "world_az": true,
+     "height": "ground",
+     "follow": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "He cut Grandma. He cut the whole school.",
+   "set": "school_front",
+   "place": {
+    "jax": [
+     7.5,
+     3.4,
+     90
+    ],
+    "grandma": [
+     4,
+     0,
+     20
+    ],
+    "theo": [
+     0.4,
+     0,
+     20
+    ],
+    "nora": [
+     -3.2,
+     0,
+     20
+    ],
+    "lily": [
+     -6.8,
+     0,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -13,
+      3.4
+     ]
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "grandma",
+     "do": "pose",
+     "at": "w1",
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "w4",
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "w5",
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "w6",
+     "pose": "hands_on_head",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "jax",
+      "grandma"
+     ],
+     "size": "medium",
+     "az": 40,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": [
+      "theo",
+      "nora",
+      "lily"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "And he shoved my mom to the very back.",
+   "set": "school_front",
+   "place": {
+    "jax": [
+     -6.4,
+     2.8,
+     -60
+    ],
+    "mom": [
+     -3.6,
+     3,
+     58
+    ],
+    "me": [
+     -10.5,
+     -1,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w1",
+     "pose": "hold_forward",
+     "face": "evil"
+    },
+    {
+     "who": "mom",
+     "do": "backwards",
+     "at": "w2",
+     "dist": 9,
+     "dur": 0.75
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w2",
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "fall_back",
+     "at": "w2+0.75"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w3",
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "sfx",
+     "at": "w2",
+     "name": "punch_light",
+     "gain": 0.9
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "jax",
+      "mom"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "mom",
+     "size": "medium",
+     "az": 30,
+     "world_az": true,
+     "height": "high",
+     "pose_at": "w7"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "contacts": [
+    [
+     "jax",
+     "mom",
+     0,
+     "w4"
+    ]
+   ]
+  },
+  {
+   "text": "Ten seconds.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     -3,
+     0,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": 0.1,
+     "pose": "hands_on_head",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "nora",
+      "prop:clock"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "props": [
+    {
+     "prop": "town_clock_259",
+     "name": "clock",
+     "pos": [
+      1,
+      -3.6,
+      0
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "text": "10",
+     "pos": [
+      -3,
+      0,
+      7.4
+     ],
+     "show": 0,
+     "color": "#ef4444",
+     "size": 1.4
+    }
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "I ran and stood behind her, so I'd be last.",
+   "set": "school_front",
+   "place": {
+    "me": [
+     -6,
+     4.0,
+     -90
+    ],
+    "theo": [
+     -4.5,
+     -1,
+     50
+    ],
+    "mom": [
+     0,
+     0,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "run",
+     "at": 0,
+     "to": [
+      4.4,
+      2.6
+     ],
+     "stop": true
+    },
+    {
+     "who": "me",
+     "do": "turn",
+     "at": "w4",
+     "yaw": 10
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w8",
+     "pose": "hips",
+     "face": "angry",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": -50,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    1
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "No, sweetie, she said, and stepped behind me.",
+   "set": "school_front",
+   "place": {
+    "me": [
+     1.8,
+     -1.6,
+     0
+    ],
+    "mom": [
+     -1.8,
+     2,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "walk",
+     "at": "w3",
+     "to": [
+      5.4,
+      1.8
+     ]
+    },
+    {
+     "who": "mom",
+     "do": "turn",
+     "at": "w6",
+     "yaw": 10
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w5",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "close",
+     "az": -10,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": [
+      "me",
+      "mom"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "pose_at": "w7+0.3"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "I stepped back. She stepped back.",
+   "set": "school_front",
+   "place": {
+    "theo": [
+     -6,
+     -1,
+     50
+    ],
+    "mom": [
+     1,
+     2.4,
+     80
+    ],
+    "me": [
+     -2.4,
+     -1.2,
+     80
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "backwards",
+     "at": "w1-0.1",
+     "dist": 6.8,
+     "dur": 0.7
+    },
+    {
+     "who": "mom",
+     "do": "backwards",
+     "at": "w4-0.1",
+     "dist": 6.8,
+     "dur": 0.7
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w3",
+     "face": "angry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 50,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w3",
+     "on": "mom",
+     "size": "medium",
+     "az": 45,
+     "world_az": true,
+     "follow": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Five seconds. The sky opened. Her feet left the ground.",
+   "set": "school_front",
+   "place": {
+    "me": [
+     -4.4,
+     0.5,
+     -20
+    ],
+    "mom": [
+     0.4,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "at": "w2",
+     "nod": -25
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w4",
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "fly",
+     "at": "w6",
+     "h": 2.6,
+     "dur": 0.8
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w6",
+     "pose": {
+      "arms.swing": [
+       165,
+       165
+      ],
+      "arms.raise": [
+       -40,
+       -40
+      ],
+      "legs.raise": [
+       14,
+       14
+      ],
+      "head.nod": -14
+     },
+     "face": "terror",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w6",
+     "pose": "hands_on_head",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": "mom",
+     "size": "wide",
+     "az": 10,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w5+0.1",
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "sky_portal",
+     "name": "portal",
+     "pos": [
+      0.4,
+      0.5,
+      11
+     ],
+     "show": "w4"
+    }
+   ],
+   "signs": [
+    {
+     "text": "5",
+     "pos": [
+      0.4,
+      0,
+      7.2
+     ],
+     "show": 0,
+     "hide": "w2",
+     "color": "#ef4444",
+     "size": 1.4
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     "w2",
+     0.7
+    ],
+    [
+     "whoosh",
+     "w6",
+     0.6
+    ]
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "I caught her hand. It was pulling us both up.",
+   "set": "school_front",
+   "place": {
+    "me": [
+     0,
+     1.0,
+     0
+    ],
+    "mom": [
+     0,
+     0.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       172,
+       172
+      ],
+      "arms.raise": [
+       -14,
+       -14
+      ],
+      "head.nod": -20
+     },
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       12,
+       12
+      ],
+      "arms.raise": [
+       16,
+       16
+      ],
+      "head.nod": 22
+     },
+     "face": "terror",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "fly",
+     "at": "w6",
+     "h": 2.4,
+     "dur": 1.0
+    },
+    {
+     "who": "mom",
+     "do": "fly",
+     "at": "w6",
+     "h": 8.0,
+     "dur": 1.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 25,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": -20,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "flying": {
+    "mom": 5.6
+   },
+   "props": [
+    {
+     "prop": "sky_portal",
+     "name": "portal",
+     "pos": [
+      0,
+      0.5,
+      16
+     ]
+    }
+   ],
+   "contacts": [
+    [
+     "me",
+     "mom",
+     0,
+     "end"
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w6",
+     0.6
+    ]
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Then I saw it. A line only has a last person if it has an end.",
+   "set": "school_front",
+   "place": {
+    "me": [
+     16,
+     2.5,
+     0
+    ],
+    "jax": [
+     -8.4,
+     0,
+     50
+    ],
+    "grandma": [
+     -5,
+     0,
+     50
+    ],
+    "theo": [
+     -1.6,
+     0,
+     50
+    ],
+    "zoe": [
+     1.8,
+     0,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w2",
+     "face": "shock"
+    },
+    {
+     "who": "zoe",
+     "do": "look",
+     "at": "w8",
+     "turn": 20
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": "w14",
+     "pose": "hands_on_head",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "az": 0,
+     "world_az": true,
+     "punch": "w2"
+    },
+    {
+     "at": "w4",
+     "on": [
+      "jax",
+      "grandma",
+      "theo",
+      "zoe"
+     ],
+     "size": "medium",
+     "az": 42,
+     "world_az": true
+    },
+    {
+     "at": "w9",
+     "on": [
+      "theo",
+      "zoe"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "THE END",
+     "over": "zoe",
+     "show": "w10",
+     "color": "#ef4444"
+    }
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Two. I dragged Mom to the front",
+   "set": "school_front",
+   "place": {
+    "me": [
+     6,
+     3.0,
+     90
+    ],
+    "mom": [
+     9.4,
+     3.0,
+     90
+    ],
+    "theo": [
+     0,
+     -1,
+     15
+    ],
+    "nora": [
+     -3.6,
+     -1,
+     15
+    ],
+    "grandma": [
+     -7.2,
+     -1,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -10,
+      3.0
+     ]
+    },
+    {
+     "who": "mom",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -6.6,
+      3.0
+     ]
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "larm.swing": -60,
+      "larm.raise": 20
+     },
+     "face": "angry",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "mom"
+     ],
+     "size": "wide",
+     "az": 45,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "me",
+      "mom"
+     ],
+     "size": "medium",
+     "az": 50,
+     "world_az": true,
+     "follow": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "flying": {
+    "mom": 2.2
+   },
+   "contacts": [
+    [
+     "me",
+     "mom",
+     0,
+     "end"
+    ]
+   ],
+   "signs": [
+    {
+     "text": "2",
+     "pos": [
+      -2,
+      -4,
+      8
+     ],
+     "show": 0,
+     "color": "#ef4444",
+     "size": 1.4
+    }
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "and grabbed Jax's hand.",
+   "set": "school_front",
+   "place": {
+    "me": [
+     1.8,
+     0.5,
+     -8
+    ],
+    "jax": [
+     -1.9,
+     0.5,
+     8
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.raise": 62
+     },
+     "face": "angry",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w1",
+     "pose": {
+      "larm.raise": 62
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "sfx",
+     "at": "w1",
+     "name": "punch_light",
+     "gain": 0.7
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "jax"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "punch": "w1"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "contacts": [
+    [
+     "me",
+     "jax",
+     0,
+     "end"
+    ]
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "One. Our line wasn't a line anymore. It was a circle.",
+   "set": "school_front",
+   "place": {
+    "me": [
+     0.0,
+     5.7,
+     0.0
+    ],
+    "jax": [
+     -3.35,
+     4.61,
+     36.0
+    ],
+    "lily": [
+     -5.42,
+     1.76,
+     72.0
+    ],
+    "theo": [
+     -5.42,
+     -1.76,
+     108.0
+    ],
+    "nora": [
+     -3.35,
+     -4.61,
+     144.0
+    ],
+    "grandma": [
+     -0.0,
+     -5.7,
+     180.0
+    ],
+    "milo": [
+     3.35,
+     -4.61,
+     216.0
+    ],
+    "zoe": [
+     5.42,
+     -1.76,
+     252.0
+    ],
+    "kai": [
+     5.42,
+     1.76,
+     288.0
+    ],
+    "mom": [
+     3.35,
+     4.61,
+     324.0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "grandma",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w7",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me",
+      "jax"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": [
+      "mom",
+      "me",
+      "jax"
+     ],
+     "size": "wide",
+     "az": 20,
+     "world_az": true,
+     "height": "high"
+    },
+    {
+     "at": "w8",
+     "on": "prop:ring",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "top"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "frames": [
+    {
+     "name": "ring",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      14,
+      14,
+      6
+     ]
+    }
+   ],
+   "not_shown": {
+    "circle": "the ring of people is the circle"
+   },
+   "contacts": [
+    [
+     "me",
+     "jax",
+     0,
+     "end"
+    ],
+    [
+     "jax",
+     "lily",
+     0,
+     "end"
+    ],
+    [
+     "lily",
+     "theo",
+     0,
+     "end"
+    ],
+    [
+     "theo",
+     "nora",
+     0,
+     "end"
+    ],
+    [
+     "nora",
+     "grandma",
+     0,
+     "end"
+    ],
+    [
+     "grandma",
+     "milo",
+     0,
+     "end"
+    ],
+    [
+     "milo",
+     "zoe",
+     0,
+     "end"
+    ],
+    [
+     "zoe",
+     "kai",
+     0,
+     "end"
+    ],
+    [
+     "kai",
+     "mom",
+     0,
+     "end"
+    ],
+    [
+     "mom",
+     "me",
+     0,
+     "end"
+    ]
+   ],
+   "signs": [
+    {
+     "text": "1",
+     "pos": [
+      0,
+      5.0,
+      7.4
+     ],
+     "show": 0,
+     "hide": "w3",
+     "color": "#ef4444",
+     "size": 1.4
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w10",
+     0.7
+    ]
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Nobody moved. Nobody was last.",
+   "set": "school_front",
+   "place": {
+    "me": [
+     0.0,
+     5.7,
+     0.0
+    ],
+    "jax": [
+     -3.35,
+     4.61,
+     36.0
+    ],
+    "lily": [
+     -5.42,
+     1.76,
+     72.0
+    ],
+    "theo": [
+     -5.42,
+     -1.76,
+     108.0
+    ],
+    "nora": [
+     -3.35,
+     -4.61,
+     144.0
+    ],
+    "grandma": [
+     -0.0,
+     -5.7,
+     180.0
+    ],
+    "milo": [
+     3.35,
+     -4.61,
+     216.0
+    ],
+    "zoe": [
+     5.42,
+     -1.76,
+     252.0
+    ],
+    "kai": [
+     5.42,
+     1.76,
+     288.0
+    ],
+    "mom": [
+     3.35,
+     4.61,
+     324.0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "worried",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "worried",
+     "keep": true
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "worried",
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "worried",
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "worried",
+     "keep": true
+    },
+    {
+     "who": "grandma",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "worried",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "worried",
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "worried",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "worried",
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "worried",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w2",
+     "nod": -15
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me",
+      "jax"
+     ],
+     "size": "medium",
+     "az": -15,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w2",
+     "on": "prop:clock",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "contacts": [
+    [
+     "me",
+     "jax",
+     0,
+     "end"
+    ],
+    [
+     "jax",
+     "lily",
+     0,
+     "end"
+    ],
+    [
+     "lily",
+     "theo",
+     0,
+     "end"
+    ],
+    [
+     "theo",
+     "nora",
+     0,
+     "end"
+    ],
+    [
+     "nora",
+     "grandma",
+     0,
+     "end"
+    ],
+    [
+     "grandma",
+     "milo",
+     0,
+     "end"
+    ],
+    [
+     "milo",
+     "zoe",
+     0,
+     "end"
+    ],
+    [
+     "zoe",
+     "kai",
+     0,
+     "end"
+    ],
+    [
+     "kai",
+     "mom",
+     0,
+     "end"
+    ],
+    [
+     "mom",
+     "me",
+     0,
+     "end"
+    ]
+   ],
+   "props": [
+    {
+     "prop": "town_clock_300",
+     "name": "clock",
+     "pos": [
+      13,
+      -3.6,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w2",
+     0.7
+    ]
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "The sky got so confused, it spat everybody back out.",
+   "set": "school_front",
+   "place": {
+    "tess": [
+     -4.2,
+     -0.8,
+     0
+    ],
+    "ben": [
+     0,
+     0.8,
+     0
+    ],
+    "dex": [
+     4.2,
+     -0.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "tess",
+     "do": "show",
+     "at": "w6-0.6"
+    },
+    {
+     "who": "tess",
+     "do": "drop",
+     "at": "w6",
+     "height": 11,
+     "face": "dizzy"
+    },
+    {
+     "who": "ben",
+     "do": "show",
+     "at": "w7-0.6"
+    },
+    {
+     "who": "ben",
+     "do": "drop",
+     "at": "w7",
+     "height": 11,
+     "face": "dizzy"
+    },
+    {
+     "who": "dex",
+     "do": "show",
+     "at": "w8-0.5"
+    },
+    {
+     "who": "dex",
+     "do": "drop",
+     "at": "w8+0.1",
+     "height": 11,
+     "face": "dizzy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:portal",
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w5+0.1",
+     "on": [
+      "tess",
+      "ben",
+      "dex"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "high",
+     "pose_at": "w9+0.3"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "sky_portal",
+     "name": "portal",
+     "pos": [
+      0,
+      0.5,
+      13
+     ],
+     "path": [
+      [
+       0,
+       0,
+       0.5,
+       0,
+       13
+      ],
+      [
+       "w5",
+       0,
+       0.5,
+       900,
+       13
+      ],
+      [
+       "w9",
+       0,
+       0.5,
+       1200,
+       14
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w5",
+     0.7
+    ]
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Even the mayor. Still tying his shoe.",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     0,
+     0.5,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "torso.pitch": 48,
+      "head.nod": 12,
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       25,
+       25
+      ]
+     },
+     "face": "neutral",
+     "keep": true
+    },
+    {
+     "who": "mayor",
+     "do": "fly",
+     "at": 0.05,
+     "h": 0,
+     "dur": 0.55
+    },
+    {
+     "who": "mayor",
+     "do": "sfx",
+     "at": "w2",
+     "name": "thud",
+     "gain": 0.8
+    },
+    {
+     "who": "mayor",
+     "do": "loop",
+     "at": "w3",
+     "kind": "scrub"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "ground",
+     "pose_at": 0.6,
+     "kick": "w2"
+    },
+    {
+     "at": "w3",
+     "on": "mayor",
+     "size": "medium",
+     "az": 15,
+     "world_az": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "flying": {
+    "mayor": 14
+   },
+   "props": [
+    {
+     "prop": "one_shoe",
+     "name": "shoe",
+     "pos": [
+      -0.9,
+      2.2,
+      0
+     ],
+     "yaw": 30
+    }
+   ]
+  },
+  {
+   "text": "But Jax hates circles.",
+   "set": "school_front",
+   "place": {
+    "me": [
+     0.0,
+     5.7,
+     0.0
+    ],
+    "jax": [
+     -3.35,
+     4.61,
+     36.0
+    ],
+    "lily": [
+     -5.42,
+     1.76,
+     72.0
+    ],
+    "theo": [
+     -5.42,
+     -1.76,
+     108.0
+    ],
+    "nora": [
+     -3.35,
+     -4.61,
+     144.0
+    ],
+    "grandma": [
+     -0.0,
+     -5.7,
+     180.0
+    ],
+    "milo": [
+     3.35,
+     -4.61,
+     216.0
+    ],
+    "zoe": [
+     5.42,
+     -1.76,
+     252.0
+    ],
+    "kai": [
+     5.42,
+     1.76,
+     288.0
+    ],
+    "mom": [
+     3.35,
+     4.61,
+     324.0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "grandma",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "angry",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "jax"
+     ],
+     "size": "medium",
+     "az": 20,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": "jax",
+     "size": "close",
+     "az": 36,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "contacts": [
+    [
+     "me",
+     "jax",
+     0,
+     "end"
+    ],
+    [
+     "jax",
+     "lily",
+     0,
+     "end"
+    ],
+    [
+     "lily",
+     "theo",
+     0,
+     "end"
+    ],
+    [
+     "theo",
+     "nora",
+     0,
+     "end"
+    ],
+    [
+     "nora",
+     "grandma",
+     0,
+     "end"
+    ],
+    [
+     "grandma",
+     "milo",
+     0,
+     "end"
+    ],
+    [
+     "milo",
+     "zoe",
+     0,
+     "end"
+    ],
+    [
+     "zoe",
+     "kai",
+     0,
+     "end"
+    ],
+    [
+     "kai",
+     "mom",
+     0,
+     "end"
+    ],
+    [
+     "mom",
+     "me",
+     0,
+     "end"
+    ]
+   ]
+  },
+  {
+   "text": "He let go, jumped out, and yelled, I'm first!",
+   "set": "school_front",
+   "place": {
+    "me": [
+     0.0,
+     5.7,
+     0.0
+    ],
+    "jax": [
+     -3.35,
+     4.61,
+     36.0
+    ],
+    "lily": [
+     -5.42,
+     1.76,
+     72.0
+    ],
+    "theo": [
+     -5.42,
+     -1.76,
+     108.0
+    ],
+    "nora": [
+     -3.35,
+     -4.61,
+     144.0
+    ],
+    "grandma": [
+     -0.0,
+     -5.7,
+     180.0
+    ],
+    "milo": [
+     3.35,
+     -4.61,
+     216.0
+    ],
+    "zoe": [
+     5.42,
+     -1.76,
+     252.0
+    ],
+    "kai": [
+     5.42,
+     1.76,
+     288.0
+    ],
+    "mom": [
+     3.35,
+     4.61,
+     324.0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w1",
+     "pose": {
+      "arms.raise": [
+       4,
+       4
+      ]
+     },
+     "face": "angry"
+    },
+    {
+     "who": "jax",
+     "do": "jump",
+     "at": "w3-0.1",
+     "dx": -3.5,
+     "dy": 3.5,
+     "height": 3
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w7",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "grandma",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       60,
+       60
+      ]
+     },
+     "face": "happy",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "jax"
+     ],
+     "size": "wide",
+     "az": 25,
+     "world_az": true
+    },
+    {
+     "at": "w5+0.1",
+     "on": "jax",
+     "size": "medium",
+     "az": 36,
+     "world_az": true,
+     "height": "ground",
+     "punch": "w8"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "contacts": [
+    [
+     "me",
+     "jax",
+     0,
+     "end"
+    ],
+    [
+     "jax",
+     "lily",
+     0,
+     "end"
+    ],
+    [
+     "lily",
+     "theo",
+     0,
+     "end"
+    ],
+    [
+     "theo",
+     "nora",
+     0,
+     "end"
+    ],
+    [
+     "nora",
+     "grandma",
+     0,
+     "end"
+    ],
+    [
+     "grandma",
+     "milo",
+     0,
+     "end"
+    ],
+    [
+     "milo",
+     "zoe",
+     0,
+     "end"
+    ],
+    [
+     "zoe",
+     "kai",
+     0,
+     "end"
+    ],
+    [
+     "kai",
+     "mom",
+     0,
+     "end"
+    ],
+    [
+     "mom",
+     "me",
+     0,
+     "end"
+    ]
+   ]
+  },
+  {
+   "text": "And he was. First in a line of one.",
+   "set": "school_front",
+   "place": {
+    "jax": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": "hips",
+     "face": "smug",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "look",
+     "at": "w7",
+     "turn": 50
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": "w8",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "jax",
+     "size": "wide",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": "jax",
+     "size": "close",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "1st",
+     "over": "jax",
+     "show": "w3",
+     "hide": "w7-0.02",
+     "z": 7.4
+    }
+   ]
+  },
+  {
+   "text": "Guess who's also last.",
+   "set": "school_front",
+   "place": {
+    "jax": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "look",
+     "at": 0,
+     "nod": -25
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w3-0.05",
+     "pose": {
+      "arms.swing": [
+       165,
+       165
+      ],
+      "arms.raise": [
+       -40,
+       -40
+      ],
+      "legs.raise": [
+       14,
+       14
+      ],
+      "head.nod": -14
+     },
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "fly",
+     "at": "w3",
+     "h": 12.5,
+     "dur": 0.8
+    },
+    {
+     "who": "jax",
+     "do": "hide",
+     "at": "w3+0.45"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": "jax",
+     "size": "wide",
+     "az": 15,
+     "world_az": true,
+     "height": "ground",
+     "kick": "w3"
+    },
+    {
+     "at": "w3+0.55",
+     "on": "prop:shoes",
+     "size": "medium",
+     "az": 10,
+     "world_az": true,
+     "height": "high"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "sky_portal",
+     "name": "portal",
+     "pos": [
+      0,
+      0.5,
+      12.5
+     ]
+    },
+    {
+     "prop": "shoe_pair",
+     "name": "shoes",
+     "pos": [
+      0,
+      0.5,
+      0
+     ],
+     "show": "w3",
+     "path": [
+      [
+       0,
+       0,
+       0.5,
+       0,
+       0
+      ],
+      [
+       "w3+0.95",
+       0,
+       0.5,
+       0,
+       0
+      ],
+      [
+       "w3+1.35",
+       0,
+       0.5,
+       200,
+       14
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w3",
+     0.9
+    ],
+    [
+     "ui_pop",
+     "w3+0.95",
+     0.6
+    ]
+   ]
+  }
+ ]
+}
