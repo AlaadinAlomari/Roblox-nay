@@ -1,0 +1,3859 @@
+{
+ "cast": {
+  "mom": "mom",
+  "jax": "jax",
+  "grandma": "grandma",
+  "mayor": "mayor",
+  "theo": "theo",
+  "nora": "nora",
+  "kai": "kai",
+  "lily": "lily",
+  "ben": "ben",
+  "me": "cherry"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "text": "In this town, you only get so many words. Say your last one, and you turn to stone. Forever.",
+   "set": "school_front",
+   "place": {
+    "lily": [
+     9.5,
+     1.4,
+     90
+    ],
+    "ben": [
+     0,
+     0.8,
+     0
+    ],
+    "nora": [
+     -4.4,
+     -1,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "ben",
+     "do": "wave",
+     "at": 0.1,
+     "face": "happy"
+    },
+    {
+     "who": "ben",
+     "do": "look",
+     "at": "w7",
+     "nod": -25
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "at": "w10",
+     "pose": "hands_on_head",
+     "face": "terror"
+    },
+    {
+     "who": "ben",
+     "do": "stone",
+     "at": "w14",
+     "to": 1,
+     "dur": 1.0
+    },
+    {
+     "who": "lily",
+     "do": "run",
+     "at": 0,
+     "to": [
+      3.6,
+      1.4
+     ]
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "lily",
+     "do": "stone",
+     "at": 0.55,
+     "to": 1,
+     "dur": 0.35
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       95,
+       95
+      ],
+      "arms.raise": [
+       8,
+       8
+      ],
+      "head.nod": -6
+     },
+     "face": "scream"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "ben",
+      "nora"
+     ],
+     "size": "medium",
+     "az": -6,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": "ben",
+     "size": "medium",
+     "az": 14,
+     "world_az": true,
+     "punch": "w10"
+    },
+    {
+     "at": "w16",
+     "on": "ben",
+     "size": "medium",
+     "az": -8,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "9",
+     "over": "ben",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop",
+     "hide": "w2"
+    },
+    {
+     "text": "8",
+     "over": "ben",
+     "show": "w2",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w3"
+    },
+    {
+     "text": "7",
+     "over": "ben",
+     "show": "w3",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w4"
+    },
+    {
+     "text": "6",
+     "over": "ben",
+     "show": "w4",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w5"
+    },
+    {
+     "text": "5",
+     "over": "ben",
+     "show": "w5",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w6"
+    },
+    {
+     "text": "4",
+     "over": "ben",
+     "show": "w6",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w7"
+    },
+    {
+     "text": "3",
+     "over": "ben",
+     "show": "w7",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w9"
+    },
+    {
+     "text": "2",
+     "over": "ben",
+     "show": "w9",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w10"
+    },
+    {
+     "text": "1",
+     "over": "ben",
+     "show": "w10",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w13"
+    },
+    {
+     "text": "0",
+     "over": "ben",
+     "show": "w13",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding"
+    }
+   ],
+   "statues": [
+    "nora"
+   ],
+   "sfx": [
+    [
+     "rise",
+     "w10",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "My mom has three words left.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "cover",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": 12,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "3 WORDS",
+     "over": "mom",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.7,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ]
+  },
+  {
+   "text": "And Jax is about to make her scream.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     2.4,
+     1,
+     -35
+    ],
+    "jax": [
+     -7,
+     1,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -2.4,
+      1
+     ],
+     "stop": true
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w4",
+     "pose": "cover",
+     "face": "terror"
+    },
+    {
+     "who": "jax",
+     "do": "turn",
+     "at": "w5",
+     "yaw": -35
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "az": -40,
+     "world_az": true,
+     "height": "ground",
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": [
+      "mom",
+      "jax"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "3",
+     "over": "mom",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Here's how it works. Every word costs one.",
+   "set": "school_hall",
+   "place": {
+    "theo": [
+     2.8,
+     0.5,
+     -30
+    ],
+    "lily": [
+     -2.8,
+     0.5,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "theo",
+     "do": "wave",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "w5",
+     "pose": "shrug",
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "theo",
+      "lily"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "theo",
+     "size": "medium",
+     "az": 14,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "58",
+     "over": "theo",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w2"
+    },
+    {
+     "text": "57",
+     "over": "theo",
+     "show": "w2",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding",
+     "hide": "w3"
+    },
+    {
+     "text": "56",
+     "over": "theo",
+     "show": "w3",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding",
+     "hide": "w4"
+    },
+    {
+     "text": "55",
+     "over": "theo",
+     "show": "w4",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding",
+     "hide": "w5"
+    },
+    {
+     "text": "54",
+     "over": "theo",
+     "show": "w5",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding",
+     "hide": "w6"
+    },
+    {
+     "text": "53",
+     "over": "theo",
+     "show": "w6",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding",
+     "hide": "w7"
+    },
+    {
+     "text": "52",
+     "over": "theo",
+     "show": "w7",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding",
+     "hide": "w8"
+    },
+    {
+     "text": "51",
+     "over": "theo",
+     "show": "w8",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding"
+    },
+    {
+     "text": "90",
+     "over": "lily",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop"
+    }
+   ]
+  },
+  {
+   "text": "The mayor gave a long speech. He never finished it.",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     0,
+     0.5,
+     8
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "mayor",
+     "do": "stone",
+     "at": "w7",
+     "to": 1,
+     "dur": 0.8
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "medium",
+     "az": -14,
+     "world_az": true
+    },
+    {
+     "at": "w7-0.1",
+     "on": "mayor",
+     "size": "medium",
+     "az": 10,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "99",
+     "over": "mayor",
+     "show": 0,
+     "z": 8.6,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w2"
+    },
+    {
+     "text": "70",
+     "over": "mayor",
+     "show": "w2",
+     "z": 8.6,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding",
+     "hide": "w3"
+    },
+    {
+     "text": "40",
+     "over": "mayor",
+     "show": "w3",
+     "z": 8.6,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding",
+     "hide": "w4"
+    },
+    {
+     "text": "20",
+     "over": "mayor",
+     "show": "w4",
+     "z": 8.6,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding",
+     "hide": "w5"
+    },
+    {
+     "text": "5",
+     "over": "mayor",
+     "show": "w5",
+     "z": 8.6,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w6"
+    },
+    {
+     "text": "0",
+     "over": "mayor",
+     "show": "w6",
+     "z": 8.6,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding"
+    }
+   ],
+   "props": [
+    {
+     "prop": "microphone",
+     "name": "mic",
+     "pos": [
+      -1.6,
+      2.0,
+      0
+     ]
+    }
+   ],
+   "not_shown": {
+    "gave": "a speech at the microphone"
+   }
+  },
+  {
+   "text": "Grandma said, bless you. Stone.",
+   "set": "driveway",
+   "place": {
+    "grandma": [
+     2.6,
+     1,
+     -20
+    ],
+    "theo": [
+     -2.6,
+     1,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "theo",
+     "do": "face",
+     "at": 0,
+     "face": "dizzy"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": 0,
+     "pose": "cover",
+     "face": "dizzy"
+    },
+    {
+     "who": "theo",
+     "do": "hop",
+     "at": 0.05
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "grandma",
+     "do": "point",
+     "at": 0.1,
+     "xy": [
+      -3,
+      1
+     ],
+     "face": "happy"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": "w4",
+     "face": "terror"
+    },
+    {
+     "who": "grandma",
+     "do": "stone",
+     "at": "w5",
+     "to": 1,
+     "dur": 0.4
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "w5+0.15",
+     "pose": "hands_on_head",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "grandma",
+      "theo"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4+0.1",
+     "on": "grandma",
+     "size": "medium",
+     "az": 12,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "2",
+     "over": "grandma",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop",
+     "hide": "w3"
+    },
+    {
+     "text": "1",
+     "over": "grandma",
+     "show": "w3",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w4"
+    },
+    {
+     "text": "0",
+     "over": "grandma",
+     "show": "w4",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding"
+    }
+   ],
+   "not_shown": {
+    "bless": "Theo sneezed"
+   }
+  },
+  {
+   "text": "So nobody talks here.",
+   "set": "school_hall",
+   "place": {
+    "kai": [
+     4.6,
+     0.5,
+     -10
+    ],
+    "lily": [
+     0,
+     0.5,
+     0
+    ],
+    "theo": [
+     -4.6,
+     0.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0,
+     "pose": "cover",
+     "face": "worried"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": 0.1,
+     "pose": "cover",
+     "face": "worried"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": 0.2,
+     "pose": "cover",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "kai",
+      "lily",
+      "theo"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "31",
+     "over": "kai",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop"
+    },
+    {
+     "text": "88",
+     "over": "lily",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop"
+    },
+    {
+     "text": "50",
+     "over": "theo",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop"
+    }
+   ]
+  },
+  {
+   "text": "Mom hasn't talked to me in two years.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     2.8,
+     0.6,
+     20
+    ],
+    "me": [
+     -2.6,
+     0.6,
+     35
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "wave",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w3",
+     "pose": "cover",
+     "face": "sad"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w5",
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "3",
+     "over": "mom",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    },
+    {
+     "text": "183",
+     "over": "me",
+     "show": 0,
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w2"
+    },
+    {
+     "text": "182",
+     "over": "me",
+     "show": "w2",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w3"
+    },
+    {
+     "text": "181",
+     "over": "me",
+     "show": "w3",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w4"
+    },
+    {
+     "text": "180",
+     "over": "me",
+     "show": "w4",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w5"
+    },
+    {
+     "text": "179",
+     "over": "me",
+     "show": "w5",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w6"
+    },
+    {
+     "text": "178",
+     "over": "me",
+     "show": "w6",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w7"
+    },
+    {
+     "text": "177",
+     "over": "me",
+     "show": "w7",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w8"
+    },
+    {
+     "text": "176",
+     "over": "me",
+     "show": "w8",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true
+    }
+   ]
+  },
+  {
+   "text": "I thought she was mad at me.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "head.nod": 18
+     },
+     "face": "sad"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w5",
+     "face": "cry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": -12,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "175",
+     "over": "me",
+     "show": 0,
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w2"
+    },
+    {
+     "text": "174",
+     "over": "me",
+     "show": "w2",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w3"
+    },
+    {
+     "text": "173",
+     "over": "me",
+     "show": "w3",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w4"
+    },
+    {
+     "text": "172",
+     "over": "me",
+     "show": "w4",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w5"
+    },
+    {
+     "text": "171",
+     "over": "me",
+     "show": "w5",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w6"
+    },
+    {
+     "text": "170",
+     "over": "me",
+     "show": "w6",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w7"
+    },
+    {
+     "text": "169",
+     "over": "me",
+     "show": "w7",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true
+    }
+   ]
+  },
+  {
+   "text": "Then Jax saw her number.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     2.6,
+     0.8,
+     -25
+    ],
+    "jax": [
+     -2.6,
+     0.8,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "look",
+     "at": 0,
+     "nod": -22
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w4",
+     "pose": "hips",
+     "face": "evil"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "cover",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "jax"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "jax",
+     "size": "medium",
+     "az": 12,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "3",
+     "over": "mom",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "He stepped on her foot. Nothing.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     1.6,
+     0.8,
+     -20
+    ],
+    "jax": [
+     -1.6,
+     1.0,
+     45
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "cover",
+     "face": "worried"
+    },
+    {
+     "who": "jax",
+     "do": "hop",
+     "at": "w1+0.1"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0.5,
+     "face": "evil"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w4",
+     "pose": "cover",
+     "face": "terror"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w6",
+     "pose": "cover",
+     "face": "cry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "jax"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w6-0.1",
+     "on": "mom",
+     "size": "medium",
+     "az": 8,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "3",
+     "over": "mom",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w5",
+     0.8
+    ]
+   ],
+   "not_shown": {
+    "foot": "he lands right on her foot"
+   },
+   "look": "dusk"
+  },
+  {
+   "text": "He broke her favorite mug. Nothing.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     2.6,
+     0.8,
+     -25
+    ],
+    "jax": [
+     -2.6,
+     0.8,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "hold",
+     "at": 0,
+     "item": "mug",
+     "until": "w2"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w2+0.2",
+     "pose": "shrug",
+     "face": "smug"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w2",
+     "pose": "cover",
+     "face": "terror"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w5",
+     "pose": "cover",
+     "face": "cry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "az": 8,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": [
+      "mom",
+      "jax"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "3",
+     "over": "mom",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ],
+   "props": [
+    {
+     "prop": "plates_broken",
+     "name": "mug",
+     "pos": [
+      -1.4,
+      2.8,
+      0
+     ],
+     "show": "w2+0.1",
+     "scale": 0.8
+    }
+   ],
+   "sfx": [
+    [
+     "glass_break",
+     "w2",
+     0.7
+    ]
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "So he smiled, and pushed the town clock right at me.",
+   "set": "driveway",
+   "place": {
+    "jax": [
+     -6,
+     0.8,
+     -60
+    ],
+    "me": [
+     3.6,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w5",
+     "pose": {
+      "arms.swing": [
+       95,
+       95
+      ],
+      "arms.raise": [
+       8,
+       8
+      ],
+      "head.nod": -6
+     },
+     "face": "evil"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w9",
+     "nod": -20
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w10",
+     "pose": "hands_on_head",
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "close",
+     "az": -80,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "me",
+      "jax"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [],
+   "props": [
+    {
+     "prop": "town_clock_259",
+     "name": "town clock",
+     "pos": [
+      -2.6,
+      0.2,
+      0
+     ],
+     "yaw": 90,
+     "path": [
+      [
+       0,
+       -2.6,
+       0.2,
+       90,
+       0,
+       0
+      ],
+      [
+       "w5",
+       -2.6,
+       0.2,
+       90,
+       0,
+       0
+      ],
+      [
+       "w11",
+       -2.6,
+       0.2,
+       90,
+       0,
+       16
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     "w4",
+     0.8
+    ]
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Cherry! Look out! Three words.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     0,
+     1,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       95,
+       95
+      ],
+      "arms.raise": [
+       8,
+       8
+      ],
+      "head.nod": -6
+     },
+     "face": "scream"
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "at": "w4",
+     "nod": -22
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w5",
+     "pose": "hands_on_head",
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "close",
+     "az": -8,
+     "world_az": true,
+     "punch": "w2"
+    },
+    {
+     "at": "w3+0.1",
+     "on": "mom",
+     "size": "medium",
+     "az": 6,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "2",
+     "over": "mom",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop",
+     "hide": "w2"
+    },
+    {
+     "text": "1",
+     "over": "mom",
+     "show": "w2",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w3"
+    },
+    {
+     "text": "0",
+     "over": "mom",
+     "show": "w3",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding"
+    }
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "I jumped.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     3.6,
+     0.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "jump",
+     "at": "w1",
+     "dx": 4.4,
+     "dy": 1.6,
+     "height": 3
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 3,
+      "y": 0.8,
+      "yaw": 0
+     },
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [],
+   "props": [
+    {
+     "prop": "town_clock_259",
+     "name": "town clock",
+     "pos": [
+      -2.6,
+      0.2,
+      0
+     ],
+     "yaw": 90,
+     "path": [
+      [
+       0,
+       -2.6,
+       0.2,
+       90,
+       0,
+       16
+      ],
+      [
+       0.2,
+       -2.6,
+       0.2,
+       90,
+       0,
+       45
+      ],
+      [
+       0.38,
+       -2.6,
+       0.2,
+       90,
+       0,
+       88
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     0.36,
+     1.0
+    ]
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "But Mom hit zero.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "at": 0,
+     "nod": -22
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w3",
+     "pose": {
+      "arms.swing": [
+       95,
+       95
+      ],
+      "arms.raise": [
+       8,
+       8
+      ],
+      "head.nod": -6
+     },
+     "face": "cry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "punch": "w4"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "0",
+     "over": "mom",
+     "show": 0,
+     "z": 7.2,
+     "size": 1.1,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "The stone took her feet. Then her hands. Then her face.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     1.8,
+     1,
+     -15
+    ],
+    "me": [
+     -3,
+     0.4,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       95,
+       95
+      ],
+      "arms.raise": [
+       8,
+       8
+      ],
+      "head.nod": -6
+     },
+     "face": "terror"
+    },
+    {
+     "who": "mom",
+     "do": "stone",
+     "at": "w3",
+     "to": 0.22,
+     "dur": 0.5
+    },
+    {
+     "who": "mom",
+     "do": "stone",
+     "at": "w7",
+     "to": 0.6,
+     "dur": 0.5
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w6",
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "stone",
+     "at": "w10",
+     "to": 1,
+     "dur": 0.6
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w6",
+     "pose": "hands_on_head",
+     "face": "cry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": 10,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w9",
+     "on": "mom",
+     "size": "close",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [],
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "hands": "the stone climbs over them"
+   },
+   "look": "dusk"
+  },
+  {
+   "text": "I found a note in her pocket.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     2.4,
+     0.4,
+     -15
+    ],
+    "me": [
+     -2.2,
+     1,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       95,
+       95
+      ],
+      "arms.raise": [
+       8,
+       8
+      ],
+      "head.nod": -6
+     },
+     "face": "cry"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "me",
+     "do": "hold",
+     "at": "w2",
+     "item": "note"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w4",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "118",
+     "over": "me",
+     "show": 0,
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w2"
+    },
+    {
+     "text": "117",
+     "over": "me",
+     "show": "w2",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w3"
+    },
+    {
+     "text": "116",
+     "over": "me",
+     "show": "w3",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w4"
+    },
+    {
+     "text": "115",
+     "over": "me",
+     "show": "w4",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w5"
+    },
+    {
+     "text": "114",
+     "over": "me",
+     "show": "w5",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w6"
+    },
+    {
+     "text": "113",
+     "over": "me",
+     "show": "w6",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w7"
+    },
+    {
+     "text": "112",
+     "over": "me",
+     "show": "w7",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true
+    }
+   ],
+   "statues": [
+    "mom"
+   ],
+   "not_shown": {
+    "pocket": "she already has the note in her hand"
+   },
+   "look": "dusk"
+  },
+  {
+   "text": "I'm not mad. I'm saving three words for your birthday.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     1,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hold",
+     "at": 0,
+     "item": "note"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w4",
+     "face": "cry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 12,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "me",
+     "size": "medium",
+     "az": -6,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "BIRTHDAY",
+     "over": "me",
+     "show": "w9",
+     "z": 8.5,
+     "size": 0.65,
+     "color": "#f472b6",
+     "sfx": "sparkle"
+    }
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "I sat down next to her and told her everything.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     2.6,
+     0,
+     -10
+    ],
+    "me": [
+     -2.2,
+     1,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       95,
+       95
+      ],
+      "arms.raise": [
+       8,
+       8
+      ],
+      "head.nod": -6
+     },
+     "face": "cry"
+    },
+    {
+     "who": "me",
+     "do": "sit",
+     "at": "w2",
+     "on": "floor"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w8",
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "0",
+     "over": "mom",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ],
+   "statues": [
+    "mom"
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "My day. My dreams. How terrible her soup is.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     2.6,
+     0,
+     -10
+    ],
+    "me": [
+     -2.2,
+     1,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       95,
+       95
+      ],
+      "arms.raise": [
+       8,
+       8
+      ],
+      "head.nod": -6
+     },
+     "face": "cry"
+    },
+    {
+     "who": "me",
+     "do": "sit",
+     "at": 0,
+     "on": "floor",
+     "already": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w3",
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w5",
+     "face": "smug"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 14,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "me",
+     "size": "close",
+     "az": -8,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [],
+   "statues": [
+    "mom"
+   ],
+   "not_shown": {
+    "soup": "she is telling Mom about it"
+   },
+   "look": "dusk"
+  },
+  {
+   "text": "And her number moved. One. Ten. Fifty.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     2.6,
+     0,
+     -10
+    ],
+    "me": [
+     -2.2,
+     1,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       95,
+       95
+      ],
+      "arms.raise": [
+       8,
+       8
+      ],
+      "head.nod": -6
+     },
+     "face": "cry"
+    },
+    {
+     "who": "me",
+     "do": "sit",
+     "at": 0,
+     "on": "floor",
+     "already": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w3",
+     "nod": -25
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w5",
+     "face": "shock"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w7",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "mom",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "punch": "w7"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "0",
+     "over": "mom",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop",
+     "hide": "w5"
+    },
+    {
+     "text": "1",
+     "over": "mom",
+     "show": "w5",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#22c55e",
+     "sfx": "ui_pop",
+     "hide": "w6"
+    },
+    {
+     "text": "10",
+     "over": "mom",
+     "show": "w6",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#22c55e",
+     "sfx": "ding",
+     "hide": "w7"
+    },
+    {
+     "text": "50",
+     "over": "mom",
+     "show": "w7",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#22c55e",
+     "sfx": "ding"
+    }
+   ],
+   "statues": [
+    "mom"
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Words don't disappear. They go to whoever listens.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     2.2,
+     0.4,
+     -15
+    ],
+    "me": [
+     -2.2,
+     1,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       95,
+       95
+      ],
+      "arms.raise": [
+       8,
+       8
+      ],
+      "head.nod": -6
+     },
+     "face": "cry"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w4",
+     "pose": "both_arms_up",
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 10,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "60",
+     "over": "mom",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#22c55e",
+     "sfx": "ui_pop",
+     "hide": "w4"
+    },
+    {
+     "text": "70",
+     "over": "mom",
+     "show": "w4",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#22c55e",
+     "sfx": "ding",
+     "hide": "w6"
+    },
+    {
+     "text": "80",
+     "over": "mom",
+     "show": "w6",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#22c55e",
+     "sfx": "ding",
+     "hide": "w8"
+    },
+    {
+     "text": "90",
+     "over": "mom",
+     "show": "w8",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#22c55e",
+     "sfx": "ding"
+    },
+    {
+     "text": "75",
+     "over": "me",
+     "show": 0,
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w2"
+    },
+    {
+     "text": "74",
+     "over": "me",
+     "show": "w2",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w3"
+    },
+    {
+     "text": "73",
+     "over": "me",
+     "show": "w3",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w4"
+    },
+    {
+     "text": "72",
+     "over": "me",
+     "show": "w4",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w5"
+    },
+    {
+     "text": "71",
+     "over": "me",
+     "show": "w5",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w6"
+    },
+    {
+     "text": "70",
+     "over": "me",
+     "show": "w6",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w7"
+    },
+    {
+     "text": "69",
+     "over": "me",
+     "show": "w7",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w8"
+    },
+    {
+     "text": "68",
+     "over": "me",
+     "show": "w8",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true
+    }
+   ],
+   "statues": [
+    "mom"
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Crack. Mom took a breath, hugged me, and said, my soup is not terrible.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     2.3,
+     0.6,
+     -20
+    ],
+    "me": [
+     -2.3,
+     0.8,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       95,
+       95
+      ],
+      "arms.raise": [
+       8,
+       8
+      ],
+      "head.nod": -6
+     },
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "stone",
+     "at": "w1+0.1",
+     "to": 0
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w2",
+     "pose": "both_arms_up",
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w1+0.2",
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w4",
+     "face": "joy"
+    },
+    {
+     "who": "mom",
+     "do": "hug",
+     "at": "w6",
+     "to": "me",
+     "until": "w7"
+    },
+    {
+     "who": "mom",
+     "do": "turn",
+     "at": "w8+0.1",
+     "yaw": 0
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w10+0.1",
+     "pose": "hips",
+     "face": "angry"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w11",
+     "face": "angry"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w11",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w10",
+     "on": "mom",
+     "size": "medium",
+     "az": 10,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [],
+   "statues": [
+    "mom"
+   ],
+   "sfx": [
+    [
+     "glass_break",
+     0,
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "soup": "the soup Cherry complained about"
+   }
+  },
+  {
+   "text": "Now everybody talks to each other, so nobody runs out.",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     7.0,
+     0.5,
+     -30
+    ],
+    "grandma": [
+     2.4,
+     0.5,
+     30
+    ],
+    "theo": [
+     -2.2,
+     0.5,
+     -30
+    ],
+    "lily": [
+     -6.2,
+     0.5,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "wave",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "grandma",
+     "do": "pose",
+     "at": "w4",
+     "pose": "both_arms_up",
+     "face": "joy"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w6",
+     "pose": "hips",
+     "face": "joy"
+    },
+    {
+     "who": "theo",
+     "do": "wave",
+     "at": "w2",
+     "face": "joy"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "lily",
+     "do": "wave",
+     "at": "w5",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mayor",
+      "grandma",
+      "theo",
+      "lily"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "120",
+     "over": "mayor",
+     "show": 0,
+     "z": 8.6,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w5"
+    },
+    {
+     "text": "200",
+     "over": "mayor",
+     "show": "w5",
+     "z": 8.6,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding"
+    },
+    {
+     "text": "90",
+     "over": "grandma",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w4"
+    },
+    {
+     "text": "180",
+     "over": "grandma",
+     "show": "w4",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding"
+    },
+    {
+     "text": "80",
+     "over": "theo",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w7"
+    },
+    {
+     "text": "160",
+     "over": "theo",
+     "show": "w7",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding"
+    },
+    {
+     "text": "110",
+     "over": "lily",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w9"
+    },
+    {
+     "text": "210",
+     "over": "lily",
+     "show": "w9",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding"
+    }
+   ],
+   "not_shown": {
+    "runs": "their words never run out"
+   }
+  },
+  {
+   "text": "Except Jax. He never listened to anyone.",
+   "set": "park",
+   "place": {
+    "jax": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": "hips",
+     "face": "smug"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "jax",
+     "size": "medium",
+     "az": 16,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "0",
+     "over": "jax",
+     "show": "w2",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ],
+   "statues": [
+    "jax"
+   ]
+  },
+  {
+   "text": "The pigeons love him.",
+   "set": "park",
+   "place": {
+    "jax": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": "hips",
+     "face": "smug"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "az": 6,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [],
+   "statues": [
+    "jax"
+   ],
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      0,
+      0.5,
+      15
+     ],
+     "style": "pigeon",
+     "scale": 0.6,
+     "z": 5.05
+    },
+    {
+     "id": "b",
+     "at": [
+      2.1,
+      2.6,
+      -50
+     ],
+     "style": "pigeon",
+     "scale": 0.75,
+     "pecks": [
+      "w3"
+     ]
+    },
+    {
+     "id": "c",
+     "at": [
+      -2.1,
+      2.4,
+      50
+     ],
+     "style": "pigeon",
+     "scale": 0.75,
+     "pecks": [
+      "w2"
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w3",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "But see the number over my head?",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w4",
+     "nod": -22
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w5",
+     "pose": {
+      "rarm.swing": 165,
+      "head.nod": -15
+     },
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "amount": 0.1
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "32",
+     "over": "me",
+     "show": 0,
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w2"
+    },
+    {
+     "text": "31",
+     "over": "me",
+     "show": "w2",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w3"
+    },
+    {
+     "text": "30",
+     "over": "me",
+     "show": "w3",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w4"
+    },
+    {
+     "text": "29",
+     "over": "me",
+     "show": "w4",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w5"
+    },
+    {
+     "text": "28",
+     "over": "me",
+     "show": "w5",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w6"
+    },
+    {
+     "text": "27",
+     "over": "me",
+     "show": "w6",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w7"
+    },
+    {
+     "text": "26",
+     "over": "me",
+     "show": "w7",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true
+    }
+   ]
+  },
+  {
+   "text": "I spent my words telling you this story, and you never talked back.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "me",
+     "do": "point",
+     "at": "w6",
+     "xy": [
+      0,
+      14
+     ],
+     "face": "worried"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w10",
+     "pose": "arms_crossed",
+     "face": "angry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": -10,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w10",
+     "on": "me",
+     "size": "medium",
+     "az": 8,
+     "world_az": true,
+     "amount": 0.08
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "25",
+     "over": "me",
+     "show": 0,
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w2"
+    },
+    {
+     "text": "24",
+     "over": "me",
+     "show": "w2",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w3"
+    },
+    {
+     "text": "23",
+     "over": "me",
+     "show": "w3",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w4"
+    },
+    {
+     "text": "22",
+     "over": "me",
+     "show": "w4",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w5"
+    },
+    {
+     "text": "21",
+     "over": "me",
+     "show": "w5",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w6"
+    },
+    {
+     "text": "20",
+     "over": "me",
+     "show": "w6",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w7"
+    },
+    {
+     "text": "19",
+     "over": "me",
+     "show": "w7",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w8"
+    },
+    {
+     "text": "18",
+     "over": "me",
+     "show": "w8",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w9"
+    },
+    {
+     "text": "17",
+     "over": "me",
+     "show": "w9",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w10"
+    },
+    {
+     "text": "16",
+     "over": "me",
+     "show": "w10",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w11"
+    },
+    {
+     "text": "15",
+     "over": "me",
+     "show": "w11",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w12"
+    },
+    {
+     "text": "14",
+     "over": "me",
+     "show": "w12",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true,
+     "hide": "w13"
+    },
+    {
+     "text": "13",
+     "over": "me",
+     "show": "w13",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "",
+     "tick": true
+    }
+   ]
+  },
+  {
+   "text": "Ten words left.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "face": "terror"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w2",
+     "nod": -20
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "10",
+     "over": "me",
+     "show": 0,
+     "z": 8.5,
+     "size": 1.2,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "So please comment something. Quick.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       120,
+       120
+      ],
+      "arms.raise": [
+       -20,
+       -20
+      ]
+     },
+     "face": "worried"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w5",
+     "pose": "hands_on_head",
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 10,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "me",
+     "size": "medium",
+     "az": -6,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "9",
+     "over": "me",
+     "show": 0,
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "",
+     "tick": true,
+     "hide": "w2"
+    },
+    {
+     "text": "8",
+     "over": "me",
+     "show": "w2",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "",
+     "tick": true,
+     "hide": "w3"
+    },
+    {
+     "text": "7",
+     "over": "me",
+     "show": "w3",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "",
+     "tick": true,
+     "hide": "w4"
+    },
+    {
+     "text": "6",
+     "over": "me",
+     "show": "w4",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "",
+     "tick": true,
+     "hide": "w5"
+    },
+    {
+     "text": "5",
+     "over": "me",
+     "show": "w5",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "",
+     "tick": true
+    }
+   ]
+  },
+  {
+   "text": "Before I turn to stone.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       95,
+       95
+      ],
+      "arms.raise": [
+       8,
+       8
+      ],
+      "head.nod": -6
+     },
+     "face": "terror"
+    },
+    {
+     "who": "me",
+     "do": "stone",
+     "at": "w1",
+     "to": 0.25,
+     "dur": 0.3
+    },
+    {
+     "who": "me",
+     "do": "stone",
+     "at": "w3",
+     "to": 0.6,
+     "dur": 0.3
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w4",
+     "face": "scream"
+    },
+    {
+     "who": "me",
+     "do": "stone",
+     "at": "w5+0.1",
+     "to": 1,
+     "dur": 0.35
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "4",
+     "over": "me",
+     "show": 0,
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "",
+     "tick": true,
+     "hide": "w2"
+    },
+    {
+     "text": "3",
+     "over": "me",
+     "show": "w2",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "",
+     "tick": true,
+     "hide": "w3"
+    },
+    {
+     "text": "2",
+     "over": "me",
+     "show": "w3",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "",
+     "tick": true,
+     "hide": "w4"
+    },
+    {
+     "text": "1",
+     "over": "me",
+     "show": "w4",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "",
+     "tick": true,
+     "hide": "w5"
+    },
+    {
+     "text": "0",
+     "over": "me",
+     "show": "w5",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "",
+     "tick": true
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.8
+    ]
+   ]
+  }
+ ]
+}

@@ -14,6 +14,7 @@ for i in segs:
     for f in os.listdir(o):
         if f.endswith(".png"): os.remove(o + "/" + f)
     anim.save(d, o + "/bake.json")
+    if os.environ.get("ALLF"): jobs.append((i, o, list(range(1, n + 1, int(os.environ["ALLF"]))))); continue
     c = sorted(c[0] for c in S.cuts) + [S.duration]
     fr = sorted({min(n, max(1, int((a + (b - a) * 0.62) * st.FPS) + 1)) for a, b in zip(c, c[1:]) if b - a > 0.05})
     jobs.append((i, o, fr))

@@ -67,3 +67,10 @@ pinned comment). `tools/make_plan_last_in_line.py` writes the plan; `tools/make_
 
 Everything is in `videos/pigeon_price/`. `tools/make_plan_pigeon_price.py` writes the plan (shared helpers: `tools/plan_lib.py`).
 The engine patch also adds the flying dollar bill and the crumb.
+
+## Video: "Words Run Out" (59 s)
+
+Everything is in `videos/words_run_out/`. `tools/make_plan_words_run_out.py` writes the plan. The number over Cherry's head is
+real: it counts the words left in the narration and reaches 0 on the last one, so any script change needs the plan rewritten.
+The engine patch also adds the `stone` verb and `statues` (people turn to stone from the feet up), the `note` prop,
+counter signs (`tick`), and sitting from the first frame (`already`).

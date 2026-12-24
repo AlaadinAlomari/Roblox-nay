@@ -11,11 +11,60 @@ index 78892b2..8d5fcca 100644
      if os.path.getsize(path) < 2000:
          raise RuntimeError("Microsoft sent back an empty voice file")
      return path
+diff --git a/bounce/core/anim.py b/bounce/core/anim.py
+index c747333..61575e9 100644
+--- a/bounce/core/anim.py
++++ b/bounce/core/anim.py
+@@ -596,6 +596,25 @@ def shake(t0, dur=0.3, amp=0.25, freq=22.0, roll=1.5):
+ 
+ # ------------------------------------------------------------------ scene + bake
+ 
++def _stone_at(a, t):
++    """-> (stone 0..1, time to sample the body at, time to sample the face at). See plan_story.stone_to."""
++    g, ta, tf = 0.0, t, t
++    for (t0, val, dur) in sorted(getattr(a, "stone_keys", ())):
++        if t < t0:
++            break
++        g = val if t >= t0 + dur else g + (val - g) * (t - t0) / dur
++        if val <= 0:
++            ta = tf = t
++        elif t0 <= 0 and dur <= 0:                                    # stone from the start: its settled pose
++            ta = tf = 0.8
++        else:
++            if ta == t:
++                ta = min(t, t0 + 0.25)
++            if g >= 0.85 and tf == t:
++                tf = min(t, t0 + dur * 0.85)
++    return g, ta, tf
++
++
+ class Scene:
+     def __init__(self, name="scene", duration=4.0, set_name="baseplate"):
+         self.name = name
+@@ -647,13 +666,16 @@ class Scene:
+             fr = dict(t=round(t, 5), actors={}, cam=self.camera_at(t).sample(t),
+                       cut=sum(1 for tt, _c in self.cuts if tt <= t + 1e-9))
+             for a in self.actors:
+-                w = a.world(t)
++                stone, ta, tf = _stone_at(a, t)                       # statues: body frozen at ta, face at tf
++                w = a.world(max(ta, getattr(a, "pre_roll", 0.0)))    # pre_roll: already in the pose at the cut
+                 x, y, z = w["loc"]
+                 eul = w["eul"]
+                 fr["actors"][a.name] = dict(
+                     loc=(x, y, z), yaw=w["yaw"],
+                     joints={k: [round(x, 5) for x in v] for k, v in eul.items()},
+-                    face=a.face_at(t), vis=a.visible_at(t))
++                    face=a.face_at(tf), vis=a.visible_at(t))
++                if stone > 0:
++                    fr["actors"][a.name]["stone"] = round(stone, 4)
+                 if getattr(a, "girth_keys", None):                    # belly size 0..1 (plan_story sink/girth)
+                     g = 0.0
+                     for (t0, val, dur) in sorted(a.girth_keys):
 diff --git a/bounce/core/propinfo.py b/bounce/core/propinfo.py
-index 505fd48..e8ba5bd 100644
+index 505fd48..7d69151 100644
 --- a/bounce/core/propinfo.py
 +++ b/bounce/core/propinfo.py
-@@ -50,6 +50,15 @@ PROPS = {
+@@ -50,6 +50,16 @@ PROPS = {
      "mailbag":      dict(size=(1.5, 0.6, 1.4), hand=True),
      "microphone":   dict(size=(1.2, 1.2, 4.9)),
      "soccer_ball":  dict(size=(1.3, 1.3, 1.3)),
@@ -25,6 +74,7 @@ index 505fd48..e8ba5bd 100644
 +    "shoe_pair":    dict(size=(2.0, 1.4, 0.8)),
 +    "one_shoe":     dict(size=(1.0, 1.6, 0.9)),
 +    "dollar_bill":  dict(size=(1.7, 0.2, 0.9)),
++    "note":         dict(size=(1.5, 0.1, 1.7), hand=True),
 +    "crumb":        dict(size=(0.5, 0.5, 0.35)),
 +    "sky_portal":   dict(size=(9.0, 9.0, 0.6)),
 +    "cherry_hat":   dict(size=(1.3, 1.3, 1.9)),
@@ -32,7 +82,7 @@ index 505fd48..e8ba5bd 100644
      "wedding_arch": dict(size=(8.0, 1.0, 7.8)),
      "rocking_chair": dict(size=(2.2, 2.8, 4.0)),
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..95bbc95 100644
+index 22d0662..2bfe0e6 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
 @@ -80,6 +80,9 @@ try:
@@ -45,7 +95,86 @@ index 22d0662..95bbc95 100644
  scene.view_settings.view_transform = "Standard"
  scene.view_settings.look = "None"
  scene.view_settings.exposure = 0.0
-@@ -374,7 +377,7 @@ def _make_hole(aname):
+@@ -332,6 +335,78 @@ def _bug_update(name, st, vis, t_now):
+             o.hide_render = (not vis) or w <= 0.02
+ 
+ 
++# petrify (baked "stone" 0..1): a grey rock shader climbs from the feet to the top of the head
++STONES = {}
++
++
++def _stone_kit(aname, rig):
++    levels, done = [], {}
++    for ob in rig["collection"].objects:
++        for slot in ob.material_slots:
++            m = slot.material
++            if m is None or not m.node_tree:
++                continue
++            if m.name not in done:
++                c = m.copy()                                         # own copy: materials can be shared between people
++                nt = c.node_tree
++                out = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL" and n.is_active_output), None)
++                bs = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
++                if out is None or not out.inputs["Surface"].links:
++                    done[m.name] = m
++                    continue
++                N, L = nt.nodes.new, nt.links.new
++                src = out.inputs["Surface"].links[0].from_socket
++                geo, sep = N("ShaderNodeNewGeometry"), N("ShaderNodeSeparateXYZ")
++                L(geo.outputs["Position"], sep.inputs[0])
++                noise = N("ShaderNodeTexNoise")
++                noise.inputs["Scale"].default_value = 2.2
++                noise.inputs["Detail"].default_value = 6.0
++                L(geo.outputs["Position"], noise.inputs["Vector"])
++                jag = N("ShaderNodeMath"); jag.operation = "MULTIPLY_ADD"        # z + noise = a ragged edge
++                L(noise.outputs[0], jag.inputs[0]); jag.inputs[1].default_value = 1.4
++                L(sep.outputs["Z"], jag.inputs[2])
++                lev = N("ShaderNodeValue"); lev.outputs[0].default_value = -99.0
++                cmp_ = N("ShaderNodeMath"); cmp_.operation = "LESS_THAN"
++                L(jag.outputs[0], cmp_.inputs[0]); L(lev.outputs[0], cmp_.inputs[1])
++                bw = N("ShaderNodeRGBToBW")
++                bw.inputs[0].default_value = (0.5, 0.5, 0.5, 1)
++                rock = N("ShaderNodeBsdfPrincipled")
++                rock.inputs["Roughness"].default_value = 0.95
++                if bs is not None:
++                    for key, dst in (("Base Color", bw.inputs[0]), ("Alpha", rock.inputs["Alpha"])):
++                        if bs.inputs[key].links:
++                            L(bs.inputs[key].links[0].from_socket, dst)
++                        else:
++                            dst.default_value = bs.inputs[key].default_value
++                grey = N("ShaderNodeMath"); grey.operation = "MULTIPLY_ADD"      # keep the clothes and face readable
++                L(bw.outputs[0], grey.inputs[0]); grey.inputs[1].default_value = 0.32; grey.inputs[2].default_value = 0.17
++                spk = N("ShaderNodeMapRange")                                    # rock mottling
++                L(noise.outputs[0], spk.inputs["Value"])
++                spk.inputs["From Min"].default_value, spk.inputs["From Max"].default_value = 0.3, 0.7
++                spk.inputs["To Min"].default_value, spk.inputs["To Max"].default_value = 0.55, 1.35
++                mul = N("ShaderNodeMath"); mul.operation = "MULTIPLY"
++                L(grey.outputs[0], mul.inputs[0]); L(spk.outputs[0], mul.inputs[1])
++                tint = N("ShaderNodeCombineColor")                               # a cool grey, so it stays grey at sunset
++                for ch, k in (("Red", 0.80), ("Green", 0.98), ("Blue", 1.12)):
++                    mm = N("ShaderNodeMath"); mm.operation = "MULTIPLY"
++                    L(mul.outputs[0], mm.inputs[0]); mm.inputs[1].default_value = k
++                    L(mm.outputs[0], tint.inputs[ch])
++                L(tint.outputs[0], rock.inputs["Base Color"])
++                mix = N("ShaderNodeMixShader")
++                L(cmp_.outputs[0], mix.inputs[0]); L(src, mix.inputs[1]); L(rock.outputs[0], mix.inputs[2])
++                L(mix.outputs[0], out.inputs["Surface"])
++                levels.append(lev.outputs[0])
++                done[m.name] = c
++            slot.link = slot.link
++            slot.material = done[m.name]
++    STONES[aname] = levels
++
++
++for aname, rig in rigs.items():
++    if any(fr["actors"].get(aname, {}).get("stone", 0) > 0 for fr in frames):
++        _stone_kit(aname, rig)
++
++
+ # holes: anyone below the floor stands in a visible pit (dark hole + cracked rim chunks) that follows them
+ HOLES = {}
+ 
+@@ -374,7 +449,7 @@ def _make_hole(aname):
  
  
  for aname in rigs:
@@ -54,16 +183,28 @@ index 22d0662..95bbc95 100644
          _make_hole(aname)
  
  GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
-@@ -581,7 +584,7 @@ def _apply_frame(scn, *_):
+@@ -581,13 +656,19 @@ def _apply_frame(scn, *_):
          if name in HOLES:
              root, objs = HOLES[name]
              depth = -st["loc"][2]
 -            show = vis and depth > 0.08
-+            show = vis and depth > 0.45
++            sits = abs((st["joints"].get("Left Leg") or [0])[0]) > 1.1             # sitting on the floor is not a pit
++            show = vis and depth > 0.45 and not sits
              for o in objs:
                  o.hide_render = not show
              if show:
-@@ -639,5 +642,12 @@ os.makedirs(outdir, exist_ok=True)
+                 rad = 1.35 + 0.25 * min(1.0, depth / 2.0) + 0.25 * st.get("girth", 0.0)
+                 root.location = (st["loc"][0], st["loc"][1], HOLE_Z.get((name, scn.frame_current), 0.0))
+                 root.scale = (rad, rad, 1.0)
++        if name in STONES:
++            g = st.get("stone", 0.0)
++            lv = 99.0 if g >= 1 else -99.0 if g <= 0 else st["loc"][2] + 0.5 + g * 7.0
++            for sock in STONES[name]:
++                sock.default_value = lv
+         if name in BUGS:
+             _bug_update(name, st, vis, t_now)
+         if name in BELLY:
+@@ -639,5 +720,12 @@ os.makedirs(outdir, exist_ok=True)
  scene.render.filepath = os.path.join(outdir, "")
  scene.render.use_file_extension = True
  print("LOOK", LOOK["name"], "quality", QUALITY, "dof", "auto" if DOF == 0 else DOF)
@@ -78,10 +219,10 @@ index 22d0662..95bbc95 100644
 +    bpy.ops.render.render(animation=True)
  print("RENDERED", scene.frame_start, scene.frame_end, "->", outdir)
 diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
-index 87e808e..27b3154 100644
+index 87e808e..425b61b 100644
 --- a/bounce/render/proplib.py
 +++ b/bounce/render/proplib.py
-@@ -606,12 +606,94 @@ def finish_ribbon(k):
+@@ -606,12 +606,103 @@ def finish_ribbon(k):
          k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
  
  
@@ -154,6 +295,15 @@ index 87e808e..27b3154 100644
 +    k.cyl(0.24, 0.05, (0, 0.1, 0.45), "#22a45d", rot=(90, 0, 0), sides=20, bevel=0.0)
 +
 +
++def note(k):
++    """A handwritten note with a red heart, facing the camera (+y)."""
++    k.box((1.5, 0.05, 1.7), (0, 0, 0.85), "#fffdf5", bevel=0.0, emit=0.25)
++    for i, w in enumerate((1.1, 1.0, 1.15)):
++        k.box((w, 0.03, 0.09), ((w - 1.15) / 2, 0.035, 1.4 - i * 0.26), "#475569", bevel=0.0)
++    for sx in (-1, 1):
++        k.box((0.24, 0.03, 0.42), (sx * 0.08, 0.035, 0.42), "#ef4444", rot=(0, sx * 45, 0), bevel=0.0, emit=0.5)
++
++
 +def crumb(k):
 +    k.box((0.45, 0.4, 0.32), (0, 0, 0.17), "#d9a05b", rot=(0, 12, 25), bevel=0.08)
 +
@@ -173,15 +323,15 @@ index 87e808e..27b3154 100644
      "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
 -    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
 +    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cherry_hat "
-+    "town_clock_258 town_clock_259 town_clock_300 shoe_pair one_shoe dollar_bill crumb sky_portal").split()}
++    "town_clock_258 town_clock_259 town_clock_300 shoe_pair one_shoe note dollar_bill crumb sky_portal").split()}
  
  
  def build(name, parent=None):
 diff --git a/bounce/render/sets.py b/bounce/render/sets.py
-index 07ab880..17f7b46 100644
+index 07ab880..4cb2bb9 100644
 --- a/bounce/render/sets.py
 +++ b/bounce/render/sets.py
-@@ -1228,7 +1228,7 @@ def _sign(p, fps):
+@@ -1228,11 +1228,12 @@ def _sign(p, fps):
      rim = box("sign_rim", (0, -0.03, 0), (w + 0.3, 0.2, 1.7 * sz + 0.3), emit_mat("sign_rim", p.get("color", "#facc15"), 1.5),
                bevel=0.4)
      rim.parent = root
@@ -190,6 +340,80 @@ index 07ab880..17f7b46 100644
      t.parent = root
      root.location = (x, y, z)
      s0 = p.get("show", 0.0)
+-    for (tt, sc) in ((max(0.0, s0 - 0.01), 0.001), (s0, 0.2), (s0 + 0.12, 1.2), (s0 + 0.22, 1.0)):
++    pop = ((max(0.0, s0 - 0.01), 0.001), (s0, 0.2), (s0 + 0.12, 1.2), (s0 + 0.22, 1.0))
++    for (tt, sc) in ((s0, 1.12), (s0 + 0.12, 1.0)) if p.get("tick") else pop:
+         root.scale = (sc, sc, sc)
+         root.keyframe_insert("scale", frame=int(round(tt * fps)) + 1)
+     return root
+diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
+index 5d795e3..6199a76 100644
+--- a/bounce/tools/plan_story.py
++++ b/bounce/tools/plan_story.py
+@@ -383,6 +383,13 @@ def bug_to(a, t, stage, dur=0.6):
+     a.bug_keys.append((t, max(0.0, min(3.0, stage)), dur))
+ 
+ 
++def stone_to(a, t, val, dur=0.6):
++    """Petrify: a.stone_keys [(t, 0..1, dur)] -> baked "stone" (grey climbs from the feet up); a full statue is frozen."""
++    if not hasattr(a, "stone_keys"):
++        a.stone_keys = [(0.0, getattr(a, "stone_start", 0.0), 0.0)]
++    a.stone_keys.append((t, max(0.0, min(1.0, val)), dur))
++
++
+ def _fly_layer(a):
+     """Additive root.z layer from a.fly_keys [(t, height, dur)]: eased take-off/landing, a buzz bob in the air."""
+     if getattr(a, "_fly_on", False):
+@@ -474,6 +481,10 @@ def build_beat(plan, i):
+         if name in actors:
+             actors[name].bug_start = float(st)
+             bug_to(actors[name], 0.0, float(st), 0.0)
++    for name in b.get("statues", []):                # already stone when the beat starts
++        if name in actors:
++            actors[name].stone_start = 1.0
++            stone_to(actors[name], 0.0, 1.0, 0.0)
+     for name, h in (b.get("flying") or {}).items():     # "flying": {"fogg": 5} = starts the beat in the air
+         if name in actors:
+             actors[name].fly_start = float(h)
+@@ -618,6 +629,8 @@ def build_beat(plan, i):
+         elif verb == "loop":                         # repeated arm motion: scrub / stir / sharpen
+             A.loop(a, t, at(d["until"]) if "until" in d else dur, kind=d.get("kind", "scrub"))
+         elif verb == "sit":                          # {"on": "chair2" | "bench1" | "bed" | "swing1" | "floor", "h"}
++            if d.get("already"):                     # "already": true = sitting from the first frame of the beat
++                a.pre_roll = 0.6
+             on = d.get("on", "floor")
+             if on == "floor":
+                 st_ = dict(h=0.0)
+@@ -685,6 +698,17 @@ def build_beat(plan, i):
+                 S.effect(t, "sfx", name="boing" if st_ < 3 else "whoosh", gain=0.6)
+                 S.effect(t, "sparkle", pos=(px, py, 5.2 if st_ < 3 else 3.5), n=2, area=0.8)
+             reactions.append((t, a))
++        elif verb == "stone":                        # {"to": 0..1 (1 = a frozen statue, 0 = alive again), "dur"}
++            to = float(d.get("to", 1))
++            stone_to(a, t, to, d.get("dur", 0.7 if to else 0.15))
++            px, py = a.value("root.x", t), a.value("root.y", t)
++            if to:
++                S.effect(t, "sfx", name=d.get("sfx", "thud"), gain=0.6)
++            else:                                    # the shell breaks: dust and sparkles
++                S.effect(t, "dust", pos=(px, py, 0.0), n=10, spread=2.4)
++                S.effect(t, "sparkle", pos=(px, py, 3.0), n=5, area=1.6)
++                S.effect(t, "sfx", name="sparkle", gain=0.7)
++            reactions.append((t, a))
+         elif verb == "cure":                         # drawn cootie shot: spots/antennae/wings gone, lands
+             bug_to(a, t, 0.0, 0.15)
+             if getattr(a, "fly_keys", None):
+@@ -800,8 +824,9 @@ def build_beat(plan, i):
+         if "hide" in sg:
+             vis.append([at(sg["hide"]), False])
+         S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
+-                            size=sg.get("size", 1.0), name="sign"))
+-        S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
++                            size=sg.get("size", 1.0), name="sign", tick=bool(sg.get("tick"))))
++        if sg.get("sfx", "ding"):                    # "sfx": "" = silent, "tick": true = a counter (small pulse, no pop-in)
++            S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
+     for pr in b.get("props", []):
+         if pr.get("prop"):                           # prop library: {"prop": "cookie_jar", "on": "dining_table", "x"}
+             if pr.get("on"):
 diff --git a/bounce/tools/vo_prep.py b/bounce/tools/vo_prep.py
 index 810315b..e379551 100644
 --- a/bounce/tools/vo_prep.py

@@ -1,0 +1,92 @@
+{
+ "cast": {
+  "me": "cherry",
+  "mom": "mom"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "text": "thumb",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "me": [
+     2.3,
+     2.4,
+     -8
+    ],
+    "mom": [
+     -2.8,
+     -1.2,
+     14
+    ]
+   },
+   "statues": [
+    "mom"
+   ],
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "me",
+     "do": "stone",
+     "at": 0,
+     "to": 0.52,
+     "dur": 0
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       95,
+       95
+      ],
+      "arms.raise": [
+       8,
+       8
+      ]
+     },
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "mom"
+     ],
+     "size": "wide",
+     "height": "ground",
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    }
+   ]
+  }
+ ]
+}
