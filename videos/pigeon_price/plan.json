@@ -1,0 +1,3858 @@
+{
+ "cast": {
+  "mom": "mom",
+  "jax": "jax",
+  "grandma": "grandma",
+  "mayor": "mayor",
+  "theo": "theo",
+  "nora": "nora",
+  "kai": "kai",
+  "lily": "lily",
+  "ben": "ben",
+  "zoe": "zoe",
+  "me": "cherry"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "text": "In this town, everyone has a price over their head. Hit zero, and you turn into a pigeon. Forever.",
+   "set": "school_front",
+   "place": {
+    "theo": [
+     4.4,
+     -1,
+     -15
+    ],
+    "ben": [
+     0,
+     0.8,
+     0
+    ],
+    "nora": [
+     -4.4,
+     -1,
+     15
+    ],
+    "zoe": [
+     7,
+     3.4,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "zoe",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -7,
+      3.4
+     ]
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "zoe",
+     "do": "turkey",
+     "at": 0.55,
+     "id": "z"
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       165,
+       165
+      ],
+      "arms.raise": [
+       -40,
+       -40
+      ],
+      "head.nod": -10
+     },
+     "face": "terror",
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "look",
+     "at": "w5",
+     "nod": -25
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "at": "w10",
+     "pose": "hands_on_head",
+     "face": "terror"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "w8",
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "ben",
+     "do": "turkey",
+     "at": "w14",
+     "id": "p"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "w14+0.15",
+     "pose": "hands_on_head",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "zoe",
+     "size": "medium",
+     "az": 52,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w3",
+     "on": [
+      "theo",
+      "ben",
+      "nora"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w10",
+     "on": "ben",
+     "size": "medium",
+     "az": 14,
+     "world_az": true,
+     "punch": "w11"
+    },
+    {
+     "at": "w17",
+     "on": [
+      "theo",
+      "ben",
+      "nora"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "high"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$5",
+     "over": "ben",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop",
+     "hide": "w3"
+    },
+    {
+     "text": "$4",
+     "over": "ben",
+     "show": "w3",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w5"
+    },
+    {
+     "text": "$3",
+     "over": "ben",
+     "show": "w5",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w7"
+    },
+    {
+     "text": "$2",
+     "over": "ben",
+     "show": "w7",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w9"
+    },
+    {
+     "text": "$1",
+     "over": "ben",
+     "show": "w9",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w11-0.1"
+    },
+    {
+     "text": "$0",
+     "over": "ben",
+     "show": "w11-0.1",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding"
+    },
+    {
+     "text": "$40",
+     "over": "theo",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop"
+    },
+    {
+     "text": "$60",
+     "over": "nora",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "p",
+     "at": [
+      0,
+      0.8,
+      20
+     ],
+     "style": "pigeon",
+     "scale": 0.75,
+     "show": "w14",
+     "pecks": [
+      "w17"
+     ]
+    },
+    {
+     "id": "z",
+     "at": "zoe",
+     "style": "pigeon",
+     "scale": 0.75,
+     "show": 0.55,
+     "hide": "w3",
+     "trail": "zoe"
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     "w10",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "My mom is down to three dollars.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "at": "w3",
+     "nod": -25
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": 12,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$3",
+     "over": "mom",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ]
+  },
+  {
+   "text": "And Jax is walking up to her.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     2.4,
+     1,
+     -35
+    ],
+    "jax": [
+     -8,
+     1,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -2.4,
+      1
+     ],
+     "stop": true
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w3",
+     "face": "terror"
+    },
+    {
+     "who": "jax",
+     "do": "turn",
+     "at": "w4",
+     "yaw": -35
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "az": -40,
+     "world_az": true,
+     "height": "ground",
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "mom",
+      "jax"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$3",
+     "over": "mom",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Here's how it works. Say something mean, and you steal their dollars.",
+   "set": "school_hall",
+   "place": {
+    "kai": [
+     2.8,
+     0.5,
+     -30
+    ],
+    "nora": [
+     -2.8,
+     0.5,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "kai",
+     "do": "point",
+     "at": "w4",
+     "xy": [
+      -2.6,
+      0.5
+     ],
+     "face": "angry"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": "w6",
+     "face": "cry"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": "w9",
+     "pose": "hips",
+     "face": "smug"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "kai",
+      "nora"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "kai",
+     "size": "medium",
+     "az": 18,
+     "world_az": true
+    },
+    {
+     "at": "w8-0.1",
+     "on": [
+      "kai",
+      "nora"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$50",
+     "over": "kai",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w10"
+    },
+    {
+     "text": "$60",
+     "over": "kai",
+     "show": "w10",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding"
+    },
+    {
+     "text": "$50",
+     "over": "nora",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w8"
+    },
+    {
+     "text": "$40",
+     "over": "nora",
+     "show": "w8",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding"
+    }
+   ],
+   "props": [
+    {
+     "prop": "dollar_bill",
+     "name": "dollars",
+     "pos": [
+      -2.8,
+      1.6,
+      7.8999999999999995
+     ],
+     "scale": 1.5,
+     "show": "w8",
+     "hide": "w10",
+     "path": [
+      [
+       0,
+       -2.8,
+       1.6,
+       0,
+       7.8999999999999995,
+       0
+      ],
+      [
+       "w8",
+       -2.8,
+       1.6,
+       0,
+       7.8999999999999995,
+       0
+      ],
+      [
+       "w8+0.2",
+       0.0,
+       1.6,
+       0,
+       9.299999999999999,
+       0
+      ],
+      [
+       "w10",
+       2.8,
+       1.6,
+       0,
+       7.8999999999999995,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Theo got called slow. Minus ten.",
+   "set": "park",
+   "place": {
+    "theo": [
+     0,
+     0.5,
+     5
+    ],
+    "lily": [
+     6,
+     -2.6,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "theo",
+     "do": "face",
+     "at": "w3",
+     "face": "sad"
+    },
+    {
+     "who": "lily",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -14,
+      -2.6
+     ]
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "theo",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$40",
+     "over": "theo",
+     "show": "w3-0.1",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w4"
+    },
+    {
+     "text": "$30",
+     "over": "theo",
+     "show": "w4",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding"
+    }
+   ],
+   "props": [
+    {
+     "prop": "dollar_bill",
+     "name": "bill",
+     "pos": [
+      0,
+      1.4,
+      7.7
+     ],
+     "scale": 1.5,
+     "show": "w4",
+     "hide": "w5+0.3",
+     "path": [
+      [
+       0,
+       0,
+       1.4,
+       0,
+       7.7,
+       0
+      ],
+      [
+       "w4",
+       0,
+       1.4,
+       0,
+       7.7,
+       0
+      ],
+      [
+       "w4+0.2",
+       -3.5,
+       1.4,
+       0,
+       10.4,
+       0
+      ],
+      [
+       "w5+0.3",
+       -7,
+       1.4,
+       0,
+       10.3,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Grandma got called old. Minus twenty.",
+   "set": "driveway",
+   "place": {
+    "grandma": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": "w2",
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "pose",
+     "at": "w4",
+     "pose": "hips",
+     "face": "angry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "grandma",
+     "size": "medium",
+     "az": -12,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$60",
+     "over": "grandma",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w4"
+    },
+    {
+     "text": "$40",
+     "over": "grandma",
+     "show": "w4",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding"
+    }
+   ],
+   "props": [
+    {
+     "prop": "dollar_bill",
+     "name": "bill",
+     "pos": [
+      0,
+      2,
+      7.7
+     ],
+     "scale": 1.5,
+     "show": "w4",
+     "hide": "w5+0.35",
+     "path": [
+      [
+       0,
+       0,
+       2,
+       0,
+       7.7,
+       0
+      ],
+      [
+       "w4",
+       0,
+       2,
+       0,
+       7.7,
+       0
+      ],
+      [
+       "w4+0.2",
+       -3.5,
+       2.0,
+       0,
+       10.4,
+       0
+      ],
+      [
+       "w5+0.35",
+       -7,
+       2,
+       0,
+       10.3,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The mayor read his comments. Pigeon.",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     0,
+     0.5,
+     8
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "hold",
+     "at": 0,
+     "item": "phone"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": "w3",
+     "face": "terror"
+    },
+    {
+     "who": "mayor",
+     "do": "turkey",
+     "at": "w5",
+     "id": "m"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w5+0.45",
+     "on": {
+      "x": 0,
+      "y": 0.5,
+      "yaw": 0
+     },
+     "size": "medium",
+     "az": 15,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$500",
+     "over": "mayor",
+     "show": 0,
+     "z": 8.6,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w2"
+    },
+    {
+     "text": "$200",
+     "over": "mayor",
+     "show": "w2",
+     "z": 8.6,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding",
+     "hide": "w3"
+    },
+    {
+     "text": "$40",
+     "over": "mayor",
+     "show": "w3",
+     "z": 8.6,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding",
+     "hide": "w4"
+    },
+    {
+     "text": "$0",
+     "over": "mayor",
+     "show": "w4",
+     "z": 8.6,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "m",
+     "at": [
+      0,
+      0.5,
+      10
+     ],
+     "style": "pigeon",
+     "scale": 0.75,
+     "show": "w5"
+    }
+   ],
+   "not_shown": {
+    "comments": "he reads them on his phone"
+   }
+  },
+  {
+   "text": "Jax is mean to everybody. That's how he got to nine hundred.",
+   "set": "school_front",
+   "place": {
+    "theo": [
+     5.4,
+     0,
+     -25
+    ],
+    "lily": [
+     2,
+     0,
+     -25
+    ],
+    "jax": [
+     -3,
+     1,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "point",
+     "at": 0.1,
+     "xy": [
+      4,
+      0
+     ],
+     "face": "angry"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": "w2",
+     "face": "cry"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": "w2",
+     "face": "sad"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w5",
+     "pose": "arms_crossed",
+     "face": "smug"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "theo",
+      "lily",
+      "jax"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "jax",
+     "size": "medium",
+     "az": 5,
+     "world_az": true,
+     "height": "ground",
+     "punch": "w9"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$700",
+     "over": "jax",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w3"
+    },
+    {
+     "text": "$800",
+     "over": "jax",
+     "show": "w3",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding",
+     "hide": "w9"
+    },
+    {
+     "text": "$900",
+     "over": "jax",
+     "show": "w9",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding"
+    },
+    {
+     "text": "$30",
+     "over": "lily",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w3"
+    },
+    {
+     "text": "$20",
+     "over": "lily",
+     "show": "w3",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding"
+    },
+    {
+     "text": "$30",
+     "over": "theo",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w4"
+    },
+    {
+     "text": "$20",
+     "over": "theo",
+     "show": "w4",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding"
+    }
+   ],
+   "props": [
+    {
+     "prop": "dollar_bill",
+     "name": "bill",
+     "pos": [
+      2,
+      1,
+      7.7
+     ],
+     "scale": 1.5,
+     "show": "w3",
+     "hide": "w5",
+     "path": [
+      [
+       0,
+       2,
+       1,
+       0,
+       7.7,
+       0
+      ],
+      [
+       "w3",
+       2,
+       1,
+       0,
+       7.7,
+       0
+      ],
+      [
+       "w3+0.2",
+       -0.5,
+       1.5,
+       0,
+       9.3,
+       0
+      ],
+      [
+       "w5",
+       -3,
+       2,
+       0,
+       8.1,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Me? I'm at zero. I've always been at zero.",
+   "set": "school_hall",
+   "place": {
+    "me": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "wave",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w2",
+     "nod": -25
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w3",
+     "face": "sad"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w5",
+     "pose": "shrug",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "me",
+     "size": "medium",
+     "az": -18,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    1
+   ],
+   "signs": [
+    {
+     "text": "$0",
+     "over": "me",
+     "show": "w1",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ]
+  },
+  {
+   "text": "Nobody knows why I'm not a pigeon.",
+   "set": "park",
+   "place": {
+    "me": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w2",
+     "nod": 20
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w1",
+     "pose": "think",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 10,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$0",
+     "over": "me",
+     "show": 0,
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "a",
+     "at": [
+      3,
+      2,
+      -60
+     ],
+     "style": "pigeon",
+     "scale": 0.75,
+     "pecks": [
+      "w3"
+     ]
+    },
+    {
+     "id": "b",
+     "at": [
+      -3,
+      1.6,
+      60
+     ],
+     "style": "pigeon",
+     "scale": 0.75,
+     "pecks": [
+      "w5"
+     ]
+    },
+    {
+     "id": "c",
+     "at": [
+      -4.6,
+      -1,
+      40
+     ],
+     "style": "pigeon",
+     "scale": 0.75,
+     "pecks": [
+      "w1"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "But back to my mom.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     3,
+     0.8,
+     -30
+    ],
+    "jax": [
+     -3,
+     0.8,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w2",
+     "pose": "hips",
+     "face": "evil"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "jax"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$3",
+     "over": "mom",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    },
+    {
+     "text": "$900",
+     "over": "jax",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop"
+    }
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Nice sweater, said Jax. Did the sheep survive? Two dollars.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     3,
+     0.8,
+     -30
+    ],
+    "jax": [
+     -3,
+     0.8,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "point",
+     "at": 0.1,
+     "xy": [
+      3,
+      0.8
+     ],
+     "face": "smug"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w4",
+     "pose": "cover",
+     "face": "sad"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w7",
+     "pose": "hips",
+     "face": "laugh"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "az": 25,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "mom",
+     "size": "medium",
+     "az": -20,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": [
+      "mom",
+      "jax"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$3",
+     "over": "mom",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop",
+     "hide": "w8"
+    },
+    {
+     "text": "$2",
+     "over": "mom",
+     "show": "w8",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding"
+    },
+    {
+     "text": "$900",
+     "over": "jax",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w9"
+    },
+    {
+     "text": "$901",
+     "over": "jax",
+     "show": "w9",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding"
+    }
+   ],
+   "props": [
+    {
+     "prop": "dollar_bill",
+     "name": "dollars",
+     "pos": [
+      3,
+      1.8,
+      7.8999999999999995
+     ],
+     "scale": 1.5,
+     "show": "w8",
+     "hide": "w9+0.3",
+     "path": [
+      [
+       0,
+       3,
+       1.8,
+       0,
+       7.8999999999999995,
+       0
+      ],
+      [
+       "w8",
+       3,
+       1.8,
+       0,
+       7.8999999999999995,
+       0
+      ],
+      [
+       "w8+0.2",
+       0.0,
+       1.8,
+       0,
+       9.4,
+       0
+      ],
+      [
+       "w9+0.3",
+       -3,
+       1.8,
+       0,
+       8.1,
+       0
+      ]
+     ]
+    }
+   ],
+   "not_shown": {
+    "sheep": "a joke about Mom's wool sweater"
+   },
+   "look": "dusk"
+  },
+  {
+   "text": "Your cookies taste like homework. One dollar.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     3,
+     0.8,
+     -30
+    ],
+    "jax": [
+     -3,
+     0.8,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "hold",
+     "at": 0,
+     "item": "cookie"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w4",
+     "face": "cry"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": -10,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "mom",
+      "jax"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$2",
+     "over": "mom",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop",
+     "hide": "w5"
+    },
+    {
+     "text": "$1",
+     "over": "mom",
+     "show": "w5",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding"
+    },
+    {
+     "text": "$901",
+     "over": "jax",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w6"
+    },
+    {
+     "text": "$902",
+     "over": "jax",
+     "show": "w6",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding"
+    }
+   ],
+   "props": [
+    {
+     "prop": "dollar_bill",
+     "name": "dollar",
+     "pos": [
+      3,
+      1.8,
+      7.8999999999999995
+     ],
+     "scale": 1.5,
+     "show": "w5",
+     "hide": "w6+0.3",
+     "path": [
+      [
+       0,
+       3,
+       1.8,
+       0,
+       7.8999999999999995,
+       0
+      ],
+      [
+       "w5",
+       3,
+       1.8,
+       0,
+       7.8999999999999995,
+       0
+      ],
+      [
+       "w5+0.2",
+       0.0,
+       1.8,
+       0,
+       9.4,
+       0
+      ],
+      [
+       "w6+0.3",
+       -3,
+       1.8,
+       0,
+       8.1,
+       0
+      ]
+     ]
+    }
+   ],
+   "not_shown": {
+    "homework": "Jax's joke about how the cookie tastes"
+   },
+   "look": "dusk"
+  },
+  {
+   "text": "Mom looked at me and went, coo.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     2.4,
+     0.8,
+     -25
+    ],
+    "me": [
+     -2.6,
+     0.8,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w6+0.15",
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w5",
+     "face": "dizzy"
+    },
+    {
+     "who": "mom",
+     "do": "hop",
+     "at": "w6"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w6",
+     "pose": {
+      "arms.raise": [
+       48,
+       48
+      ],
+      "head.nod": -12
+     },
+     "face": "dizzy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "mom",
+     "size": "medium",
+     "az": 8,
+     "world_az": true,
+     "punch": "w6"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$1",
+     "over": "mom",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w6",
+     0.6
+    ]
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "One more mean word, and she's gone.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     3,
+     0.8,
+     -30
+    ],
+    "jax": [
+     -3,
+     0.8,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "jax",
+     "do": "look",
+     "at": "w1",
+     "nod": 5
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w5",
+     "pose": "hands_on_head",
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "close",
+     "az": 10,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "mom",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$1",
+     "over": "mom",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.7
+    ]
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "So I jumped in front of her.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     3.4,
+     -1.6,
+     0
+    ],
+    "me": [
+     -6,
+     2,
+     -30
+    ],
+    "jax": [
+     -6.6,
+     -1.6,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "jump",
+     "at": "w2-0.1",
+     "dx": 5.6,
+     "dy": 0,
+     "height": 3
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w2",
+     "face": "shock"
+    },
+    {
+     "who": "me",
+     "do": "turn",
+     "at": "w5",
+     "yaw": 25
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w2",
+     0.8
+    ]
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Pick on me, I said. Jax laughed.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     4.8,
+     -1.4,
+     -20
+    ],
+    "me": [
+     1.8,
+     1,
+     -25
+    ],
+    "jax": [
+     -3.4,
+     1,
+     35
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": "hips",
+     "face": "angry"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w5",
+     "pose": "hips",
+     "face": "joy"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 12,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "jax",
+     "size": "medium",
+     "az": -10,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$902",
+     "over": "jax",
+     "show": "w5",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop"
+    }
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "You're weird. Nothing happened.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     4.8,
+     -1.4,
+     -20
+    ],
+    "me": [
+     1.8,
+     1,
+     -25
+    ],
+    "jax": [
+     -3.4,
+     1,
+     35
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "point",
+     "at": 0,
+     "xy": [
+      1.8,
+      1
+     ],
+     "face": "evil"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w2",
+     "nod": -25
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w3",
+     "pose": "shrug",
+     "face": "neutral"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "jax"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$0",
+     "over": "me",
+     "show": 0,
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Your hat is a dessert. Still zero.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     4.8,
+     -1.4,
+     -20
+    ],
+    "me": [
+     1.8,
+     1,
+     -25
+    ],
+    "jax": [
+     -3.4,
+     1,
+     35
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w1",
+     "nod": -15
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w5",
+     "pose": "arms_crossed",
+     "face": "smug"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "az": -10,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$0",
+     "over": "me",
+     "show": "w5",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "But his number was dropping. Five hundred. Ten.",
+   "set": "driveway",
+   "place": {
+    "jax": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "jax",
+     "do": "look",
+     "at": "w2",
+     "nod": -25
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": "w3",
+     "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w5",
+     "pose": "hands_on_head",
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "jax",
+     "size": "medium",
+     "az": 15,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$902",
+     "over": "jax",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w2"
+    },
+    {
+     "text": "$800",
+     "over": "jax",
+     "show": "w2",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding",
+     "hide": "w4"
+    },
+    {
+     "text": "$700",
+     "over": "jax",
+     "show": "w4",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding",
+     "hide": "w5"
+    },
+    {
+     "text": "$500",
+     "over": "jax",
+     "show": "w5",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding",
+     "hide": "w7"
+    },
+    {
+     "text": "$10",
+     "over": "jax",
+     "show": "w7",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding"
+    }
+   ],
+   "props": [
+    {
+     "prop": "dollar_bill",
+     "name": "bill0",
+     "pos": [
+      0,
+      2,
+      7.7
+     ],
+     "scale": 1.5,
+     "show": "w3",
+     "hide": "w4",
+     "path": [
+      [
+       0,
+       0,
+       2,
+       0,
+       7.7,
+       0
+      ],
+      [
+       "w3",
+       0,
+       2,
+       0,
+       7.7,
+       0
+      ],
+      [
+       "w3+0.2",
+       -3.0,
+       2.0,
+       0,
+       10.9,
+       0
+      ],
+      [
+       "w4",
+       -6,
+       2,
+       0,
+       11.3,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "dollar_bill",
+     "name": "bill1",
+     "pos": [
+      0,
+      2,
+      7.7
+     ],
+     "scale": 1.5,
+     "show": "w4",
+     "hide": "w5",
+     "path": [
+      [
+       0,
+       0,
+       2,
+       0,
+       7.7,
+       0
+      ],
+      [
+       "w4",
+       0,
+       2,
+       0,
+       7.7,
+       0
+      ],
+      [
+       "w4+0.2",
+       3.0,
+       2.0,
+       0,
+       10.9,
+       0
+      ],
+      [
+       "w5",
+       6,
+       2,
+       0,
+       11.3,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "dollar_bill",
+     "name": "bill2",
+     "pos": [
+      0,
+      2,
+      7.7
+     ],
+     "scale": 1.5,
+     "show": "w5",
+     "hide": "w6",
+     "path": [
+      [
+       0,
+       0,
+       2,
+       0,
+       7.7,
+       0
+      ],
+      [
+       "w5",
+       0,
+       2,
+       0,
+       7.7,
+       0
+      ],
+      [
+       "w5+0.2",
+       -3.0,
+       2.0,
+       0,
+       10.9,
+       0
+      ],
+      [
+       "w6",
+       -6,
+       2,
+       0,
+       11.3,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "dollar_bill",
+     "name": "bill3",
+     "pos": [
+      0,
+      2,
+      7.7
+     ],
+     "scale": 1.5,
+     "show": "w6",
+     "hide": "w7",
+     "path": [
+      [
+       0,
+       0,
+       2,
+       0,
+       7.7,
+       0
+      ],
+      [
+       "w6",
+       0,
+       2,
+       0,
+       7.7,
+       0
+      ],
+      [
+       "w6+0.2",
+       3.0,
+       2.0,
+       0,
+       10.9,
+       0
+      ],
+      [
+       "w7",
+       6,
+       2,
+       0,
+       11.3,
+       0
+      ]
+     ]
+    }
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Every mean word has to cost somebody. And I had nothing to take.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     4.8,
+     -1.4,
+     -20
+    ],
+    "me": [
+     1.8,
+     1,
+     -25
+    ],
+    "jax": [
+     -3.4,
+     1,
+     35
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w8",
+     "pose": "shrug",
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "jax"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": "me",
+     "size": "medium",
+     "az": 14,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$10",
+     "over": "jax",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    },
+    {
+     "text": "$0",
+     "over": "me",
+     "show": 0,
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Then Mom turned my tag around. It didn't say zero. It said, free.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     3.4,
+     0,
+     -20
+    ],
+    "me": [
+     -1.8,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w2",
+     "pose": {
+      "rarm.swing": 165,
+      "head.nod": -20
+     },
+     "face": "shock",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w3",
+     "face": "shock"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w3",
+     "nod": -25
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w12",
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w12+0.1",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w10",
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "punch": "w12"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$0",
+     "over": "me",
+     "show": 0,
+     "z": 8.0,
+     "size": 0.9,
+     "color": "#22c55e",
+     "sfx": "ui_pop",
+     "hide": "w5"
+    },
+    {
+     "text": "...",
+     "over": "me",
+     "show": "w5",
+     "z": 8.0,
+     "size": 0.9,
+     "color": "#22c55e",
+     "sfx": "ding",
+     "hide": "w12"
+    },
+    {
+     "text": "FREE",
+     "over": "me",
+     "show": "w12",
+     "z": 8.0,
+     "size": 0.9,
+     "color": "#22c55e",
+     "sfx": "ding"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w12",
+     0.8
+    ]
+   ],
+   "not_shown": {
+    "tag": "the price sign over her head"
+   },
+   "look": "dusk"
+  },
+  {
+   "text": "You can't steal from somebody who's free.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     4.6,
+     -0.6,
+     -20
+    ],
+    "me": [
+     1,
+     1,
+     -10
+    ],
+    "jax": [
+     -3.8,
+     1,
+     35
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": "hips",
+     "face": "smug"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me",
+      "jax"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "me",
+     "size": "medium",
+     "az": -15,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "FREE",
+     "over": "me",
+     "show": 0,
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#22c55e",
+     "sfx": "ui_pop"
+    }
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Jax had one dollar left.",
+   "set": "driveway",
+   "place": {
+    "jax": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w2",
+     "pose": "hands_on_head",
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "az": 8,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$1",
+     "over": "jax",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Walk away, I told him. He didn't.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     4.8,
+     -1.4,
+     -20
+    ],
+    "me": [
+     1.8,
+     1,
+     -25
+    ],
+    "jax": [
+     -3.4,
+     1,
+     35
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "point",
+     "at": 0.1,
+     "xy": [
+      -8,
+      3
+     ],
+     "face": "neutral"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w5",
+     "pose": "hips",
+     "face": "angry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "jax"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "jax",
+     "size": "close",
+     "az": -8,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$1",
+     "over": "jax",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ],
+   "not_shown": {
+    "walk": "Jax refuses to walk"
+   },
+   "look": "dusk"
+  },
+  {
+   "text": "You smell like. Poof.",
+   "set": "driveway",
+   "place": {
+    "jax": [
+     0,
+     1,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "point",
+     "at": 0,
+     "xy": [
+      4,
+      2
+     ],
+     "face": "evil"
+    },
+    {
+     "who": "jax",
+     "do": "turkey",
+     "at": "w3",
+     "id": "j"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$1",
+     "over": "jax",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ui_pop",
+     "hide": "w2+0.1"
+    },
+    {
+     "text": "$0",
+     "over": "jax",
+     "show": "w2+0.1",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "j",
+     "at": [
+      0,
+      1,
+      15
+     ],
+     "style": "pigeon",
+     "scale": 0.75,
+     "show": "w3"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w3",
+     0.6
+    ]
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Every dollar he stole flew back home.",
+   "set": "school_front",
+   "place": {
+    "theo": [
+     5.6,
+     0.5,
+     -10
+    ],
+    "grandma": [
+     0,
+     0.5,
+     0
+    ],
+    "lily": [
+     -5.6,
+     0.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "theo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "pose",
+     "at": "w4",
+     "pose": "both_arms_up",
+     "face": "joy"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "w5",
+     "pose": "both_arms_up",
+     "face": "joy"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "w5+0.15",
+     "pose": "both_arms_up",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "theo",
+      "grandma",
+      "lily"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$20",
+     "over": "theo",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w5"
+    },
+    {
+     "text": "$90",
+     "over": "theo",
+     "show": "w5",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding"
+    },
+    {
+     "text": "$40",
+     "over": "grandma",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w4"
+    },
+    {
+     "text": "$95",
+     "over": "grandma",
+     "show": "w4",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding"
+    },
+    {
+     "text": "$20",
+     "over": "lily",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w5+0.2"
+    },
+    {
+     "text": "$80",
+     "over": "lily",
+     "show": "w5+0.2",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding"
+    }
+   ],
+   "props": [
+    {
+     "prop": "dollar_bill",
+     "name": "dollar0",
+     "pos": [
+      8,
+      2.4,
+      13.3
+     ],
+     "scale": 1.5,
+     "show": 0.0,
+     "hide": "w3",
+     "path": [
+      [
+       0,
+       8,
+       2.4,
+       0,
+       13.3,
+       0
+      ],
+      [
+       0.0,
+       8,
+       2.4,
+       0,
+       13.3,
+       0
+      ],
+      [
+       0.2,
+       6.8,
+       2.0,
+       0,
+       12.0,
+       0
+      ],
+      [
+       "w3",
+       5.6,
+       1.6,
+       0,
+       7.8999999999999995,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "dollar_bill",
+     "name": "dollar1",
+     "pos": [
+      2,
+      2.4,
+      13.3
+     ],
+     "scale": 1.5,
+     "show": 0.12,
+     "hide": "w4",
+     "path": [
+      [
+       0,
+       2,
+       2.4,
+       0,
+       13.3,
+       0
+      ],
+      [
+       0.12,
+       2,
+       2.4,
+       0,
+       13.3,
+       0
+      ],
+      [
+       0.32,
+       1.0,
+       2.0,
+       0,
+       12.0,
+       0
+      ],
+      [
+       "w4",
+       0,
+       1.6,
+       0,
+       7.8999999999999995,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "dollar_bill",
+     "name": "dollar2",
+     "pos": [
+      -8,
+      2.4,
+      13.3
+     ],
+     "scale": 1.5,
+     "show": 0.24,
+     "hide": "w5",
+     "path": [
+      [
+       0,
+       -8,
+       2.4,
+       0,
+       13.3,
+       0
+      ],
+      [
+       0.24,
+       -8,
+       2.4,
+       0,
+       13.3,
+       0
+      ],
+      [
+       0.44,
+       -6.8,
+       2.0,
+       0,
+       12.0,
+       0
+      ],
+      [
+       "w5",
+       -5.6,
+       1.6,
+       0,
+       7.8999999999999995,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "dollar_bill",
+     "name": "dollar3",
+     "pos": [
+      4,
+      2.4,
+      13.3
+     ],
+     "scale": 1.5,
+     "show": 0.36,
+     "hide": "w6",
+     "path": [
+      [
+       0,
+       4,
+       2.4,
+       0,
+       13.3,
+       0
+      ],
+      [
+       0.36,
+       4,
+       2.4,
+       0,
+       13.3,
+       0
+      ],
+      [
+       0.56,
+       4.8,
+       2.0,
+       0,
+       12.0,
+       0
+      ],
+      [
+       "w6",
+       5.6,
+       1.6,
+       0,
+       7.8999999999999995,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "dollar_bill",
+     "name": "dollar4",
+     "pos": [
+      -3,
+      2.4,
+      13.3
+     ],
+     "scale": 1.5,
+     "show": 0.48,
+     "hide": "w3",
+     "path": [
+      [
+       0,
+       -3,
+       2.4,
+       0,
+       13.3,
+       0
+      ],
+      [
+       0.48,
+       -3,
+       2.4,
+       0,
+       13.3,
+       0
+      ],
+      [
+       0.6799999999999999,
+       -1.5,
+       2.0,
+       0,
+       12.0,
+       0
+      ],
+      [
+       "w3",
+       0,
+       1.6,
+       0,
+       7.8999999999999995,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "dollar_bill",
+     "name": "dollar5",
+     "pos": [
+      -5,
+      2.4,
+      13.3
+     ],
+     "scale": 1.5,
+     "show": 0.6,
+     "hide": "w4",
+     "path": [
+      [
+       0,
+       -5,
+       2.4,
+       0,
+       13.3,
+       0
+      ],
+      [
+       0.6,
+       -5,
+       2.4,
+       0,
+       13.3,
+       0
+      ],
+      [
+       0.8,
+       -5.3,
+       2.0,
+       0,
+       12.0,
+       0
+      ],
+      [
+       "w4",
+       -5.6,
+       1.6,
+       0,
+       7.8999999999999995,
+       0
+      ]
+     ]
+    }
+   ],
+   "not_shown": {
+    "home": "back to the people they were stolen from",
+    "flew": "the dollar bills fly"
+   }
+  },
+  {
+   "text": "The mayor came back.",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "unturkey",
+     "at": "w2",
+     "id": "m"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w2+0.15",
+     "pose": "both_arms_up",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": 0.5,
+      "yaw": 0
+     },
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "turkeys": [
+    {
+     "id": "m",
+     "at": [
+      0,
+      0.5,
+      10
+     ],
+     "style": "pigeon",
+     "scale": 0.75,
+     "hide": "w2"
+    }
+   ]
+  },
+  {
+   "text": "Mom hit one hundred.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     2.6,
+     1,
+     -5
+    ],
+    "me": [
+     -2.8,
+     0.6,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w1",
+     "pose": "both_arms_up",
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "hop",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "$60",
+     "over": "mom",
+     "show": 0,
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ui_pop",
+     "hide": "w2"
+    },
+    {
+     "text": "$100",
+     "over": "mom",
+     "show": "w2",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "ding"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w2",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "And Jax? He lives on my windowsill now.",
+   "set": "bedroom",
+   "place": {},
+   "do": [],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 7,
+      "y": -8.8,
+      "yaw": 0
+     },
+     "size": "medium",
+     "az": 10,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": {
+      "x": 7,
+      "y": -8.8,
+      "yaw": 0
+     },
+     "size": "medium",
+     "az": 18,
+     "world_az": true,
+     "punch": "w6"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "pos": [
+      7,
+      -8.9,
+      2.9
+     ],
+     "size": [
+      5.4,
+      1.5,
+      0.3
+     ],
+     "color": "#ffffff",
+     "name": "windowsill"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "j",
+     "at": [
+      7,
+      -8.8,
+      10
+     ],
+     "style": "pigeon",
+     "scale": 0.7,
+     "z": 3.2,
+     "pecks": [
+      "w4"
+     ]
+    }
+   ],
+   "not_shown": {
+    "jax": "he is the pigeon on the windowsill"
+   }
+  },
+  {
+   "text": "This morning, I gave him a crumb.",
+   "set": "bedroom",
+   "place": {
+    "me": [
+     3.6,
+     -7,
+     -50
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hold",
+     "at": 0,
+     "item": "cookie"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 14,
+     "world_az": true
+    },
+    {
+     "at": "w4-0.1",
+     "on": {
+      "x": 7,
+      "y": -8.8,
+      "yaw": 0
+     },
+     "size": "medium",
+     "az": 12,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "pos": [
+      7,
+      -8.9,
+      2.9
+     ],
+     "size": [
+      5.4,
+      1.5,
+      0.3
+     ],
+     "color": "#ffffff",
+     "name": "windowsill"
+    },
+    {
+     "prop": "crumb",
+     "name": "crumb",
+     "scale": 1.7,
+     "pos": [
+      5.7,
+      -8.5,
+      3.2
+     ],
+     "show": "w4"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "j",
+     "at": [
+      7,
+      -8.8,
+      10
+     ],
+     "style": "pigeon",
+     "scale": 0.7,
+     "z": 3.2,
+     "pecks": [
+      "w5"
+     ]
+    }
+   ],
+   "not_shown": {
+    "gave": "the crumb lands in front of him"
+   }
+  },
+  {
+   "text": "He looked me in the eye and said, coo.",
+   "set": "bedroom",
+   "place": {
+    "me": [
+     3.6,
+     -7,
+     -50
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 7,
+      "y": -8.8,
+      "yaw": 0
+     },
+     "size": "medium",
+     "az": 10,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": {
+      "x": 7,
+      "y": -8.8,
+      "yaw": 0
+     },
+     "size": "medium",
+     "az": 20,
+     "world_az": true,
+     "height": "ground",
+     "punch": "w8"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "pos": [
+      7,
+      -8.9,
+      2.9
+     ],
+     "size": [
+      5.4,
+      1.5,
+      0.3
+     ],
+     "color": "#ffffff",
+     "name": "windowsill"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "j",
+     "at": [
+      7,
+      -8.8,
+      10
+     ],
+     "style": "pigeon",
+     "scale": 0.7,
+     "z": 3.2,
+     "pecks": [
+      "w8"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Rude.",
+   "set": "bedroom",
+   "place": {
+    "me": [
+     3.6,
+     -7,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "pos": [
+      7,
+      -8.9,
+      2.9
+     ],
+     "size": [
+      5.4,
+      1.5,
+      0.3
+     ],
+     "color": "#ffffff",
+     "name": "windowsill"
+    }
+   ]
+  }
+ ]
+}

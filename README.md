@@ -62,3 +62,8 @@ pinned comment). `tools/make_plan_last_in_line.py` writes the plan; `tools/make_
   of silence after the last word so the end of a video is never cut off.
 - On a computer without a graphics card: `tools/stills.py` draws one picture per shot to review, and the final is rendered with
   `python bounce/tools/story_render.py bounce/clips/last_in_line --res 1080x1920 --samples 2 --quality preview --jobs 2`.
+
+## Video: "Pigeon Price" (59 s)
+
+Everything is in `videos/pigeon_price/`. `tools/make_plan_pigeon_price.py` writes the plan (shared helpers: `tools/plan_lib.py`).
+The engine patch also adds the flying dollar bill and the crumb.

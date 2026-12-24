@@ -12,10 +12,10 @@ index 78892b2..8d5fcca 100644
          raise RuntimeError("Microsoft sent back an empty voice file")
      return path
 diff --git a/bounce/core/propinfo.py b/bounce/core/propinfo.py
-index 505fd48..ed4fb4f 100644
+index 505fd48..e8ba5bd 100644
 --- a/bounce/core/propinfo.py
 +++ b/bounce/core/propinfo.py
-@@ -50,6 +50,13 @@ PROPS = {
+@@ -50,6 +50,15 @@ PROPS = {
      "mailbag":      dict(size=(1.5, 0.6, 1.4), hand=True),
      "microphone":   dict(size=(1.2, 1.2, 4.9)),
      "soccer_ball":  dict(size=(1.3, 1.3, 1.3)),
@@ -24,6 +24,8 @@ index 505fd48..ed4fb4f 100644
 +    "town_clock_300": dict(size=(4.6, 1.2, 9.6)),
 +    "shoe_pair":    dict(size=(2.0, 1.4, 0.8)),
 +    "one_shoe":     dict(size=(1.0, 1.6, 0.9)),
++    "dollar_bill":  dict(size=(1.7, 0.2, 0.9)),
++    "crumb":        dict(size=(0.5, 0.5, 0.35)),
 +    "sky_portal":   dict(size=(9.0, 9.0, 0.6)),
 +    "cherry_hat":   dict(size=(1.3, 1.3, 1.9)),
      "cereal_bowl":  dict(size=(1.6, 1.6, 0.7)),
@@ -76,10 +78,10 @@ index 22d0662..95bbc95 100644
 +    bpy.ops.render.render(animation=True)
  print("RENDERED", scene.frame_start, scene.frame_end, "->", outdir)
 diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
-index 87e808e..9f5a708 100644
+index 87e808e..27b3154 100644
 --- a/bounce/render/proplib.py
 +++ b/bounce/render/proplib.py
-@@ -606,12 +606,83 @@ def finish_ribbon(k):
+@@ -606,12 +606,94 @@ def finish_ribbon(k):
          k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
  
  
@@ -145,6 +147,17 @@ index 87e808e..9f5a708 100644
 +    k.box((0.5, 0.07, 0.07), (0.45, 0.35, 0.44), "#facc15", rot=(0, 25, 25), bevel=0.0)
 +
 +
++def dollar_bill(k):
++    """A chunky green dollar bill facing the camera (+y)."""
++    k.box((1.7, 0.12, 0.9), (0, 0, 0.45), "#22a45d", bevel=0.05, emit=0.35)
++    k.box((1.42, 0.04, 0.64), (0, 0.07, 0.45), "#b9f5c8", bevel=0.02, emit=0.5)
++    k.cyl(0.24, 0.05, (0, 0.1, 0.45), "#22a45d", rot=(90, 0, 0), sides=20, bevel=0.0)
++
++
++def crumb(k):
++    k.box((0.45, 0.4, 0.32), (0, 0, 0.17), "#d9a05b", rot=(0, 12, 25), bevel=0.08)
++
++
 +def sky_portal(k):
 +    """Glowing hole in the sky (faces down): dark centre with bright purple rings."""
 +    k.cyl(3.6, 0.1, (0, 0, 0.25), "#1e0b3a", sides=40, rough=1.0, emit=0.3, bevel=0.0)
@@ -160,7 +173,7 @@ index 87e808e..9f5a708 100644
      "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
 -    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
 +    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cherry_hat "
-+    "town_clock_258 town_clock_259 town_clock_300 shoe_pair one_shoe sky_portal").split()}
++    "town_clock_258 town_clock_259 town_clock_300 shoe_pair one_shoe dollar_bill crumb sky_portal").split()}
  
  
  def build(name, parent=None):
