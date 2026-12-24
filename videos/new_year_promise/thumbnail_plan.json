@@ -1,0 +1,65 @@
+{
+ "cast": {
+  "me": "cherry",
+  "mom": "mom"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "text": "thumb",
+   "set": "driveway",
+   "look": "dusk",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "me": [
+     -1.5,
+     9.5,
+     10
+    ],
+    "mom": [
+     2.2,
+     -3.0,
+     -8
+    ]
+   },
+   "sizes": {
+    "mom": 3.0
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "face": "shock",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": 0.62,
+     "az": 0,
+     "world_az": true,
+     "height": "ground",
+     "move": "hold"
+    }
+   ]
+  }
+ ]
+}

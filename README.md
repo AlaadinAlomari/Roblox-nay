@@ -90,3 +90,10 @@ hats on heads: `{"mom": {"kind": "hat_villain", "on": "w1", "off": "w9"}}` drops
 New props: villain, pirate, chicken, chef and king hats, the label inside Cherry's hat (`hat_tag`) and `lunch_bag`.
 
 Word cues in plans count from `w0` (the first word of the beat).
+
+## Video: "New Year's Promises Come True" (59 s)
+
+Everything is in `videos/new_year_promise/`. `tools/make_plan_new_year_promise.py` writes the plan. The engine patch adds giants:
+`{"who": "mom", "do": "grow", "to": 4}` scales a person around their feet (0.3 = tiny) and the beat key `"sizes": {"mom": 4}`
+starts them at that size. `"ice": ["jax"]` turns the `stone` effect into blue ice.
+New props: `triangle_kid`, `ladder`, `giant_leg`, `firework_red`/`_gold`/`_blue` and `phone_frame`.

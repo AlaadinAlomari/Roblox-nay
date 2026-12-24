@@ -1,0 +1,3222 @@
+{
+ "cast": {
+  "mom": "mom",
+  "jax": "jax",
+  "grandma": "grandma",
+  "theo": "theo",
+  "nora": "nora",
+  "ben": "ben",
+  "lily": "lily",
+  "principal": "principal",
+  "me": "cherry"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "text": "In this town, New Year's promises come true. Word for word.",
+   "set": "school_front",
+   "place": {
+    "jax": [
+     3.9,
+     0.6,
+     -6
+    ],
+    "theo": [
+     0,
+     0.6,
+     0
+    ],
+    "grandma": [
+     -3.8,
+     0.4,
+     6
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": "arms_crossed",
+     "face": "smug",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "stone",
+     "at": 0.05,
+     "dur": 0.6,
+     "sfx": "sparkle"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "theo",
+     "do": "vanish",
+     "at": "w5"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "grandma",
+     "do": "pose",
+     "at": "w8",
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "fly",
+     "at": "w8",
+     "h": 3.6,
+     "dur": 0.7
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "jax",
+      "theo",
+      "grandma"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "ice": [
+    "jax"
+   ],
+   "props": [
+    {
+     "prop": "triangle_kid",
+     "name": "triangle",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "show": "w5"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.7
+    ],
+    [
+     "boing",
+     "w5",
+     0.9
+    ],
+    [
+     "whoosh",
+     "w8",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "So when my mom promised to be a bigger person, she started growing.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     2.2,
+     0.8,
+     -8
+    ],
+    "me": [
+     -2.6,
+     1.0,
+     14
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 160,
+      "rarm.raise": -10
+     },
+     "face": "happy"
+    },
+    {
+     "who": "mom",
+     "do": "grow",
+     "at": "w8",
+     "to": 1.45,
+     "dur": 0.3
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w9",
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "grow",
+     "at": "w11",
+     "to": 2.0,
+     "dur": 0.3
+    },
+    {
+     "who": "mom",
+     "do": "grow",
+     "at": "w12",
+     "to": 2.7,
+     "dur": 0.4
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w9",
+     "pose": "hands_on_head",
+     "face": "terror"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w11",
+     "nod": -24
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w8-0.1",
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "pose_at": "w12+0.4",
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "I PROMISE",
+     "over": "mom",
+     "show": "w4",
+     "hide": "w8",
+     "z": 7.4,
+     "size": 0.6,
+     "color": "#facc15",
+     "sfx": "ui_pop"
+    }
+   ]
+  },
+  {
+   "text": "And if I can't stop her by midnight, she stays like that forever.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     0.8,
+     -1.5,
+     -8
+    ],
+    "me": [
+     -3.6,
+     5.0,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "at": 0,
+     "nod": 18
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": 0,
+     "nod": -26
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w4",
+     "pose": {
+      "arms.swing": [
+       150,
+       150
+      ],
+      "arms.raise": [
+       -10,
+       -10
+      ]
+     },
+     "face": "scream"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w8",
+     "face": "cry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mom": 2.7
+   },
+   "look": "dusk",
+   "signs": [
+    {
+     "text": "FOREVER",
+     "over": "me",
+     "show": "w12",
+     "z": 8.4,
+     "size": 0.6,
+     "color": "#ef4444",
+     "sfx": "ding"
+    }
+   ],
+   "not_shown": {
+    "midnight": "the clock comes next"
+   }
+  },
+  {
+   "text": "Here's how it works. On the last day of the year, whatever you promise, you become.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "show",
+     "at": "w11-0.05"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "w11",
+     "pose": {
+      "rarm.swing": 160,
+      "rarm.raise": -10
+     },
+     "face": "happy"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "w14",
+     "pose": "hands_on_head",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:town clock",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w11-0.05",
+     "on": "nora",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "town_clock_1159",
+     "name": "town clock",
+     "pos": [
+      0.2,
+      -0.6,
+      0
+     ],
+     "hide": "w11-0.1"
+    }
+   ],
+   "signs": [
+    {
+     "text": "DEC 31",
+     "pos": [
+      0.2,
+      0.4,
+      12.0
+     ],
+     "show": "w6",
+     "hide": "w11-0.1",
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding"
+    },
+    {
+     "text": "I PROMISE",
+     "over": "nora",
+     "show": "w12",
+     "z": 7.6,
+     "size": 0.6,
+     "color": "#facc15",
+     "sfx": "ui_pop"
+    }
+   ],
+   "not_shown": {
+    "last": "the sign says Dec 31",
+    "year": "the sign says Dec 31"
+   }
+  },
+  {
+   "text": "Theo promised to get in shape. He's a triangle.",
+   "set": "driveway",
+   "place": {
+    "theo": [
+     0,
+     0.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": 0,
+     "pose": "flex_r",
+     "face": "happy"
+    },
+    {
+     "who": "theo",
+     "do": "vanish",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "theo",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "prop:triangle",
+     "size": "medium",
+     "az": -10,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "triangle_kid",
+     "name": "triangle",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "show": "w5",
+     "path": [
+      [
+       "w5",
+       0,
+       0.8,
+       -20,
+       1.4
+      ],
+      [
+       "w5+0.18",
+       0,
+       0.8,
+       0,
+       0
+      ],
+      [
+       "w6",
+       0,
+       0.8,
+       -12,
+       0
+      ],
+      [
+       "w7",
+       0,
+       0.8,
+       12,
+       0
+      ],
+      [
+       "w8",
+       0,
+       0.8,
+       -12,
+       0
+      ],
+      [
+       "w8+0.4",
+       0,
+       0.8,
+       6,
+       0
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w5",
+     1.0
+    ]
+   ]
+  },
+  {
+   "text": "Grandma promised to lighten up. She's up there.",
+   "set": "driveway",
+   "place": {
+    "grandma": [
+     1.5,
+     0.4,
+     -8
+    ],
+    "me": [
+     -2.2,
+     1.2,
+     14
+    ]
+   },
+   "do": [
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "grandma",
+     "do": "pose",
+     "at": "w3",
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "fly",
+     "at": "w3",
+     "h": 9.0,
+     "dur": 0.9
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": "w5",
+     "face": "terror"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w3",
+     "nod": -26
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w3",
+     "face": "shock"
+    },
+    {
+     "who": "me",
+     "do": "wave",
+     "at": "w6",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "grandma",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "grandma",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "pose_at": "w7",
+     "move": "hold",
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w3",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "And Jax promised to be the coolest kid in school. Honestly? Best day ever.",
+   "set": "driveway",
+   "place": {
+    "jax": [
+     0.9,
+     0.8,
+     -6
+    ],
+    "me": [
+     -2.6,
+     1.2,
+     14
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       100,
+       60
+      ],
+      "arms.raise": [
+       10,
+       20
+      ],
+      "head.tilt": 8
+     },
+     "face": "smug",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "stone",
+     "at": "w7",
+     "dur": 0.7,
+     "sfx": "sparkle"
+    },
+    {
+     "who": "me",
+     "do": "show",
+     "at": "w10"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w10",
+     "pose": "hips",
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "nod",
+     "at": "w11"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w11",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w10-0.05",
+     "on": [
+      "jax",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "ice": [
+    "jax"
+   ]
+  },
+  {
+   "text": "But Mom was already as big as our house. Then bigger.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     2.0,
+     0.0,
+     -6
+    ],
+    "me": [
+     -6.0,
+     7.0,
+     14
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mom",
+     "do": "grow",
+     "at": "w9",
+     "to": 4.0,
+     "dur": 0.5,
+     "sfx": "boing"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w9",
+     "pose": "hands_on_head",
+     "face": "terror"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": 0,
+     "nod": -26
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "pose_at": "w10",
+     "move": "hold",
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mom": 2.7
+   },
+   "look": "dusk",
+   "sfx": [
+    [
+     "thud",
+     "w9",
+     0.9
+    ]
+   ]
+  },
+  {
+   "text": "Mom, promise something smaller! She couldn't hear me.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     2.0,
+     -4.0,
+     -6
+    ],
+    "me": [
+     -1.5,
+     8.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       150,
+       150
+      ],
+      "arms.raise": [
+       -10,
+       -10
+      ]
+     },
+     "face": "scream"
+    },
+    {
+     "who": "me",
+     "do": "hop",
+     "at": "w3"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "at": 0,
+     "nod": -8
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "at": "w4",
+     "turn": 30
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w6",
+     "pose": {
+      "arms.swing": [
+       0,
+       0
+      ],
+      "arms.raise": [
+       5,
+       5
+      ]
+     },
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "ground",
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mom": 4.0
+   },
+   "look": "dusk"
+  },
+  {
+   "text": "To her, I was a dot.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     8.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       150,
+       150
+      ],
+      "arms.raise": [
+       -10,
+       -10
+      ]
+     },
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": 0,
+     "nod": -30
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": 0.09,
+     "az": 0,
+     "world_az": true,
+     "height": "high",
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "dusk",
+   "signs": [],
+   "not_shown": {
+    "dot": "she is tiny in the picture"
+   }
+  },
+  {
+   "text": "Ten minutes left.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "face": "terror"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "11:50 PM",
+     "over": "me",
+     "show": 0,
+     "z": 8.7,
+     "size": 0.6,
+     "color": "#ef4444",
+     "sfx": "ding"
+    }
+   ],
+   "look": "night"
+  },
+  {
+   "text": "I climbed a ladder. Too short.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     -5.0,
+     5.6,
+     0,
+     -8.2
+    ],
+    "mom": [
+     3.0,
+     -3.0,
+     -4
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       150,
+       150
+      ],
+      "arms.raise": [
+       -10,
+       -10
+      ]
+     },
+     "face": "angry",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": 0,
+     "nod": -24
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w4",
+     "face": "worried"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "me",
+      "mom"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "ground",
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mom": 4.0
+   },
+   "props": [
+    {
+     "prop": "ladder",
+     "name": "ladder",
+     "pos": [
+      -5.0,
+      6.0,
+      0
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     0,
+     0.5
+    ],
+    [
+     "ui_pop",
+     0.25,
+     0.5
+    ],
+    [
+     "ui_pop",
+     0.5,
+     0.5
+    ],
+    [
+     "boing",
+     "w5",
+     0.6
+    ]
+   ],
+   "look": "night"
+  },
+  {
+   "text": "Then her giant shoe came down. Right over my head.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     1.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": 0,
+     "nod": -28
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w5",
+     "pose": "cover",
+     "face": "terror",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "ground",
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "giant_leg",
+     "name": "shoe",
+     "pos": [
+      0,
+      0,
+      16
+     ],
+     "path": [
+      [
+       0,
+       0,
+       -2.6,
+       0,
+       20
+      ],
+      [
+       "w5",
+       0,
+       -2.6,
+       0,
+       12.5
+      ],
+      [
+       "w8+0.3",
+       0,
+       -2.6,
+       0,
+       8.2
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     1.0
+    ]
+   ],
+   "look": "night"
+  },
+  {
+   "text": "It stopped. One inch away.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     1.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": "cover",
+     "face": "terror",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w2",
+     "face": "shock"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w2",
+     "nod": -24
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "giant_leg",
+     "name": "shoe",
+     "pos": [
+      0,
+      -2.6,
+      7.35
+     ],
+     "path": [
+      [
+       0,
+       0,
+       -2.6,
+       0,
+       8.2
+      ],
+      [
+       0.12,
+       0,
+       -2.6,
+       0,
+       7.35
+      ],
+      [
+       5,
+       0,
+       -2.6,
+       0,
+       7.35
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     0.1,
+     1.0
+    ]
+   ],
+   "look": "night"
+  },
+  {
+   "text": "Then I remembered. I never made my promise.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w2",
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w5",
+     "pose": "hips",
+     "face": "angry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "az": 0,
+     "world_az": true,
+     "punch": "w2"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w2",
+     0.9
+    ]
+   ],
+   "look": "night"
+  },
+  {
+   "text": "So I closed my eyes, and yelled it.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0.1,
+     "pose": {
+      "arms.swing": [
+       30,
+       30
+      ],
+      "torso.pitch": 6,
+      "head.nod": 14
+     },
+     "face": "sleep",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w5",
+     "pose": {
+      "arms.swing": [
+       150,
+       150
+      ],
+      "arms.raise": [
+       -10,
+       -10
+      ]
+     },
+     "face": "scream",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.8
+    ]
+   ],
+   "look": "night"
+  },
+  {
+   "text": "This year, I'm going to grow up!",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       150,
+       150
+      ],
+      "arms.raise": [
+       -10,
+       -10
+      ]
+     },
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "grow",
+     "at": "w6",
+     "to": 1.5,
+     "dur": 0.3
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "ground",
+     "pose_at": "w6+0.3"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w6",
+     0.8
+    ]
+   ],
+   "signs": [
+    {
+     "text": "I PROMISE",
+     "pos": [
+      0,
+      1,
+      11.2
+     ],
+     "show": 0,
+     "size": 0.6,
+     "color": "#facc15",
+     "sfx": ""
+    }
+   ],
+   "look": "night"
+  },
+  {
+   "text": "My feet got big. My house got small.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     3.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": 0,
+     "nod": 22
+    },
+    {
+     "who": "me",
+     "do": "grow",
+     "at": "w1",
+     "to": 2.2,
+     "dur": 0.4
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w3",
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "me",
+     "do": "grow",
+     "at": "w5",
+     "to": 4.0,
+     "dur": 0.7
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w7",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:toes",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "pose_at": "w7+0.3",
+     "move": "hold",
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "me": 1.5
+   },
+   "props": [
+    {
+     "prop": "triangle_kid",
+     "name": "toes",
+     "pos": [
+      0,
+      4.4,
+      0
+     ],
+     "scale": 0.6,
+     "show": 50
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w3",
+     0.8
+    ],
+    [
+     "thud",
+     "w7",
+     0.8
+    ]
+   ],
+   "look": "night"
+  },
+  {
+   "text": "And there she was. Mom.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     8.6,
+     -3.0,
+     18
+    ],
+    "me": [
+     -8.2,
+     -3.0,
+     -18
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w4",
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": 0.46,
+     "az": 14,
+     "world_az": true,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mom": 4.0,
+    "me": 4.0
+   },
+   "look": "night"
+  },
+  {
+   "text": "Cherry? You got so tall.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     8.6,
+     -3.0,
+     18
+    ],
+    "me": [
+     -8.2,
+     -3.0,
+     -18
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "at": 0,
+     "nod": 6
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w1",
+     "face": "love"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "close",
+     "az": 12,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mom": 4.0,
+    "me": 4.0
+   },
+   "look": "night"
+  },
+  {
+   "text": "Mom, please, think small!",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     8.6,
+     -3.0,
+     18
+    ],
+    "me": [
+     -8.2,
+     -3.0,
+     -18
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       150,
+       150
+      ],
+      "arms.raise": [
+       -10,
+       -10
+      ]
+     },
+     "face": "scream"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w2",
+     "face": "cry"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w2",
+     "pose": "cover",
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": -12,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mom": 4.0,
+    "me": 4.0
+   },
+   "look": "night"
+  },
+  {
+   "text": "One minute.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     8.6,
+     -3.0,
+     18
+    ],
+    "me": [
+     -8.2,
+     -3.0,
+     -18
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": 0.46,
+     "az": 14,
+     "world_az": true,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "11:59",
+     "pos": [
+      0.8,
+      -3,
+      32
+     ],
+     "show": 0,
+     "size": 2.6,
+     "color": "#ef4444",
+     "sfx": "ding"
+    }
+   ],
+   "sizes": {
+    "mom": 4.0,
+    "me": 4.0
+   },
+   "look": "night"
+  },
+  {
+   "text": "She smiled and said, this year, I'll enjoy the little things.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     8.6,
+     -3.0,
+     18
+    ],
+    "me": [
+     -8.2,
+     -3.0,
+     -18
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "love"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w4",
+     "pose": {
+      "rarm.swing": 160,
+      "rarm.raise": -10
+     },
+     "face": "love"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w8",
+     "pose": "hips",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": "mom",
+     "size": "close",
+     "az": 8,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mom": 4.0,
+    "me": 4.0
+   },
+   "signs": [
+    {
+     "text": "I PROMISE",
+     "pos": [
+      8.6,
+      -3,
+      31.5
+     ],
+     "show": "w4",
+     "hide": "w7-0.05",
+     "size": 2.2,
+     "color": "#facc15",
+     "sfx": "ui_pop"
+    }
+   ],
+   "look": "night"
+  },
+  {
+   "text": "Oh no. Now she's smaller than my shoe.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     3.0,
+     0.0,
+     0
+    ],
+    "mom": [
+     -2.9,
+     4.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w2",
+     "nod": 24
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w2",
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "wave",
+     "at": "w4",
+     "face": "terror"
+    },
+    {
+     "who": "mom",
+     "do": "hop",
+     "at": "w6"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": {
+      "x": -1.4,
+      "y": 5.0
+     },
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "me": 4.0,
+    "mom": 0.3
+   },
+   "sfx": [
+    [
+     "boing",
+     "w2",
+     1.0
+    ]
+   ],
+   "look": "night"
+  },
+  {
+   "text": "Ten seconds.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "face": "terror"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "me": 4.0
+   },
+   "signs": [],
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.9
+    ],
+    [
+     "ding",
+     0,
+     0.9
+    ]
+   ],
+   "look": "night"
+  },
+  {
+   "text": "So we yelled it together. This year, don't change a thing!",
+   "set": "driveway",
+   "place": {
+    "me": [
+     3.0,
+     0.0,
+     0
+    ],
+    "mom": [
+     -2.9,
+     4.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w3",
+     "pose": {
+      "arms.swing": [
+       150,
+       150
+      ],
+      "arms.raise": [
+       -10,
+       -10
+      ]
+     },
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w5",
+     "pose": {
+      "arms.swing": [
+       150,
+       150
+      ],
+      "arms.raise": [
+       -10,
+       -10
+      ]
+     },
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": -2.4,
+      "y": 4.6
+     },
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w8",
+     "on": "mom",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "me": 4.0,
+    "mom": 0.3
+   },
+   "look": "night"
+  },
+  {
+   "text": "Three. Two. One.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": 0.5,
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "me": 4.0
+   },
+   "sfx": [
+    [
+     "rise",
+     0,
+     1.0
+    ]
+   ],
+   "signs": [
+    {
+     "text": "3",
+     "pos": [
+      0,
+      0.5,
+      31.0
+     ],
+     "show": 0,
+     "size": 3.0,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w1"
+    },
+    {
+     "text": "2",
+     "pos": [
+      0,
+      0.5,
+      31.0
+     ],
+     "show": "w1",
+     "size": 3.0,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w2"
+    },
+    {
+     "text": "1",
+     "pos": [
+      0,
+      0.5,
+      31.0
+     ],
+     "show": "w2",
+     "size": 3.0,
+     "color": "#ef4444",
+     "sfx": "ding"
+    }
+   ],
+   "look": "night"
+  },
+  {
+   "text": "Boom. Happy New Year!",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     1.7,
+     1.0,
+     -6
+    ],
+    "me": [
+     -1.7,
+     1.0,
+     6
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w1",
+     "pose": "both_arms_up",
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w1",
+     "pose": "both_arms_up",
+     "face": "joy"
+    },
+    {
+     "who": "mom",
+     "do": "hop",
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "hop",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": 0.34,
+     "az": 0,
+     "world_az": true,
+     "height": "ground",
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "firework_gold",
+     "name": "fireworks",
+     "pos": [
+      0.4,
+      -8,
+      15.5
+     ],
+     "show": 0.0,
+     "path": [
+      [
+       0.0,
+       0.4,
+       -8,
+       0,
+       15.5,
+       0,
+       0.1
+      ],
+      [
+       0.25,
+       0.4,
+       -8,
+       25,
+       15.8,
+       0,
+       1.35
+      ],
+      [
+       1.1,
+       0.4,
+       -8,
+       40,
+       15.1,
+       0,
+       1.7999999999999998
+      ]
+     ]
+    },
+    {
+     "prop": "firework_red",
+     "name": "fireworks",
+     "pos": [
+      5.5,
+      -9,
+      11.5
+     ],
+     "show": 0.3,
+     "path": [
+      [
+       0.3,
+       5.5,
+       -9,
+       0,
+       11.5,
+       0,
+       0.1
+      ],
+      [
+       0.55,
+       5.5,
+       -9,
+       25,
+       11.8,
+       0,
+       1.08
+      ],
+      [
+       1.4000000000000001,
+       5.5,
+       -9,
+       40,
+       11.1,
+       0,
+       1.44
+      ]
+     ]
+    },
+    {
+     "prop": "firework_blue",
+     "name": "fireworks",
+     "pos": [
+      -5.0,
+      -9,
+      12.5
+     ],
+     "show": 0.55,
+     "path": [
+      [
+       0.55,
+       -5.0,
+       -9,
+       0,
+       12.5,
+       0,
+       0.1
+      ],
+      [
+       0.8,
+       -5.0,
+       -9,
+       25,
+       12.8,
+       0,
+       1.1700000000000002
+      ],
+      [
+       1.6500000000000001,
+       -5.0,
+       -9,
+       40,
+       12.1,
+       0,
+       1.56
+      ]
+     ]
+    },
+    {
+     "prop": "firework_red",
+     "name": "fireworks",
+     "pos": [
+      -1.5,
+      -10,
+      19.0
+     ],
+     "show": 0.8,
+     "path": [
+      [
+       0.8,
+       -1.5,
+       -10,
+       0,
+       19.0,
+       0,
+       0.1
+      ],
+      [
+       1.05,
+       -1.5,
+       -10,
+       25,
+       19.3,
+       0,
+       1.08
+      ],
+      [
+       1.9000000000000001,
+       -1.5,
+       -10,
+       40,
+       18.6,
+       0,
+       1.44
+      ]
+     ]
+    },
+    {
+     "prop": "firework_blue",
+     "name": "fireworks",
+     "pos": [
+      4.0,
+      -10,
+      18.0
+     ],
+     "show": 0.95,
+     "path": [
+      [
+       0.95,
+       4.0,
+       -10,
+       0,
+       18.0,
+       0,
+       0.1
+      ],
+      [
+       1.2,
+       4.0,
+       -10,
+       25,
+       18.3,
+       0,
+       1.08
+      ],
+      [
+       2.05,
+       4.0,
+       -10,
+       40,
+       17.6,
+       0,
+       1.44
+      ]
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "text": "2027",
+     "pos": [
+      0,
+      1,
+      8.6
+     ],
+     "show": "w1",
+     "size": 0.9,
+     "color": "#facc15",
+     "sfx": "sparkle"
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     0,
+     1.0
+    ],
+    [
+     "thud",
+     0.3,
+     0.7
+    ],
+    [
+     "thud",
+     0.55,
+     0.7
+    ],
+    [
+     "thud",
+     0.8,
+     0.6
+    ]
+   ],
+   "look": "night"
+  },
+  {
+   "text": "Same mom. Same me. Best promise ever.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     1.6,
+     0.8,
+     10
+    ],
+    "me": [
+     -1.6,
+     0.9,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "love"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "hug",
+     "at": "w4",
+     "to": "mom",
+     "face": "joy"
+    },
+    {
+     "who": "mom",
+     "do": "turn",
+     "at": "w4+0.2",
+     "yaw": 62
+    },
+    {
+     "who": "me",
+     "do": "turn",
+     "at": "w4+0.2",
+     "yaw": -62
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4-0.05",
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "contacts": [
+    [
+     "mom",
+     "me",
+     0,
+     "end"
+    ]
+   ],
+   "props": [
+    {
+     "prop": "firework_gold",
+     "name": "fireworks",
+     "pos": [
+      4.0,
+      -9,
+      13.5
+     ],
+     "show": 0.1,
+     "path": [
+      [
+       0.1,
+       4.0,
+       -9,
+       0,
+       13.5,
+       0,
+       0.1
+      ],
+      [
+       0.35,
+       4.0,
+       -9,
+       25,
+       13.8,
+       0,
+       1.08
+      ],
+      [
+       1.2000000000000002,
+       4.0,
+       -9,
+       40,
+       13.1,
+       0,
+       1.44
+      ]
+     ]
+    },
+    {
+     "prop": "firework_blue",
+     "name": "fireworks",
+     "pos": [
+      -4.0,
+      -9,
+      14.5
+     ],
+     "show": 0.7,
+     "path": [
+      [
+       0.7,
+       -4.0,
+       -9,
+       0,
+       14.5,
+       0,
+       0.1
+      ],
+      [
+       0.95,
+       -4.0,
+       -9,
+       25,
+       14.8,
+       0,
+       1.08
+      ],
+      [
+       1.8,
+       -4.0,
+       -9,
+       40,
+       14.1,
+       0,
+       1.44
+      ]
+     ]
+    },
+    {
+     "prop": "firework_red",
+     "name": "fireworks",
+     "pos": [
+      0.5,
+      -10,
+      14.5
+     ],
+     "show": 1.3,
+     "path": [
+      [
+       1.3,
+       0.5,
+       -10,
+       0,
+       14.5,
+       0,
+       0.1
+      ],
+      [
+       1.55,
+       0.5,
+       -10,
+       25,
+       14.8,
+       0,
+       1.1700000000000002
+      ],
+      [
+       2.4000000000000004,
+       0.5,
+       -10,
+       40,
+       14.1,
+       0,
+       1.56
+      ]
+     ]
+    },
+    {
+     "prop": "firework_gold",
+     "name": "fireworks",
+     "pos": [
+      -5.0,
+      -9,
+      11.5
+     ],
+     "show": 1.6,
+     "path": [
+      [
+       1.6,
+       -5.0,
+       -9,
+       0,
+       11.5,
+       0,
+       0.1
+      ],
+      [
+       1.85,
+       -5.0,
+       -9,
+       25,
+       11.8,
+       0,
+       0.9
+      ],
+      [
+       2.7,
+       -5.0,
+       -9,
+       40,
+       11.1,
+       0,
+       1.2
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w4",
+     0.7
+    ]
+   ],
+   "look": "night"
+  },
+  {
+   "text": "And Jax? He's still chilling.",
+   "set": "driveway",
+   "place": {
+    "jax": [
+     1.6,
+     0.8,
+     -6
+    ],
+    "me": [
+     -2.4,
+     1.0,
+     14
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       100,
+       60
+      ],
+      "arms.raise": [
+       10,
+       20
+      ],
+      "head.tilt": 8
+     },
+     "face": "smug",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w1",
+     "turn": -32
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w3",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "jax",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "statues": [
+    "jax"
+   ],
+   "ice": [
+    "jax"
+   ]
+  },
+  {
+   "text": "So comment your promise. But read it twice.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "me",
+     "do": "point",
+     "at": "w1",
+     "xy": [
+      0,
+      14
+     ],
+     "face": "happy"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w4",
+     "pose": "hips",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": -8,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "me",
+     "size": "medium",
+     "az": 8,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "I PROMISE...",
+     "over": "me",
+     "show": "w1",
+     "z": 8.5,
+     "size": 0.5,
+     "color": "#22c55e",
+     "sfx": "ui_pop"
+    }
+   ]
+  },
+  {
+   "text": "Because I heard yours. You said, more time on your phone.",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "me",
+     "do": "point",
+     "at": "w3",
+     "xy": [
+      0,
+      14
+     ],
+     "face": "smug"
+    },
+    {
+     "who": "me",
+     "do": "hold",
+     "at": "w5",
+     "item": "phone"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w8",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "MORE PHONE",
+     "over": "me",
+     "show": "w6",
+     "z": 8.5,
+     "size": 0.5,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ]
+  },
+  {
+   "text": "Wait. Why are you inside my phone?",
+   "set": "driveway",
+   "place": {
+    "me": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hold",
+     "at": 0,
+     "item": "phone",
+     "until": "w1"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": 0,
+     "nod": 18
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w1",
+     "pose": "hands_on_head",
+     "face": "terror"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w4",
+     "face": "scream"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w1",
+     "on": "me",
+     "size": "close",
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "phone_frame",
+     "name": "screen",
+     "pos": [
+      0,
+      2.9,
+      2.05
+     ],
+     "scale": 0.455,
+     "show": "w1"
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.9
+    ],
+    [
+     "ding",
+     "w1",
+     0.8
+    ]
+   ]
+  }
+ ]
+}

@@ -12,13 +12,43 @@ index 78892b2..8d5fcca 100644
          raise RuntimeError("Microsoft sent back an empty voice file")
      return path
 diff --git a/bounce/core/anim.py b/bounce/core/anim.py
-index c747333..8bdc7c8 100644
+index c747333..53982b9 100644
 --- a/bounce/core/anim.py
 +++ b/bounce/core/anim.py
-@@ -596,6 +596,25 @@ def shake(t0, dur=0.3, amp=0.25, freq=22.0, roll=1.5):
+@@ -356,10 +356,14 @@ class Actor:
+         lx, ly, lz = w["loc"]
+         wp = [(lx + px * c - py * s_, ly + px * s_ + py * c, lz + pz) for px, py, pz in pts]
+         hx, hy, hz = head
++        k = size_at(self, t)
++        if k != 1.0:
++            pts = [(px * k, py * k, pz * k) for px, py, pz in pts]
++            hx, hy, hz, hair = hx * k, hy * k, hz * k, hair * k
+         hw = (lx + hx * c - hy * s_, ly + hx * s_ + hy * c, lz + hz)
+         mn = tuple(min(q[i] for q in wp) for i in range(3))
+         mx = tuple(max(q[i] for q in wp) for i in range(3))
+-        return dict(min=mn, max=mx, head=hw, top=max(mx[2], hw[2] + 0.6 + hair))
++        return dict(min=mn, max=mx, head=hw, top=max(mx[2], hw[2] + 0.6 * k + hair))
+ 
+     def event(self, t, name, **data):
+         """Record a key moment of a move (e.g. "land", "impact", "contact", "sit", "stop") so cameras and
+@@ -596,6 +600,39 @@ def shake(t0, dur=0.3, amp=0.25, freq=22.0, roll=1.5):
  
  # ------------------------------------------------------------------ scene + bake
  
++def size_at(a, t):
++    """Body scale at t from a.size_keys [(t, size, dur)] (1 = normal, 5 = a giant, 0.2 = tiny). See plan_story.size_to."""
++    g = 1.0
++    for (t0, val, dur) in sorted(getattr(a, "size_keys", ())):
++        if t < t0:
++            break
++        if t >= t0 + dur:
++            g = val
++        else:
++            u = (t - t0) / dur
++            g = g + (val - g) * (1 - (1 - u) ** 3)
++    return g
++
++
 +def _stone_at(a, t):
 +    """-> (stone 0..1, time to sample the body at, time to sample the face at). See plan_story.stone_to."""
 +    g, ta, tf = 0.0, t, t
@@ -41,7 +71,7 @@ index c747333..8bdc7c8 100644
  class Scene:
      def __init__(self, name="scene", duration=4.0, set_name="baseplate"):
          self.name = name
-@@ -647,13 +666,23 @@ class Scene:
+@@ -647,13 +684,25 @@ class Scene:
              fr = dict(t=round(t, 5), actors={}, cam=self.camera_at(t).sample(t),
                        cut=sum(1 for tt, _c in self.cuts if tt <= t + 1e-9))
              for a in self.actors:
@@ -57,6 +87,8 @@ index c747333..8bdc7c8 100644
 +                    face=a.face_at(tf), vis=a.visible_at(t))
 +                if stone > 0:
 +                    fr["actors"][a.name]["stone"] = round(stone, 4)
++                if getattr(a, "size_keys", None):                     # giants and tiny people (plan_story.size_to)
++                    fr["actors"][a.name]["size"] = round(size_at(a, t), 4)
 +                if getattr(a, "fade_keys", None):                     # fading out of existence (plan_story.fade_to)
 +                    g = 0.0
 +                    for (t0, val, dur) in sorted(a.fade_keys):
@@ -67,21 +99,21 @@ index c747333..8bdc7c8 100644
                  if getattr(a, "girth_keys", None):                    # belly size 0..1 (plan_story sink/girth)
                      g = 0.0
                      for (t0, val, dur) in sorted(a.girth_keys):
-@@ -682,7 +711,8 @@ class Scene:
+@@ -682,7 +731,8 @@ class Scene:
          return dict(name=self.name, fps=fps, set=self.set, frames=frames, **extra, joint_order=JOINT_ORDER,
                      actors={a.name: a.avatar for a in self.actors},
                      captions=self.captions, effects=self.effects, props=self.props, events=self.events(),
 -                    held={a.name: a.held for a in self.actors if getattr(a, "held", None)})
 +                    held={a.name: a.held for a in self.actors if getattr(a, "held", None)},
-+                    wear=getattr(self, "wear", None) or {})
++                    wear=getattr(self, "wear", None) or {}, ice=getattr(self, "ice", None) or [])
  
      def collisions(self, fps=12, shrink=0.35, min_overlap=0.25, skip_extras=True):
          """Body-overlap check: pairs of visible actors whose posed boxes (shrunk by `shrink` studs) overlap by more
 diff --git a/bounce/core/propinfo.py b/bounce/core/propinfo.py
-index 505fd48..051d28f 100644
+index 505fd48..15685b9 100644
 --- a/bounce/core/propinfo.py
 +++ b/bounce/core/propinfo.py
-@@ -50,6 +50,30 @@ PROPS = {
+@@ -50,6 +50,37 @@ PROPS = {
      "mailbag":      dict(size=(1.5, 0.6, 1.4), hand=True),
      "microphone":   dict(size=(1.2, 1.2, 4.9)),
      "soccer_ball":  dict(size=(1.3, 1.3, 1.3)),
@@ -100,6 +132,13 @@ index 505fd48..051d28f 100644
 +    "school_door":  dict(size=(14.0, 1.0, 9.0)),
 +    "one_plate":    dict(size=(2.4, 1.7, 0.2)),
 +    **{"town_photo_%d" % n: dict(size=(8.7, 1.0, 7.8)) for n in range(5)},
++    "triangle_kid": dict(size=(5.0, 1.6, 5.9)),
++    "ladder":       dict(size=(2.6, 2.6, 8.2)),
++    "giant_leg":    dict(size=(6.7, 8.5, 12.0)),
++    "firework_red": dict(size=(7.6, 7.6, 3.8)),
++    "firework_gold": dict(size=(7.6, 7.6, 3.8)),
++    "firework_blue": dict(size=(7.6, 7.6, 3.8)),
++    "phone_frame":  dict(size=(6.6, 0.4, 12.0)),
 +    "hat_villain":  dict(size=(2.6, 2.6, 2.6)),
 +    "hat_pirate":   dict(size=(2.8, 2.2, 1.4)),
 +    "hat_chicken":  dict(size=(1.8, 2.0, 1.9)),
@@ -113,7 +152,7 @@ index 505fd48..051d28f 100644
      "wedding_arch": dict(size=(8.0, 1.0, 7.8)),
      "rocking_chair": dict(size=(2.2, 2.8, 4.0)),
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..562e547 100644
+index 22d0662..e16a16b 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
 @@ -80,6 +80,9 @@ try:
@@ -126,7 +165,7 @@ index 22d0662..562e547 100644
  scene.view_settings.view_transform = "Standard"
  scene.view_settings.look = "None"
  scene.view_settings.exposure = 0.0
-@@ -332,6 +335,181 @@ def _bug_update(name, st, vis, t_now):
+@@ -332,6 +335,182 @@ def _bug_update(name, st, vis, t_now):
              o.hide_render = (not vis) or w <= 0.02
  
  
@@ -166,7 +205,8 @@ index 22d0662..562e547 100644
 +                bw = N("ShaderNodeRGBToBW")
 +                bw.inputs[0].default_value = (0.5, 0.5, 0.5, 1)
 +                rock = N("ShaderNodeBsdfPrincipled")
-+                rock.inputs["Roughness"].default_value = 0.95
++                ice = aname in (data.get("ice") or [])                           # blue ice instead of grey rock
++                rock.inputs["Roughness"].default_value = 0.12 if ice else 0.95
 +                if bs is not None:
 +                    for key, dst in (("Base Color", bw.inputs[0]), ("Alpha", rock.inputs["Alpha"])):
 +                        if bs.inputs[key].links:
@@ -174,15 +214,15 @@ index 22d0662..562e547 100644
 +                        else:
 +                            dst.default_value = bs.inputs[key].default_value
 +                grey = N("ShaderNodeMath"); grey.operation = "MULTIPLY_ADD"      # keep the clothes and face readable
-+                L(bw.outputs[0], grey.inputs[0]); grey.inputs[1].default_value = 0.32; grey.inputs[2].default_value = 0.17
++                L(bw.outputs[0], grey.inputs[0]); grey.inputs[1].default_value = 0.95 if ice else 0.32; grey.inputs[2].default_value = 0.10 if ice else 0.17
 +                spk = N("ShaderNodeMapRange")                                    # rock mottling
 +                L(noise.outputs[0], spk.inputs["Value"])
 +                spk.inputs["From Min"].default_value, spk.inputs["From Max"].default_value = 0.3, 0.7
-+                spk.inputs["To Min"].default_value, spk.inputs["To Max"].default_value = 0.55, 1.35
++                spk.inputs["To Min"].default_value, spk.inputs["To Max"].default_value = (0.95, 1.2) if ice else (0.55, 1.35)
 +                mul = N("ShaderNodeMath"); mul.operation = "MULTIPLY"
 +                L(grey.outputs[0], mul.inputs[0]); L(spk.outputs[0], mul.inputs[1])
 +                tint = N("ShaderNodeCombineColor")                               # a cool grey, so it stays grey at sunset
-+                for ch, k in (("Red", 0.80), ("Green", 0.98), ("Blue", 1.12)):
++                for ch, k in (("Red", 0.42), ("Green", 0.95), ("Blue", 1.35)) if ice else (("Red", 0.80), ("Green", 0.98), ("Blue", 1.12)):
 +                    mm = N("ShaderNodeMath"); mm.operation = "MULTIPLY"
 +                    L(mul.outputs[0], mm.inputs[0]); mm.inputs[1].default_value = k
 +                    L(mm.outputs[0], tint.inputs[ch])
@@ -308,7 +348,7 @@ index 22d0662..562e547 100644
  # holes: anyone below the floor stands in a visible pit (dark hole + cracked rim chunks) that follows them
  HOLES = {}
  
-@@ -374,7 +552,7 @@ def _make_hole(aname):
+@@ -374,7 +553,7 @@ def _make_hole(aname):
  
  
  for aname in rigs:
@@ -317,7 +357,17 @@ index 22d0662..562e547 100644
          _make_hole(aname)
  
  GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
-@@ -578,16 +756,32 @@ def _apply_frame(scn, *_):
+@@ -552,6 +731,9 @@ for i, fr in enumerate(frames):
+         r = rig["root"]
+         r.location = st["loc"]
+         r.rotation_euler = (0, 0, st["yaw"])
++        if "size" in st:
++            r.scale = (st["size"],) * 3
++            r.keyframe_insert("scale", frame=f)
+         r.keyframe_insert("location", frame=f)
+         r.keyframe_insert("rotation_euler", frame=f)
+         r.hide_render = not st.get("vis", True)
+@@ -578,16 +760,32 @@ def _apply_frame(scn, *_):
              show = vis and t0 <= t_now <= t1
              for o in objs:
                  o.hide_render = not show
@@ -340,18 +390,18 @@ index 22d0662..562e547 100644
                  root.scale = (rad, rad, 1.0)
 +        if name in STONES:
 +            g = st.get("stone", 0.0)
-+            lv = 99.0 if g >= 1 else -99.0 if g <= 0 else st["loc"][2] + 0.5 + g * 7.0
++            lv = 99.0 if g >= 1 else -99.0 if g <= 0 else st["loc"][2] + 0.5 + g * 7.0 * st.get("size", 1.0)
 +            for sock in STONES[name]:
 +                sock.default_value = lv
 +        if name in FADES:
 +            g = st.get("fade", 0.0)
-+            lv = 99.0 if g >= 1 else -99.0 if g <= 0 else st["loc"][2] + 0.6 + g * 5.6
++            lv = 99.0 if g >= 1 else -99.0 if g <= 0 else st["loc"][2] + 0.6 + g * 5.6 * st.get("size", 1.0)
 +            for sock in FADES[name]:
 +                sock.default_value = lv
          if name in BUGS:
              _bug_update(name, st, vis, t_now)
          if name in BELLY:
-@@ -639,5 +833,12 @@ os.makedirs(outdir, exist_ok=True)
+@@ -639,5 +837,12 @@ os.makedirs(outdir, exist_ok=True)
  scene.render.filepath = os.path.join(outdir, "")
  scene.render.use_file_extension = True
  print("LOOK", LOOK["name"], "quality", QUALITY, "dof", "auto" if DOF == 0 else DOF)
@@ -366,10 +416,10 @@ index 22d0662..562e547 100644
 +    bpy.ops.render.render(animation=True)
  print("RENDERED", scene.frame_start, scene.frame_end, "->", outdir)
 diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
-index 87e808e..5dd6f50 100644
+index 87e808e..bacba31 100644
 --- a/bounce/render/proplib.py
 +++ b/bounce/render/proplib.py
-@@ -606,12 +606,272 @@ def finish_ribbon(k):
+@@ -606,12 +606,332 @@ def finish_ribbon(k):
          k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
  
  
@@ -554,6 +604,66 @@ index 87e808e..5dd6f50 100644
 +        k.box((0.22, 0.04, 0.4), (s * 0.08, 0.35, 0.55), "#ef4444", rot=(0, s * 45, 0), bevel=0.0, emit=0.3)
 +
 +
++def triangle_kid(k):
++    """Someone who got in shape: a green triangle with a surprised face, curly hair, arms and legs (front +y)."""
++    k.cyl(2.7, 1.5, (0, 0, 2.75), "#22a045", rot=(90, 0, 0), sides=3, rough=0.6, bevel=0.12)
++    for s in (-1, 1):
++        k.box((0.55, 0.6, 1.4), (s * 0.95, 0, 0.7), "#27272a", bevel=0.05)
++        k.box((0.6, 0.95, 0.3), (s * 0.95, 0.15, 0.15), "#f8fafc", bevel=0.05)
++        k.box((0.5, 0.5, 1.7), (s * 2.15, 0, 2.75), "#7c4a2d", rot=(0, s * -38, 0), bevel=0.05)
++        k.cyl(0.6, 0.1, (s * 0.56, 0.76, 2.95), "#111827", rot=(90, 0, 0), sides=28, bevel=0.0)
++        k.sphere(0.46, (s * 0.5, 0.8, 2.95), "#ffffff", scale=(1, 0.35, 1.1), rough=0.3)
++        k.sphere(0.15, (s * 0.44, 0.98, 2.93), "#111827", scale=(1, 0.5, 1), rough=0.3)
++    k.sphere(0.27, (0, 0.76, 1.95), "#3b0a0a", scale=(1.0, 0.3, 1.25), rough=0.6)
++    for x, z, r in ((0, 5.4, 0.5), (-0.5, 4.75, 0.42), (0.5, 4.75, 0.42), (-0.32, 5.2, 0.4), (0.32, 5.2, 0.4)):
++        k.sphere(r, (x, 0, z), "#1c1210", rough=0.9)
++
++
++def ladder(k):
++    """A tall wooden step ladder, seen from the front (+y)."""
++    for y, tilt in ((0.0, 0), (-1.5, 10)):
++        for s in (-1, 1):
++            k.box((0.28, 0.28, 8.0), (s * 1.0, y, 4.0), "#d97706", rot=(-tilt, 0, 0), bevel=0.04)
++    for i in range(7):
++        k.box((2.0, 0.42, 0.2), (0, 0.05, 0.9 + i * 1.1), "#fbbf24", bevel=0.03)
++    k.box((2.4, 1.2, 0.25), (0, -0.4, 8.05), "#ef4444", bevel=0.05)
++
++
++def giant_leg(k):
++    """One giant blocky leg with its shoe, coming down from the sky (origin = middle of the sole)."""
++    k.box((6.0, 6.0, 40.0), (0, 0, 21.6), "#2b2b30", bevel=0.1, rough=0.85)
++    k.box((6.5, 8.2, 2.4), (0, 0.9, 1.6), "#7f1d1d", bevel=0.35, rough=0.5)
++    k.box((6.7, 8.5, 0.6), (0, 0.9, 0.3), "#f5f5f4", bevel=0.1, rough=0.7)
++
++
++def _firework(col, col2):
++    def fn(k):
++        k.sphere(0.35, (0, 0, 0), "#ffffff", emit=6.0)
++        n = 26
++        for i in range(n):
++            th = math.acos(1 - 2 * (i + 0.5) / n)
++            ph = math.pi * (1 + 5 ** 0.5) * i
++            d = (math.sin(th) * math.cos(ph), math.sin(th) * math.sin(ph), math.cos(th))
++            for j, (q, r) in enumerate(((1.4, 0.10), (2.2, 0.14), (3.0, 0.19), (3.7, 0.26))):
++                k.sphere(r, (d[0] * q, d[1] * q, d[2] * q), col if j % 2 else col2, emit=5.0)
++    return fn
++
++
++firework_red = _firework("#ff3355", "#ffd166")
++firework_gold = _firework("#ffd21f", "#fff3b0")
++firework_blue = _firework("#38bdf8", "#c4b5fd")
++
++
++def phone_frame(k):
++    """Looking out of a phone: a black bezel around the whole picture with a notch and app icons (front +y)."""
++    for s in (-1, 1):
++        k.box((0.5, 0.3, 12.0), (s * 3.05, 0, 6.0), "#0b0b10", bevel=0.12, rough=0.25)
++    for z in (0.35, 11.65):
++        k.box((6.6, 0.3, 0.75), (0, 0, z), "#0b0b10", bevel=0.12, rough=0.25)
++    k.box((1.9, 0.34, 0.42), (0, 0, 11.1), "#0b0b10", bevel=0.18, rough=0.25)
++    k.box((2.2, 0.2, 0.12), (0, 0, 0.95), "#ffffff", bevel=0.05, emit=0.8)
++
++
 +def mustache(k):
 +    """Worn on a face (plan "wear"): origin = middle of the upper lip, front +y."""
 +    for s in (-1, 1):
@@ -637,7 +747,7 @@ index 87e808e..5dd6f50 100644
      "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
 -    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
 +    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cherry_hat "
-+    "hat_villain hat_pirate hat_chicken hat_chef hat_king hat_tag lunch_bag "
++    "triangle_kid ladder giant_leg firework_red firework_gold firework_blue phone_frame hat_villain hat_pirate hat_chicken hat_chef hat_king hat_tag lunch_bag "
 +    "mustache school_desk school_door one_plate town_photo_0 town_photo_1 town_photo_2 town_photo_3 town_photo_4 "
 +    "town_clock_1159 town_clock_1200 town_clock_258 town_clock_259 town_clock_300 shoe_pair one_shoe note dollar_bill crumb sky_portal").split()}
  
@@ -737,10 +847,10 @@ index 07ab880..4cb2bb9 100644
          root.keyframe_insert("scale", frame=int(round(tt * fps)) + 1)
      return root
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..826138f 100644
+index 5d795e3..c385b41 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
-@@ -383,6 +383,20 @@ def bug_to(a, t, stage, dur=0.6):
+@@ -383,6 +383,27 @@ def bug_to(a, t, stage, dur=0.6):
      a.bug_keys.append((t, max(0.0, min(3.0, stage)), dur))
  
  
@@ -749,6 +859,13 @@ index 5d795e3..826138f 100644
 +    if not hasattr(a, "stone_keys"):
 +        a.stone_keys = [(0.0, getattr(a, "stone_start", 0.0), 0.0)]
 +    a.stone_keys.append((t, max(0.0, min(1.0, val)), dur))
++
++
++def size_to(a, t, val, dur=0.6):
++    """Grow / shrink: a.size_keys [(t, size, dur)] -> baked "size" (the whole body scales around the feet)."""
++    if not hasattr(a, "size_keys"):
++        a.size_keys = [(0.0, getattr(a, "size_start", 1.0), 0.0)]
++    a.size_keys.append((t, float(val), dur))
 +
 +
 +def fade_to(a, t, val, dur=0.6):
@@ -761,7 +878,7 @@ index 5d795e3..826138f 100644
  def _fly_layer(a):
      """Additive root.z layer from a.fly_keys [(t, height, dur)]: eased take-off/landing, a buzz bob in the air."""
      if getattr(a, "_fly_on", False):
-@@ -474,11 +488,23 @@ def build_beat(plan, i):
+@@ -474,11 +495,28 @@ def build_beat(plan, i):
          if name in actors:
              actors[name].bug_start = float(st)
              bug_to(actors[name], 0.0, float(st), 0.0)
@@ -769,6 +886,11 @@ index 5d795e3..826138f 100644
 +        if name in actors:
 +            actors[name].stone_start = 1.0
 +            stone_to(actors[name], 0.0, 1.0, 0.0)
++    for name, k in (b.get("sizes") or {}).items():      # "sizes": {"mom": 4} = already that big (or small) at the start
++        if name in actors:
++            actors[name].size_start = float(k)
++            size_to(actors[name], 0.0, k, 0.0)
++    S.ice = [n for n in b.get("ice", []) if n in actors]        # "ice": ["jax"] = this person's "stone" is blue ice
 +    for name, g in (b.get("faded") or {}).items():      # "faded": {"me": 0.4} = already gone up to there at the start
 +        if name in actors:
 +            actors[name].fade_start = float(g)
@@ -785,7 +907,7 @@ index 5d795e3..826138f 100644
      dur = S.duration
      busy, falls, walkers, reactions = set(), [], [], []
      for d in b.get("do", []):
-@@ -618,6 +644,8 @@ def build_beat(plan, i):
+@@ -618,6 +656,8 @@ def build_beat(plan, i):
          elif verb == "loop":                         # repeated arm motion: scrub / stir / sharpen
              A.loop(a, t, at(d["until"]) if "until" in d else dur, kind=d.get("kind", "scrub"))
          elif verb == "sit":                          # {"on": "chair2" | "bench1" | "bed" | "swing1" | "floor", "h"}
@@ -794,7 +916,7 @@ index 5d795e3..826138f 100644
              on = d.get("on", "floor")
              if on == "floor":
                  st_ = dict(h=0.0)
-@@ -685,6 +713,23 @@ def build_beat(plan, i):
+@@ -685,6 +725,29 @@ def build_beat(plan, i):
                  S.effect(t, "sfx", name="boing" if st_ < 3 else "whoosh", gain=0.6)
                  S.effect(t, "sparkle", pos=(px, py, 5.2 if st_ < 3 else 3.5), n=2, area=0.8)
              reactions.append((t, a))
@@ -809,6 +931,12 @@ index 5d795e3..826138f 100644
 +                S.effect(t, "sparkle", pos=(px, py, 3.0), n=5, area=1.6)
 +                S.effect(t, "sfx", name="sparkle", gain=0.7)
 +            reactions.append((t, a))
++        elif verb == "grow":                         # {"to": 4 (1 = normal, 0.2 = tiny), "dur", "sfx"}
++            to = float(d.get("to", 3))
++            size_to(a, t, to, d.get("dur", 0.6))
++            if d.get("sfx", "boing"):
++                S.effect(t, "sfx", name=d.get("sfx", "boing"), gain=0.6)
++            reactions.append((t, a))
 +        elif verb == "fade":                         # {"to": 0..1 (0.25 feet, 0.45 legs, 1 all gone), "dur", "sfx"}
 +            to = float(d.get("to", 1))
 +            fade_to(a, t, to, d.get("dur", 0.6))
@@ -818,7 +946,7 @@ index 5d795e3..826138f 100644
          elif verb == "cure":                         # drawn cootie shot: spots/antennae/wings gone, lands
              bug_to(a, t, 0.0, 0.15)
              if getattr(a, "fly_keys", None):
-@@ -800,8 +845,9 @@ def build_beat(plan, i):
+@@ -800,8 +863,9 @@ def build_beat(plan, i):
          if "hide" in sg:
              vis.append([at(sg["hide"]), False])
          S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
