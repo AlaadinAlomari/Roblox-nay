@@ -2452,19 +2452,19 @@
     {
      "who": "me",
      "do": "look",
-     "at": "w3",
+     "at": "w2",
      "nod": -25
     },
     {
      "who": "me",
      "do": "face",
-     "at": "w5",
+     "at": "w4",
      "face": "shock"
     },
     {
      "who": "me",
      "do": "face",
-     "at": "w7",
+     "at": "w6",
      "face": "joy"
     }
    ],
@@ -2480,12 +2480,12 @@
      "world_az": true
     },
     {
-     "at": "w5",
+     "at": "w4",
      "on": "mom",
      "size": "medium",
      "az": 0,
      "world_az": true,
-     "punch": "w7"
+     "punch": "w6"
     }
    ],
    "life": [
@@ -2501,32 +2501,32 @@
      "size": 0.9,
      "color": "#ef4444",
      "sfx": "ui_pop",
-     "hide": "w5"
+     "hide": "w4"
     },
     {
      "text": "1",
+     "over": "mom",
+     "show": "w4",
+     "z": 7.2,
+     "size": 0.9,
+     "color": "#22c55e",
+     "sfx": "ui_pop",
+     "hide": "w5"
+    },
+    {
+     "text": "10",
      "over": "mom",
      "show": "w5",
      "z": 7.2,
      "size": 0.9,
      "color": "#22c55e",
-     "sfx": "ui_pop",
-     "hide": "w6"
-    },
-    {
-     "text": "10",
-     "over": "mom",
-     "show": "w6",
-     "z": 7.2,
-     "size": 0.9,
-     "color": "#22c55e",
      "sfx": "ding",
-     "hide": "w7"
+     "hide": "w6"
     },
     {
      "text": "50",
      "over": "mom",
-     "show": "w7",
+     "show": "w6",
      "z": 7.2,
      "size": 0.9,
      "color": "#22c55e",
@@ -3752,27 +3752,27 @@
     {
      "who": "me",
      "do": "stone",
-     "at": "w1",
+     "at": "w0",
      "to": 0.25,
      "dur": 0.3
     },
     {
      "who": "me",
      "do": "stone",
-     "at": "w3",
+     "at": "w2",
      "to": 0.6,
      "dur": 0.3
     },
     {
      "who": "me",
      "do": "face",
-     "at": "w4",
+     "at": "w3",
      "face": "scream"
     },
     {
      "who": "me",
      "do": "stone",
-     "at": "w5+0.1",
+     "at": "w4+0.1",
      "to": 1,
      "dur": 0.35
     }
@@ -3801,10 +3801,21 @@
      "color": "#ef4444",
      "sfx": "",
      "tick": true,
-     "hide": "w2"
+     "hide": "w1"
     },
     {
      "text": "3",
+     "over": "me",
+     "show": "w1",
+     "z": 8.5,
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "",
+     "tick": true,
+     "hide": "w2"
+    },
+    {
+     "text": "2",
      "over": "me",
      "show": "w2",
      "z": 8.5,
@@ -3815,7 +3826,7 @@
      "hide": "w3"
     },
     {
-     "text": "2",
+     "text": "1",
      "over": "me",
      "show": "w3",
      "z": 8.5,
@@ -3826,20 +3837,9 @@
      "hide": "w4"
     },
     {
-     "text": "1",
-     "over": "me",
-     "show": "w4",
-     "z": 8.5,
-     "size": 0.9,
-     "color": "#ef4444",
-     "sfx": "",
-     "tick": true,
-     "hide": "w5"
-    },
-    {
      "text": "0",
      "over": "me",
-     "show": "w5",
+     "show": "w4",
      "z": 8.5,
      "size": 0.9,
      "color": "#ef4444",

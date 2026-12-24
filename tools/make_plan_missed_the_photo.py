@@ -164,4 +164,6 @@ for b in P.beats[D0:D1]:
     b["look"] = "dusk"
 for i, w, why in ((0, "photo", "the big town photo is right there"), (15, "plate", "one plate on the table"), (15, "table", "the kitchen table"), (19, "photo", "she runs up to it"), (35, "draw", "she holds the marker")):
     P.beats[i].setdefault("not_shown", {})[w] = why
+for i in (10, 24, 25):                    # the spoken countdown must match the numbers on screen
+    by_index(P.beats[i])
 P.write()

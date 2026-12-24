@@ -1,0 +1,66 @@
+{
+ "cast": {
+  "me": "cherry",
+  "mom": "mom"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "text": "thumb",
+   "set": "park",
+   "look": "dusk",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "me": [
+     -1.9,
+     2.0,
+     14
+    ],
+    "mom": [
+     1.5,
+     0.6,
+     -14
+    ]
+   },
+   "wear": {
+    "mom": {
+     "kind": "hat_villain",
+     "scale": 1.12
+    }
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "hips",
+     "face": "evil",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ]
+  }
+ ]
+}

@@ -82,3 +82,11 @@ render of the town (`town_photo_plan.json`); `tools/make_town_photo.py` cuts it 
 `town_photo/*.jpg` into the engine's `assets/generated/` before rendering.
 The engine patch also adds the `fade` verb and `faded` (people break into glowing cells from the feet up), `wear`
 (the mustache), the `home_kitchen` set, and the photo, school door, desk, plate and midnight clock props.
+
+## Video: "The Hat Picks Your Job" (59 s)
+
+Everything is in `videos/hat_picks_job/`. `tools/make_plan_hat_picks_job.py` writes the plan. The engine patch lets `wear` put
+hats on heads: `{"mom": {"kind": "hat_villain", "on": "w1", "off": "w9"}}` drops the hat onto the head and pops it off again.
+New props: villain, pirate, chicken, chef and king hats, the label inside Cherry's hat (`hat_tag`) and `lunch_bag`.
+
+Word cues in plans count from `w0` (the first word of the beat).

@@ -985,7 +985,7 @@
     {
      "who": "me",
      "do": "face",
-     "at": "w3",
+     "at": "w2",
      "face": "terror"
     }
    ],
@@ -1029,7 +1029,7 @@
       8.2
      ],
      "show": 0,
-     "hide": "w2",
+     "hide": "w1",
      "size": 0.8,
      "color": "#ef4444",
      "sfx": "ding"
@@ -1041,8 +1041,8 @@
       -5.5,
       8.2
      ],
-     "show": "w2",
-     "hide": "w3",
+     "show": "w1",
+     "hide": "w2",
      "size": 0.8,
      "color": "#ef4444",
      "sfx": "ding"
@@ -1054,7 +1054,7 @@
       -5.5,
       8.2
      ],
-     "show": "w3",
+     "show": "w2",
      "size": 0.8,
      "color": "#ef4444",
      "sfx": "ding"
@@ -2163,7 +2163,7 @@
       0
      ],
      "yaw": 0,
-     "hide": "w2-0.1"
+     "hide": "w1-0.1"
     },
     {
      "prop": "town_photo_1",
@@ -2174,8 +2174,8 @@
       0
      ],
      "yaw": 0,
-     "show": "w2-0.1",
-     "hide": "w4-0.1"
+     "show": "w1-0.1",
+     "hide": "w3-0.1"
     },
     {
      "prop": "town_photo_2",
@@ -2186,8 +2186,8 @@
       0
      ],
      "yaw": 0,
-     "show": "w4-0.1",
-     "hide": "w6-0.1"
+     "show": "w3-0.1",
+     "hide": "w5-0.1"
     },
     {
      "prop": "town_photo_3",
@@ -2198,23 +2198,23 @@
       0
      ],
      "yaw": 0,
-     "show": "w6-0.1"
+     "show": "w5-0.1"
     }
    ],
    "sfx": [
     [
      "ui_pop",
-     "w2-0.1",
+     "w1-0.1",
      0.7
     ],
     [
      "ui_pop",
-     "w4-0.1",
+     "w3-0.1",
      0.7
     ],
     [
      "ui_pop",
-     "w6-0.1",
+     "w5-0.1",
      0.7
     ]
    ]
@@ -2246,34 +2246,34 @@
     {
      "who": "me",
      "do": "fade",
-     "at": "w1",
+     "at": "w0",
      "to": 0.62,
      "dur": 0.3
     },
     {
      "who": "me",
      "do": "fade",
-     "at": "w2",
+     "at": "w1",
      "to": 0.7,
      "dur": 0.3
     },
     {
      "who": "me",
      "do": "fade",
-     "at": "w3",
+     "at": "w2",
      "to": 0.78,
      "dur": 0.3
     },
     {
      "who": "me",
      "do": "face",
-     "at": "w3",
+     "at": "w2",
      "face": "scream"
     },
     {
      "who": "me",
      "do": "fade",
-     "at": "w4",
+     "at": "w3",
      "to": 1,
      "dur": 0.35
     }
@@ -2285,7 +2285,7 @@
      "size": "medium",
      "az": 0,
      "world_az": true,
-     "punch": "w3"
+     "punch": "w2"
     }
    ],
    "life": [
@@ -2313,7 +2313,7 @@
      "over": "me",
      "z": 8.5,
      "show": 0,
-     "hide": "w2",
+     "hide": "w1",
      "size": 1.2,
      "color": "#ef4444",
      "sfx": "ding"
@@ -2322,8 +2322,8 @@
      "text": "2",
      "over": "me",
      "z": 8.5,
-     "show": "w2",
-     "hide": "w3",
+     "show": "w1",
+     "hide": "w2",
      "size": 1.2,
      "color": "#ef4444",
      "sfx": "ding"
@@ -2332,8 +2332,8 @@
      "text": "1",
      "over": "me",
      "z": 8.5,
-     "show": "w3",
-     "hide": "w4",
+     "show": "w2",
+     "hide": "w3",
      "size": 1.2,
      "color": "#ef4444",
      "sfx": "ding"

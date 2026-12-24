@@ -1,0 +1,3750 @@
+{
+ "cast": {
+  "mom": "mom",
+  "jax": "jax",
+  "grandma": "grandma",
+  "theo": "theo",
+  "nora": "nora",
+  "kai": "kai",
+  "lily": "lily",
+  "ben": "ben",
+  "principal": "principal",
+  "me": "cherry",
+  "bare": "cherry_nohat"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "text": "In this town, a hat picks your job. Forever.",
+   "set": "park",
+   "place": {
+    "grandma": [
+     3.6,
+     0.6,
+     -6
+    ],
+    "principal": [
+     0,
+     0.9,
+     0
+    ],
+    "theo": [
+     -3.6,
+     0.6,
+     6
+    ]
+   },
+   "do": [
+    {
+     "who": "theo",
+     "do": "look",
+     "at": 0,
+     "nod": -24
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "principal",
+     "do": "look",
+     "at": 0,
+     "nod": -24
+    },
+    {
+     "who": "principal",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "look",
+     "at": 0,
+     "nod": -24
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "principal",
+     "do": "pose",
+     "at": 0.25,
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": "w5",
+     "face": "joy"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "w5",
+     "pose": "hips",
+     "face": "joy"
+    },
+    {
+     "who": "principal",
+     "do": "pose",
+     "at": "w6",
+     "pose": {
+      "arms.swing": [
+       150,
+       150
+      ],
+      "arms.raise": [
+       -10,
+       -10
+      ]
+     },
+     "face": "scream"
+    },
+    {
+     "who": "grandma",
+     "do": "pose",
+     "at": "w8",
+     "pose": "flex_r",
+     "face": "angry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "grandma",
+      "principal",
+      "theo"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "principal": {
+     "kind": "hat_chicken",
+     "on": 0.3
+    },
+    "theo": {
+     "kind": "hat_chef",
+     "on": "w5-0.1"
+    },
+    "grandma": {
+     "kind": "hat_pirate",
+     "on": "w8-0.1"
+    }
+   },
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.8
+    ],
+    [
+     "boing",
+     0.3,
+     0.8
+    ],
+    [
+     "boing",
+     "w5-0.1",
+     0.7
+    ],
+    [
+     "boing",
+     "w8-0.1",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "Today, one turned my mom into a villain.",
+   "set": "park",
+   "place": {
+    "mom": [
+     1.6,
+     1.2,
+     -5
+    ],
+    "me": [
+     -2.0,
+     0.2,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w1",
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w4",
+     "pose": "hips",
+     "face": "evil",
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w4",
+     "face": "evil"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w4",
+     "pose": "hands_on_head",
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "mom",
+     "size": "medium",
+     "az": 8,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "mom": {
+     "kind": "hat_villain",
+     "on": "w1"
+    }
+   },
+   "sfx": [
+    [
+     "thud",
+     "w1",
+     0.9
+    ],
+    [
+     "rise",
+     "w3",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "And if I can't get it off by sunset, she forgets I'm her kid.",
+   "set": "park",
+   "place": {
+    "mom": [
+     1.0,
+     0.8,
+     -10
+    ],
+    "me": [
+     -2.0,
+     0.9,
+     -70
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       128,
+       128
+      ],
+      "arms.raise": [
+       -8,
+       -8
+      ],
+      "torso.pitch": -14
+     },
+     "face": "angry",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "arms_crossed",
+     "face": "evil",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w9",
+     "face": "cry"
+    },
+    {
+     "who": "me",
+     "do": "turn",
+     "at": "w9",
+     "yaw": 0
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w9",
+     "pose": {
+      "arms.swing": [
+       0,
+       0
+      ],
+      "arms.raise": [
+       5,
+       5
+      ],
+      "torso.pitch": 0,
+      "head.nod": 8
+     },
+     "face": "cry",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w9",
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "mom": {
+     "kind": "hat_villain"
+    }
+   },
+   "contacts": [
+    [
+     "mom",
+     "me",
+     0,
+     "end"
+    ]
+   ],
+   "look": "dusk",
+   "signs": [
+    {
+     "text": "HER KID",
+     "over": "me",
+     "show": "w9",
+     "z": 8.4,
+     "size": 0.5,
+     "color": "#22c55e",
+     "sfx": "ui_pop",
+     "hide": "w12"
+    },
+    {
+     "text": "WHO?",
+     "over": "me",
+     "show": "w12",
+     "z": 8.4,
+     "size": 0.5,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ],
+   "not_shown": {
+    "get": "she pulls the hat"
+   }
+  },
+  {
+   "text": "Here's how it works. At noon, hats fall from the sky.",
+   "set": "park",
+   "place": {
+    "ben": [
+     3.0,
+     -0.8,
+     0
+    ],
+    "nora": [
+     0,
+     -1.0,
+     0
+    ],
+    "lily": [
+     -3.4,
+     -0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "look",
+     "at": 0,
+     "nod": -26
+    },
+    {
+     "who": "nora",
+     "do": "look",
+     "at": 0,
+     "nod": -26
+    },
+    {
+     "who": "lily",
+     "do": "look",
+     "at": 0,
+     "nod": -26
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "w8",
+     "pose": "cover",
+     "face": "terror"
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "at": "w7",
+     "pose": {
+      "arms.swing": [
+       150,
+       150
+      ],
+      "arms.raise": [
+       -10,
+       -10
+      ]
+     },
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:town clock",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    },
+    {
+     "at": "w6",
+     "on": [
+      "ben",
+      "nora",
+      "lily"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "town_clock_1200",
+     "name": "town clock",
+     "pos": [
+      0.4,
+      2.6,
+      0
+     ],
+     "hide": "w6-0.05"
+    },
+    {
+     "prop": "hat_pirate",
+     "name": "hats",
+     "pos": [
+      4.9,
+      0.8,
+      0.1
+     ],
+     "path": [
+      [
+       "w6-0.1",
+       4.9,
+       0.8,
+       -140,
+       13
+      ],
+      [
+       "w9+0.45",
+       4.9,
+       0.8,
+       0,
+       0.1
+      ]
+     ]
+    },
+    {
+     "prop": "hat_king",
+     "name": "hats",
+     "pos": [
+      -5.0,
+      0.4,
+      0.1
+     ],
+     "path": [
+      [
+       "w6-0.1",
+       -5.0,
+       0.4,
+       -140,
+       15
+      ],
+      [
+       "w9+0.55",
+       -5.0,
+       0.4,
+       0,
+       0.1
+      ]
+     ]
+    },
+    {
+     "prop": "hat_chef",
+     "name": "hats",
+     "pos": [
+      1.5,
+      -2.6,
+      0.1
+     ],
+     "path": [
+      [
+       "w6-0.1",
+       1.5,
+       -2.6,
+       -140,
+       17
+      ],
+      [
+       "w9+0.7",
+       1.5,
+       -2.6,
+       0,
+       0.1
+      ]
+     ]
+    },
+    {
+     "prop": "hat_chicken",
+     "name": "hats",
+     "pos": [
+      -1.7,
+      -2.4,
+      0.1
+     ],
+     "path": [
+      [
+       "w6-0.1",
+       -1.7,
+       -2.4,
+       -140,
+       12
+      ],
+      [
+       "w9+0.55",
+       -1.7,
+       -2.4,
+       0,
+       0.1
+      ]
+     ]
+    },
+    {
+     "prop": "hat_king",
+     "name": "hats",
+     "pos": [
+      7.0,
+      -1.6,
+      0.1
+     ],
+     "path": [
+      [
+       "w6-0.1",
+       7.0,
+       -1.6,
+       -140,
+       17
+      ],
+      [
+       "w9+0.7",
+       7.0,
+       -1.6,
+       0,
+       0.1
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w4",
+     0.9
+    ],
+    [
+     "whoosh",
+     "w6",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "Whatever lands on you, that's your life now.",
+   "set": "park",
+   "place": {
+    "kai": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": "w3",
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": "w5",
+     "pose": "hips",
+     "face": "smug",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": "w5",
+     "face": "smug"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kai",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "kai": {
+     "kind": "hat_king",
+     "on": "w3"
+    }
+   },
+   "signs": [
+    {
+     "text": "KING",
+     "over": "kai",
+     "show": "w5",
+     "z": 8.3,
+     "size": 0.7,
+     "color": "#facc15",
+     "sfx": "ui_pop"
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w3",
+     0.9
+    ]
+   ]
+  },
+  {
+   "text": "Grandma got pirate.",
+   "set": "park",
+   "place": {
+    "grandma": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "pose",
+     "at": "w2",
+     "pose": "flex_r",
+     "face": "angry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "grandma",
+     "size": "medium",
+     "az": 6,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "grandma": {
+     "kind": "hat_pirate",
+     "on": "w1"
+    }
+   },
+   "signs": [
+    {
+     "text": "PIRATE",
+     "over": "grandma",
+     "show": "w2",
+     "z": 8.4,
+     "size": 0.7,
+     "color": "#facc15",
+     "sfx": "ui_pop"
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w1",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "Theo got chef.",
+   "set": "park",
+   "place": {
+    "theo": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "theo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "w2",
+     "pose": "both_arms_up",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "theo",
+     "size": "medium",
+     "az": -6,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "theo": {
+     "kind": "hat_chef",
+     "on": "w1"
+    }
+   },
+   "signs": [
+    {
+     "text": "CHEF",
+     "over": "theo",
+     "show": "w2",
+     "z": 8.6,
+     "size": 0.7,
+     "color": "#facc15",
+     "sfx": "ui_pop"
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w1",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "The principal got chicken. He's never been happier.",
+   "set": "park",
+   "place": {
+    "principal": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "principal",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "principal",
+     "do": "pose",
+     "at": "w2",
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "principal",
+     "do": "pose",
+     "at": "w4",
+     "pose": {
+      "arms.raise": [
+       62,
+       62
+      ],
+      "arms.swing": [
+       0,
+       0
+      ]
+     },
+     "face": "joy"
+    },
+    {
+     "who": "principal",
+     "do": "hop",
+     "at": "w5"
+    },
+    {
+     "who": "principal",
+     "do": "pose",
+     "at": "w6",
+     "pose": {
+      "arms.raise": [
+       20,
+       20
+      ]
+     },
+     "face": "joy"
+    },
+    {
+     "who": "principal",
+     "do": "pose",
+     "at": "w7",
+     "pose": {
+      "arms.raise": [
+       62,
+       62
+      ],
+      "arms.swing": [
+       0,
+       0
+      ]
+     },
+     "face": "joy"
+    },
+    {
+     "who": "principal",
+     "do": "hop",
+     "at": "w7"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "principal",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "principal",
+     "size": "medium",
+     "az": -14,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "principal": {
+     "kind": "hat_chicken",
+     "on": "w2"
+    }
+   },
+   "signs": [
+    {
+     "text": "CHICKEN",
+     "over": "principal",
+     "show": "w3",
+     "z": 8.7,
+     "size": 0.7,
+     "color": "#facc15",
+     "sfx": "ui_pop"
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w2",
+     0.9
+    ],
+    [
+     "boing",
+     "w5",
+     0.5
+    ],
+    [
+     "boing",
+     "w7",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "The villain hat was falling right at Jax.",
+   "set": "park",
+   "place": {
+    "jax": [
+     0,
+     0.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "jax",
+     "do": "look",
+     "at": "w3",
+     "nod": -28
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w4",
+     "pose": "hands_on_head",
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:villain hat",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "on": "jax",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "hat_villain",
+     "name": "villain hat",
+     "pos": [
+      0,
+      0.8,
+      11
+     ],
+     "path": [
+      [
+       0,
+       0,
+       0.8,
+       0,
+       11.6
+      ],
+      [
+       "w4",
+       0,
+       0.8,
+       0,
+       11.0
+      ],
+      [
+       "w7",
+       0,
+       0.8,
+       0,
+       7.6
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "text": "So he ducked. And it hit my mom.",
+   "set": "park",
+   "place": {
+    "jax": [
+     2.0,
+     1.6,
+     0
+    ],
+    "mom": [
+     -1.6,
+     -0.6,
+     5
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0.1,
+     "pose": {
+      "torso.pitch": 32,
+      "head.nod": 26,
+      "arms.swing": [
+       150,
+       150
+      ]
+     },
+     "face": "smug",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mom",
+     "do": "wave",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w5",
+     "pose": "hands_on_head",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "jax",
+      "mom"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "mom",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "hat_villain",
+     "name": "villain hat",
+     "pos": [
+      2.0,
+      1.6,
+      8.6
+     ],
+     "hide": "w4",
+     "path": [
+      [
+       0,
+       2.0,
+       1.6,
+       0,
+       8.6
+      ],
+      [
+       "w2",
+       1.8,
+       1.4,
+       0,
+       6.6
+      ],
+      [
+       "w4",
+       -1.6,
+       -0.6,
+       0,
+       8.0
+      ]
+     ]
+    }
+   ],
+   "wear": {
+    "mom": {
+     "kind": "hat_villain",
+     "on": "w5"
+    }
+   },
+   "sfx": [
+    [
+     "whoosh",
+     "w2",
+     0.8
+    ],
+    [
+     "thud",
+     "w5",
+     1.0
+    ]
+   ]
+  },
+  {
+   "text": "Her smile went wrong.",
+   "set": "park",
+   "place": {
+    "mom": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w2",
+     "face": "evil"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w2",
+     "pose": {
+      "head.tilt": 14,
+      "head.nod": 10
+     },
+     "face": "evil",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "close",
+     "az": 0,
+     "world_az": true,
+     "punch": "w2"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "mom": {
+     "kind": "hat_villain"
+    }
+   },
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "text": "First, she stole my bike.",
+   "set": "park",
+   "place": {
+    "mom": [
+     4,
+     1.6,
+     90
+    ],
+    "me": [
+     11.5,
+     -1.2,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "ride",
+     "at": 0,
+     "to": [
+      -7,
+      1.6
+     ]
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "me",
+     "do": "run",
+     "at": 0,
+     "to": [
+      2.0,
+      -1.2
+     ]
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": 40,
+     "world_az": true,
+     "follow": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "mom": {
+     "kind": "hat_villain"
+    }
+   }
+  },
+  {
+   "text": "Then she stole everybody's shoes.",
+   "set": "park",
+   "place": {
+    "mom": [
+     0,
+     0.8,
+     0
+    ],
+    "lily": [
+     -4.0,
+     -1.0,
+     15
+    ],
+    "ben": [
+     4.0,
+     -1.0,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "face": "evil",
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "lily",
+     "do": "look",
+     "at": 0,
+     "nod": 10
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "ben",
+     "do": "look",
+     "at": 0,
+     "nod": 10
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "ben",
+      "lily"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "shoe_pair",
+     "name": "shoes",
+     "pos": [
+      2.6,
+      2.6,
+      0
+     ],
+     "yaw": 20,
+     "scale": 1.25
+    },
+    {
+     "prop": "one_shoe",
+     "name": "shoes",
+     "pos": [
+      -2.2,
+      2.9,
+      0
+     ],
+     "yaw": -30,
+     "scale": 1.25
+    },
+    {
+     "prop": "shoe_pair",
+     "name": "shoes",
+     "pos": [
+      -2.9,
+      1.6,
+      0
+     ],
+     "yaw": 60,
+     "scale": 1.25
+    },
+    {
+     "prop": "one_shoe",
+     "name": "shoes",
+     "pos": [
+      1.2,
+      3.2,
+      0
+     ],
+     "yaw": 80,
+     "scale": 1.25
+    },
+    {
+     "prop": "shoe_pair",
+     "name": "shoes",
+     "pos": [
+      0.2,
+      2.8,
+      0
+     ],
+     "yaw": -15,
+     "scale": 1.25
+    },
+    {
+     "prop": "one_shoe",
+     "name": "shoes",
+     "pos": [
+      3.2,
+      1.3,
+      0
+     ],
+     "yaw": 10,
+     "scale": 1.25
+    },
+    {
+     "prop": "shoe_pair",
+     "name": "shoes",
+     "pos": [
+      -1.3,
+      3.5,
+      0
+     ],
+     "yaw": 35,
+     "scale": 1.25
+    },
+    {
+     "prop": "one_shoe",
+     "name": "shoes",
+     "pos": [
+      -0.4,
+      3.9,
+      0
+     ],
+     "yaw": -70,
+     "scale": 1.25
+    }
+   ],
+   "wear": {
+    "mom": {
+     "kind": "hat_villain"
+    }
+   }
+  },
+  {
+   "text": "Mom, stop, it's me! She laughed.",
+   "set": "park",
+   "place": {
+    "mom": [
+     2.0,
+     1.0,
+     20
+    ],
+    "me": [
+     -2.0,
+     1.0,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "hips",
+     "face": "evil",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       150,
+       150
+      ],
+      "arms.raise": [
+       -10,
+       -10
+      ]
+     },
+     "face": "scream"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w4",
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "at": "w4",
+     "nod": -20
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "mom": {
+     "kind": "hat_villain"
+    }
+   }
+  },
+  {
+   "text": "Villains don't have kids.",
+   "set": "park",
+   "place": {
+    "mom": [
+     2.0,
+     1.0,
+     20
+    ],
+    "me": [
+     -2.0,
+     1.0,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "arms_crossed",
+     "face": "evil",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w2",
+     "pose": {
+      "head.nod": 16
+     },
+     "face": "cry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "close",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": "me",
+     "size": "close",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "mom": {
+     "kind": "hat_villain"
+    }
+   }
+  },
+  {
+   "text": "One hour left.",
+   "set": "park",
+   "place": {
+    "me": [
+     0,
+     1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "face": "terror"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "1 HOUR",
+     "over": "me",
+     "show": 0,
+     "z": 8.7,
+     "size": 0.75,
+     "color": "#ef4444",
+     "sfx": "ding"
+    }
+   ]
+  },
+  {
+   "text": "I pulled the hat. Grandma pulled me.",
+   "set": "park",
+   "place": {
+    "mom": [
+     2.9,
+     0.8,
+     0
+    ],
+    "me": [
+     0.4,
+     0.9,
+     -52
+    ],
+    "grandma": [
+     -2.3,
+     0.9,
+     -52
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "arms_crossed",
+     "face": "angry",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       128,
+       128
+      ],
+      "arms.raise": [
+       -8,
+       -8
+      ],
+      "torso.pitch": -14
+     },
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "grandma",
+     "do": "pose",
+     "at": "w4",
+     "pose": {
+      "arms.swing": [
+       92,
+       92
+      ],
+      "arms.raise": [
+       -6,
+       -6
+      ]
+     },
+     "face": "angry",
+     "keep": true
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me",
+      "grandma"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "mom": {
+     "kind": "hat_villain"
+    },
+    "grandma": {
+     "kind": "hat_pirate"
+    }
+   },
+   "contacts": [
+    [
+     "mom",
+     "me",
+     0,
+     "end"
+    ],
+    [
+     "me",
+     "grandma",
+     0,
+     "end"
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.5
+    ],
+    [
+     "whoosh",
+     "w4",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "The principal pecked it. Nothing.",
+   "set": "park",
+   "place": {
+    "mom": [
+     1.6,
+     0.8,
+     0
+    ],
+    "principal": [
+     -1.9,
+     0.8,
+     -60
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "arms_crossed",
+     "face": "angry",
+     "keep": true
+    },
+    {
+     "who": "principal",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.raise": [
+       62,
+       62
+      ],
+      "arms.swing": [
+       0,
+       0
+      ]
+     },
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "principal",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "principal",
+     "do": "nod",
+     "at": "w1"
+    },
+    {
+     "who": "principal",
+     "do": "nod",
+     "at": "w2"
+    },
+    {
+     "who": "principal",
+     "do": "nod",
+     "at": "w3"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w4",
+     "face": "evil"
+    },
+    {
+     "who": "principal",
+     "do": "face",
+     "at": "w4",
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "principal"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "mom": {
+     "kind": "hat_villain"
+    },
+    "principal": {
+     "kind": "hat_chicken"
+    }
+   },
+   "contacts": [
+    [
+     "mom",
+     "principal",
+     0,
+     "end"
+    ]
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w2",
+     0.8
+    ],
+    [
+     "ui_pop",
+     "w2+0.15",
+     0.8
+    ],
+    [
+     "ui_pop",
+     "w3",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "The sky turned orange.",
+   "set": "park",
+   "place": {
+    "me": [
+     0,
+     0.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "at": "w1",
+     "nod": -18
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": "w2",
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "I took off my own hat, and cried into it.",
+   "set": "park",
+   "place": {
+    "bare": [
+     0,
+     1.0,
+     12
+    ]
+   },
+   "do": [
+    {
+     "who": "bare",
+     "do": "hold",
+     "at": 0,
+     "item": "cherry_hat"
+    },
+    {
+     "who": "bare",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "bare",
+     "do": "look",
+     "at": "w5",
+     "nod": 26
+    },
+    {
+     "who": "bare",
+     "do": "face",
+     "at": "w6",
+     "face": "cry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bare",
+     "size": "medium",
+     "az": 10,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "And inside, there was a tag.",
+   "set": "park",
+   "place": {
+    "bare": [
+     0,
+     1.0,
+     12
+    ]
+   },
+   "do": [
+    {
+     "who": "bare",
+     "do": "hold",
+     "at": 0,
+     "item": "cherry_hat"
+    },
+    {
+     "who": "bare",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "bare",
+     "do": "look",
+     "at": 0,
+     "nod": 26
+    },
+    {
+     "who": "bare",
+     "do": "face",
+     "at": "w1",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bare",
+     "size": "close",
+     "az": 10,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "prop:tag",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "hat_tag",
+     "name": "tag",
+     "pos": [
+      14,
+      0,
+      0
+     ]
+    }
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "In Mom's handwriting. Job: just be a kid.",
+   "set": "park",
+   "place": {
+    "bare": [
+     30,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bare",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:tag",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "prop:tag",
+     "size": "close",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "hat_tag",
+     "name": "tag",
+     "pos": [
+      14,
+      0,
+      0
+     ]
+    }
+   ],
+   "not_shown": {
+    "kid": "written on the tag",
+    "mom": "it is her handwriting"
+   },
+   "sfx": [
+    [
+     "sparkle",
+     "w3",
+     0.8
+    ]
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "She made me that hat before the town could pick for me.",
+   "set": "home_kitchen",
+   "place": {
+    "mom": [
+     1.8,
+     2.0,
+     38
+    ],
+    "me": [
+     -1.7,
+     2.0,
+     -12
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 100,
+      "rarm.raise": -10
+     },
+     "face": "love",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "at": "w4",
+     "pose": "hips",
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "hop",
+     "at": "w8"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "me"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "contacts": [
+    [
+     "mom",
+     "me",
+     0,
+     "end"
+    ]
+   ],
+   "signs": [
+    {
+     "text": "YEARS AGO",
+     "pos": [
+      0,
+      0,
+      8.6
+     ],
+     "show": 0,
+     "size": 0.6,
+     "sfx": ""
+    }
+   ],
+   "not_shown": {
+    "town": "a memory at home",
+    "pick": "a memory at home"
+   }
+  },
+  {
+   "text": "Ten seconds.",
+   "set": "park",
+   "place": {
+    "bare": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bare",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "bare",
+     "do": "hold",
+     "at": 0,
+     "item": "cherry_hat"
+    },
+    {
+     "who": "bare",
+     "do": "face",
+     "at": 0.15,
+     "face": "angry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bare",
+     "size": "close",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "10",
+     "over": "bare",
+     "show": 0,
+     "z": 7.4,
+     "size": 0.8,
+     "color": "#ef4444",
+     "sfx": "ding"
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.8
+    ]
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "So I ran, and put my hat on her head.",
+   "set": "park",
+   "place": {
+    "bare": [
+     -6.5,
+     1.0,
+     -90
+    ],
+    "mom": [
+     1.6,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bare",
+     "do": "hold",
+     "at": 0,
+     "item": "cherry_hat",
+     "until": "w3"
+    },
+    {
+     "who": "bare",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -1.6,
+      1.0
+     ],
+     "stop": true
+    },
+    {
+     "who": "bare",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "bare",
+     "do": "turn",
+     "at": "w4",
+     "yaw": -45
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "hips",
+     "face": "evil",
+     "keep": true
+    },
+    {
+     "who": "bare",
+     "do": "pose",
+     "at": "w4",
+     "pose": {
+      "arms.swing": [
+       150,
+       150
+      ],
+      "arms.raise": [
+       -10,
+       -10
+      ]
+     },
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w8",
+     "pose": "hands_on_head",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bare",
+     "size": "medium",
+     "az": -30,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "mom",
+      "bare"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "mom": [
+     {
+      "kind": "hat_villain"
+     },
+     {
+      "kind": "cherry_hat",
+      "scale": 1.45,
+      "dz": 2.1,
+      "on": "w7"
+     }
+    ]
+   },
+   "contacts": [
+    [
+     "mom",
+     "bare",
+     0,
+     "end"
+    ]
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w7",
+     0.8
+    ]
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Three. Two. One.",
+   "set": "park",
+   "place": {
+    "mom": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "mom": [
+     {
+      "kind": "hat_villain"
+     },
+     {
+      "kind": "cherry_hat",
+      "scale": 1.45,
+      "dz": 2.1
+     }
+    ]
+   },
+   "sfx": [
+    [
+     "rise",
+     0,
+     1.0
+    ]
+   ],
+   "signs": [
+    {
+     "text": "3",
+     "pos": [
+      1.75,
+      1.0,
+      8.6
+     ],
+     "show": 0,
+     "size": 0.6,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w1"
+    },
+    {
+     "text": "2",
+     "pos": [
+      1.75,
+      1.0,
+      8.6
+     ],
+     "show": "w1",
+     "size": 0.6,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w2"
+    },
+    {
+     "text": "1",
+     "pos": [
+      1.75,
+      1.0,
+      8.6
+     ],
+     "show": "w2",
+     "size": 0.6,
+     "color": "#ef4444",
+     "sfx": "ding"
+    }
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Pop! The villain hat flew off.",
+   "set": "park",
+   "place": {
+    "mom": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w4",
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "mom": [
+     {
+      "kind": "hat_villain",
+      "off": 0.05
+     },
+     {
+      "kind": "cherry_hat",
+      "scale": 1.45,
+      "on": 0.55
+     }
+    ]
+   },
+   "sfx": [
+    [
+     "boing",
+     0.05,
+     1.0
+    ],
+    [
+     "whoosh",
+     0.1,
+     0.8
+    ],
+    [
+     "sparkle",
+     0.55,
+     0.8
+    ]
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Mom blinked, and hugged me so tight.",
+   "set": "park",
+   "place": {
+    "mom": [
+     1.6,
+     0.8,
+     15
+    ],
+    "bare": [
+     -1.6,
+     0.9,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w1",
+     "face": "happy"
+    },
+    {
+     "who": "bare",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "bare",
+     "do": "hug",
+     "at": "w3",
+     "to": "mom",
+     "face": "joy"
+    },
+    {
+     "who": "mom",
+     "do": "turn",
+     "at": "w3+0.2",
+     "yaw": 62
+    },
+    {
+     "who": "bare",
+     "do": "turn",
+     "at": "w3+0.2",
+     "yaw": -62
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "close",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w3-0.05",
+     "on": [
+      "mom",
+      "bare"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "mom": {
+     "kind": "cherry_hat",
+     "scale": 1.45
+    }
+   },
+   "contacts": [
+    [
+     "mom",
+     "bare",
+     0,
+     "end"
+    ]
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w3",
+     0.7
+    ]
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Then she whispered, can we get ice cream?",
+   "set": "park",
+   "place": {
+    "mom": [
+     1.8,
+     0.9,
+     10
+    ],
+    "bare": [
+     -1.8,
+     0.9,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mom",
+     "do": "hop",
+     "at": "w3"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w3",
+     "pose": "both_arms_up",
+     "face": "joy"
+    },
+    {
+     "who": "mom",
+     "do": "hop",
+     "at": "w6"
+    },
+    {
+     "who": "bare",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "bare",
+     "do": "face",
+     "at": "w5",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "bare"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "mom": {
+     "kind": "cherry_hat",
+     "scale": 1.45
+    }
+   },
+   "sfx": [
+    [
+     "boing",
+     "w3",
+     0.5
+    ],
+    [
+     "boing",
+     "w6",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "ice": "she only asks for it",
+    "cream": "she only asks for it"
+   },
+   "look": "dusk"
+  },
+  {
+   "text": "Oh no. The tag. Just be a kid.",
+   "set": "park",
+   "place": {
+    "bare": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bare",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "bare",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bare",
+     "size": "close",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": "prop:tag",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "hat_tag",
+     "name": "tag",
+     "pos": [
+      14,
+      0,
+      0
+     ]
+    }
+   ],
+   "not_shown": {
+    "kid": "written on the tag"
+   },
+   "sfx": [
+    [
+     "ding",
+     "w4",
+     0.8
+    ]
+   ],
+   "look": "dusk"
+  },
+  {
+   "text": "Now I pack her lunch.",
+   "set": "home_kitchen",
+   "place": {
+    "mom": [
+     1.9,
+     1.6,
+     15
+    ],
+    "bare": [
+     -1.7,
+     1.6,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "bare",
+     "do": "hold",
+     "at": 0,
+     "item": "lunch_bag"
+    },
+    {
+     "who": "bare",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "face": "joy"
+    },
+    {
+     "who": "mom",
+     "do": "hop",
+     "at": "w1"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mom",
+     "do": "hop",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "bare"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "mom": {
+     "kind": "cherry_hat",
+     "scale": 1.45
+    }
+   }
+  },
+  {
+   "text": "And the villain hat? It landed on Jax.",
+   "set": "park",
+   "place": {
+    "jax": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": "arms_crossed",
+     "face": "smug",
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "look",
+     "at": "w3",
+     "nod": -20
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": "w5",
+     "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": "w7",
+     "face": "evil"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "jax": {
+     "kind": "hat_villain",
+     "on": "w5+0.1"
+    }
+   },
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.7
+    ],
+    [
+     "thud",
+     "w5+0.1",
+     0.9
+    ]
+   ]
+  },
+  {
+   "text": "Nobody noticed a difference.",
+   "set": "park",
+   "place": {
+    "theo": [
+     3.5,
+     0.5,
+     -15
+    ],
+    "jax": [
+     0,
+     0.8,
+     0
+    ],
+    "lily": [
+     -3.5,
+     0.5,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": "hips",
+     "face": "evil",
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": "w1",
+     "pose": "shrug",
+     "face": "neutral"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "w3",
+     "pose": "shrug",
+     "face": "neutral"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "theo",
+      "jax",
+      "lily"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "wear": {
+    "jax": {
+     "kind": "hat_villain"
+    },
+    "theo": {
+     "kind": "hat_chef"
+    }
+   }
+  },
+  {
+   "text": "But now my head is empty.",
+   "set": "park",
+   "place": {
+    "bare": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bare",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "bare",
+     "do": "pose",
+     "at": "w3",
+     "pose": "hands_on_head",
+     "face": "worried",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bare",
+     "size": "medium",
+     "az": 8,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "NO HAT",
+     "over": "bare",
+     "show": "w2",
+     "z": 7.4,
+     "size": 0.7,
+     "color": "#ef4444",
+     "sfx": "ui_pop"
+    }
+   ]
+  },
+  {
+   "text": "And more hats fall at noon.",
+   "set": "park",
+   "place": {
+    "bare": [
+     0.6,
+     -0.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bare",
+     "do": "look",
+     "at": 0,
+     "nod": -24
+    },
+    {
+     "who": "bare",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "bare",
+     "do": "pose",
+     "at": "w3",
+     "pose": "cover",
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bare",
+     "size": "wide",
+     "az": 0,
+     "world_az": true,
+     "height": "ground"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "hat_pirate",
+     "name": "hats",
+     "pos": [
+      4.9,
+      0.8,
+      0.1
+     ],
+     "path": [
+      [
+       0,
+       4.9,
+       0.8,
+       -140,
+       13
+      ],
+      [
+       1.25,
+       4.9,
+       0.8,
+       0,
+       0.1
+      ]
+     ]
+    },
+    {
+     "prop": "hat_king",
+     "name": "hats",
+     "pos": [
+      -5.0,
+      0.4,
+      0.1
+     ],
+     "path": [
+      [
+       0,
+       -5.0,
+       0.4,
+       -140,
+       15
+      ],
+      [
+       1.35,
+       -5.0,
+       0.4,
+       0,
+       0.1
+      ]
+     ]
+    },
+    {
+     "prop": "hat_chef",
+     "name": "hats",
+     "pos": [
+      1.5,
+      -2.6,
+      0.1
+     ],
+     "path": [
+      [
+       0,
+       1.5,
+       -2.6,
+       -140,
+       17
+      ],
+      [
+       1.5,
+       1.5,
+       -2.6,
+       0,
+       0.1
+      ]
+     ]
+    },
+    {
+     "prop": "hat_chicken",
+     "name": "hats",
+     "pos": [
+      -1.7,
+      -2.4,
+      0.1
+     ],
+     "path": [
+      [
+       0,
+       -1.7,
+       -2.4,
+       -140,
+       12
+      ],
+      [
+       1.35,
+       -1.7,
+       -2.4,
+       0,
+       0.1
+      ]
+     ]
+    },
+    {
+     "prop": "hat_king",
+     "name": "hats",
+     "pos": [
+      7.0,
+      -1.6,
+      0.1
+     ],
+     "path": [
+      [
+       0,
+       7.0,
+       -1.6,
+       -140,
+       17
+      ],
+      [
+       1.5,
+       7.0,
+       -1.6,
+       0,
+       0.1
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.8
+    ]
+   ],
+   "not_shown": {
+    "noon": "the hats are falling again"
+   }
+  },
+  {
+   "text": "So comment the job you want, before a hat picks for you.",
+   "set": "park",
+   "place": {
+    "bare": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bare",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "bare",
+     "do": "point",
+     "at": "w1",
+     "xy": [
+      0,
+      14
+     ],
+     "face": "happy"
+    },
+    {
+     "who": "bare",
+     "do": "pose",
+     "at": "w6",
+     "pose": "hips",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bare",
+     "size": "medium",
+     "az": -8,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "bare",
+     "size": "medium",
+     "az": 8,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "YOUR JOB?",
+     "over": "bare",
+     "show": "w1",
+     "z": 7.4,
+     "size": 0.5,
+     "color": "#22c55e",
+     "sfx": "ui_pop"
+    }
+   ],
+   "not_shown": {
+    "hat": "it is about to fall"
+   }
+  },
+  {
+   "text": "Hurry. Three. Two.",
+   "set": "park",
+   "place": {
+    "bare": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bare",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "bare",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "face": "terror"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bare",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "punch": "w1"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     1.0
+    ]
+   ],
+   "signs": [
+    {
+     "text": "3",
+     "over": "bare",
+     "z": 7.4,
+     "show": "w1",
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding",
+     "hide": "w2"
+    },
+    {
+     "text": "2",
+     "over": "bare",
+     "z": 7.4,
+     "show": "w2",
+     "size": 0.9,
+     "color": "#ef4444",
+     "sfx": "ding"
+    }
+   ]
+  },
+  {
+   "text": "Wait. What's that above you?",
+   "set": "park",
+   "place": {
+    "bare": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bare",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "bare",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "head.nod": -14
+     },
+     "face": "shock"
+    },
+    {
+     "who": "bare",
+     "do": "point",
+     "at": "w2",
+     "xy": [
+      0,
+      14
+     ],
+     "face": "terror"
+    },
+    {
+     "who": "bare",
+     "do": "look",
+     "at": "w3",
+     "nod": -22
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bare",
+     "size": "close",
+     "az": 0,
+     "world_az": true,
+     "punch": "w1"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Don't look up.",
+   "set": "park",
+   "place": {
+    "bare": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bare",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "bare",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "face": "terror"
+    },
+    {
+     "who": "bare",
+     "do": "face",
+     "at": "w2",
+     "face": "scream"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bare",
+     "size": "medium",
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "hat_villain",
+     "name": "villain hat",
+     "pos": [
+      0,
+      7,
+      14
+     ],
+     "path": [
+      [
+       "w0",
+       0,
+       5.0,
+       0,
+       13
+      ],
+      [
+       "w1",
+       0,
+       5.5,
+       0,
+       8.6
+      ],
+      [
+       "w2+0.35",
+       0,
+       6.5,
+       0,
+       7.0
+      ],
+      [
+       "w2+0.9",
+       0,
+       9.0,
+       0,
+       3.4
+      ],
+      [
+       "w2+2",
+       0,
+       9.0,
+       0,
+       3.4
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     1.0
+    ],
+    [
+     "thud",
+     "w2+0.9",
+     0.9
+    ]
+   ]
+  }
+ ]
+}

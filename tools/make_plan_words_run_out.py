@@ -170,4 +170,6 @@ beat("Before I turn to stone.",
      {"me": [0, 1, 0]}, [S(0, "me", "medium", 0, move="hold")], count=True, sfx=[["rise", 0, 0.8]])
 for b in P.beats[D0:D1]:
     b["look"] = "dusk"
+for i in (21, 31):                    # the spoken countdown must match the numbers on screen
+    by_index(P.beats[i])
 P.write()

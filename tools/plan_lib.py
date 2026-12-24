@@ -1,5 +1,6 @@
 """Shared helpers for the plan writers. Camera sits at +y; the picture's right is -x; yaw 0 faces the camera."""
 import json
+import re
 
 
 def S(at, on, size="medium", az=0, **kw):
@@ -28,6 +29,11 @@ def turn(who, yaw, at):
 
 def spot(x, y, yaw=0):
     return dict(x=x, y=y, yaw=yaw)
+
+
+def by_index(b):
+    """The engine counts words from w0. A beat written with "w1" = first word is moved one word earlier."""
+    b.update(json.loads(re.sub(r'"w(\d+)', lambda m: '"w%d' % max(0, int(m.group(1)) - 1), json.dumps(b))))
 
 
 class Plan:
