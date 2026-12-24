@@ -415,7 +415,7 @@ index 5d795e3..6199a76 100644
          if pr.get("prop"):                           # prop library: {"prop": "cookie_jar", "on": "dining_table", "x"}
              if pr.get("on"):
 diff --git a/bounce/tools/vo_prep.py b/bounce/tools/vo_prep.py
-index 810315b..e379551 100644
+index 810315b..fa87dc8 100644
 --- a/bounce/tools/vo_prep.py
 +++ b/bounce/tools/vo_prep.py
 @@ -23,6 +23,7 @@ maxp = float(sys.argv[4]) if len(sys.argv) > 4 else 0.22
@@ -426,7 +426,7 @@ index 810315b..e379551 100644
  
  
  def read(path, sr):
-@@ -47,7 +48,7 @@ speed = min(1.25, max(1.0, d0 / target))
+@@ -47,16 +48,17 @@ speed = min(1.25, max(1.0, d0 / target))
  tight = os.path.join(A, "_tight.wav")
  write(tight, a, SR)
  out48 = os.path.join(A, "vo.wav")
@@ -435,3 +435,16 @@ index 810315b..e379551 100644
                  "-ac", "1", out48], check=True)
  a = read(out48, SR)
  dur = len(a) / SR
+ toks = open(script, encoding="utf8").read().split()
+ align = N.aligner()
+-T = align(a, toks)
+-T = N.fill(T, toks, dur)
++speech = a[: int(len(a) - (TAIL - 0.05) * SR)]          # the silent tail confuses the aligner: the last word came out late
++T = align(speech, toks)
++T = N.fill(T, toks, dur - TAIL)
+ json.dump(dict(words=toks, times=[[round(s, 3), round(e, 3)] for s, e in T], duration=round(dur, 3)),
+           open(os.path.join(clip, "timings.json"), "w"), indent=0)
+-miss = sum(1 for x in align(a, toks) if x is None)
++miss = sum(1 for x in align(speech, toks) if x is None)
+ print("raw %.1fs  tidy %.1fs  speed %.3f  final %.1fs  words %d  unaligned %d" % (
+     len(read(raw, SR)) / SR, d0, speed, dur, len(toks), miss))
