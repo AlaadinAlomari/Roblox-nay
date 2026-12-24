@@ -74,3 +74,11 @@ Everything is in `videos/words_run_out/`. `tools/make_plan_words_run_out.py` wri
 real: it counts the words left in the narration and reaches 0 on the last one, so any script change needs the plan rewritten.
 The engine patch also adds the `stone` verb and `statues` (people turn to stone from the feet up), the `note` prop,
 counter signs (`tick`), and sitting from the first frame (`already`).
+
+## Video: "Missed the Photo" (59 s)
+
+Everything is in `videos/missed_the_photo/`. `tools/make_plan_missed_the_photo.py` writes the plan. The town photo is a real
+render of the town (`town_photo_plan.json`); `tools/make_town_photo.py` cuts it out and draws Cherry in with a marker. Copy
+`town_photo/*.jpg` into the engine's `assets/generated/` before rendering.
+The engine patch also adds the `fade` verb and `faded` (people break into glowing cells from the feet up), `wear`
+(the mustache), the `home_kitchen` set, and the photo, school door, desk, plate and midnight clock props.

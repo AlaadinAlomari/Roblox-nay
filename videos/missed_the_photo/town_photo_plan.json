@@ -1,0 +1,153 @@
+{
+ "cast": {
+  "mayor": "mayor",
+  "mom": "mom",
+  "grandma": "grandma",
+  "theo": "theo",
+  "lily": "lily",
+  "nora": "nora",
+  "kai": "kai"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "text": "thumb",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     8.0,
+     -1.4,
+     -4
+    ],
+    "mom": [
+     1.9,
+     0.9,
+     -2
+    ],
+    "grandma": [
+     5.0,
+     0.9,
+     -4
+    ],
+    "theo": [
+     -5.0,
+     0.9,
+     5
+    ],
+    "lily": [
+     -7.8,
+     0.9,
+     6
+    ],
+    "nora": [
+     3.4,
+     -2.2,
+     0
+    ],
+    "kai": [
+     -6.4,
+     -2.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "larm.raise": 72,
+      "larm.swing": 0,
+      "head.tilt": -6
+     },
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": 0,
+     "pose": "wave",
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": 0,
+     "pose": "hips",
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "theo",
+      "grandma",
+      "lily"
+     ],
+     "size": "wide",
+     "az": 0,
+     "world_az": true
+    }
+   ]
+  }
+ ]
+}

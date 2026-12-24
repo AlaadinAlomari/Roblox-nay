@@ -1,0 +1,74 @@
+{
+ "cast": {
+  "me": "cherry",
+  "mom": "mom"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "text": "thumb",
+   "set": "school_front",
+   "look": "dusk",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "me": [
+     -1.5,
+     1.6,
+     10
+    ],
+    "mom": [
+     2.0,
+     -0.2,
+     -28
+    ]
+   },
+   "faded": {
+    "me": 0.5
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "face": "scream",
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "shrug",
+     "face": "neutral",
+     "keep": true
+    }
+   ],
+   "signs": [
+    {
+     "text": "WHO?",
+     "over": "mom",
+     "show": 0,
+     "z": 7.3,
+     "size": 0.85,
+     "color": "#ef4444",
+     "sfx": ""
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "mom"
+     ],
+     "size": "medium",
+     "az": 0,
+     "world_az": true
+    }
+   ]
+  }
+ ]
+}

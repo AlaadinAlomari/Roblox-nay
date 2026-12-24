@@ -12,7 +12,7 @@ index 78892b2..8d5fcca 100644
          raise RuntimeError("Microsoft sent back an empty voice file")
      return path
 diff --git a/bounce/core/anim.py b/bounce/core/anim.py
-index c747333..61575e9 100644
+index c747333..8bdc7c8 100644
 --- a/bounce/core/anim.py
 +++ b/bounce/core/anim.py
 @@ -596,6 +596,25 @@ def shake(t0, dur=0.3, amp=0.25, freq=22.0, roll=1.5):
@@ -41,7 +41,7 @@ index c747333..61575e9 100644
  class Scene:
      def __init__(self, name="scene", duration=4.0, set_name="baseplate"):
          self.name = name
-@@ -647,13 +666,16 @@ class Scene:
+@@ -647,13 +666,23 @@ class Scene:
              fr = dict(t=round(t, 5), actors={}, cam=self.camera_at(t).sample(t),
                        cut=sum(1 for tt, _c in self.cuts if tt <= t + 1e-9))
              for a in self.actors:
@@ -57,14 +57,31 @@ index c747333..61575e9 100644
 +                    face=a.face_at(tf), vis=a.visible_at(t))
 +                if stone > 0:
 +                    fr["actors"][a.name]["stone"] = round(stone, 4)
++                if getattr(a, "fade_keys", None):                     # fading out of existence (plan_story.fade_to)
++                    g = 0.0
++                    for (t0, val, dur) in sorted(a.fade_keys):
++                        if t < t0:
++                            break
++                        g = val if t >= t0 + dur else g + (val - g) * (t - t0) / dur
++                    fr["actors"][a.name]["fade"] = round(g, 4)
                  if getattr(a, "girth_keys", None):                    # belly size 0..1 (plan_story sink/girth)
                      g = 0.0
                      for (t0, val, dur) in sorted(a.girth_keys):
+@@ -682,7 +711,8 @@ class Scene:
+         return dict(name=self.name, fps=fps, set=self.set, frames=frames, **extra, joint_order=JOINT_ORDER,
+                     actors={a.name: a.avatar for a in self.actors},
+                     captions=self.captions, effects=self.effects, props=self.props, events=self.events(),
+-                    held={a.name: a.held for a in self.actors if getattr(a, "held", None)})
++                    held={a.name: a.held for a in self.actors if getattr(a, "held", None)},
++                    wear=getattr(self, "wear", None) or {})
+ 
+     def collisions(self, fps=12, shrink=0.35, min_overlap=0.25, skip_extras=True):
+         """Body-overlap check: pairs of visible actors whose posed boxes (shrunk by `shrink` studs) overlap by more
 diff --git a/bounce/core/propinfo.py b/bounce/core/propinfo.py
-index 505fd48..7d69151 100644
+index 505fd48..e7e8ab0 100644
 --- a/bounce/core/propinfo.py
 +++ b/bounce/core/propinfo.py
-@@ -50,6 +50,16 @@ PROPS = {
+@@ -50,6 +50,23 @@ PROPS = {
      "mailbag":      dict(size=(1.5, 0.6, 1.4), hand=True),
      "microphone":   dict(size=(1.2, 1.2, 4.9)),
      "soccer_ball":  dict(size=(1.3, 1.3, 1.3)),
@@ -76,13 +93,20 @@ index 505fd48..7d69151 100644
 +    "dollar_bill":  dict(size=(1.7, 0.2, 0.9)),
 +    "note":         dict(size=(1.5, 0.1, 1.7), hand=True),
 +    "crumb":        dict(size=(0.5, 0.5, 0.35)),
++    "town_clock_1159": dict(size=(4.6, 1.2, 9.6)),
++    "town_clock_1200": dict(size=(4.6, 1.2, 9.6)),
++    "mustache":     dict(size=(0.9, 0.2, 0.3)),
++    "school_desk":  dict(size=(2.8, 1.8, 2.8)),
++    "school_door":  dict(size=(14.0, 1.0, 9.0)),
++    "one_plate":    dict(size=(2.4, 1.7, 0.2)),
++    **{"town_photo_%d" % n: dict(size=(8.7, 1.0, 7.8)) for n in range(5)},
 +    "sky_portal":   dict(size=(9.0, 9.0, 0.6)),
 +    "cherry_hat":   dict(size=(1.3, 1.3, 1.9)),
      "cereal_bowl":  dict(size=(1.6, 1.6, 0.7)),
      "wedding_arch": dict(size=(8.0, 1.0, 7.8)),
      "rocking_chair": dict(size=(2.2, 2.8, 4.0)),
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..2bfe0e6 100644
+index 22d0662..ec7b73e 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
 @@ -80,6 +80,9 @@ try:
@@ -95,7 +119,7 @@ index 22d0662..2bfe0e6 100644
  scene.view_settings.view_transform = "Standard"
  scene.view_settings.look = "None"
  scene.view_settings.exposure = 0.0
-@@ -332,6 +335,78 @@ def _bug_update(name, st, vis, t_now):
+@@ -332,6 +335,151 @@ def _bug_update(name, st, vis, t_now):
              o.hide_render = (not vis) or w <= 0.02
  
  
@@ -171,10 +195,83 @@ index 22d0662..2bfe0e6 100644
 +        _stone_kit(aname, rig)
 +
 +
++# fade (baked "fade" 0..1): the body breaks into little glowing cells from the feet up and vanishes
++FADES = {}
++
++
++def _fade_kit(aname, rig):
++    levels, done = [], {}
++    for ob in rig["collection"].objects:
++        for slot in ob.material_slots:
++            m = slot.material
++            if m is None or not m.node_tree:
++                continue
++            if m.name not in done:
++                c = m.copy()
++                nt = c.node_tree
++                out = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL" and n.is_active_output), None)
++                if out is None or not out.inputs["Surface"].links:
++                    done[m.name] = m
++                    continue
++                N, L = nt.nodes.new, nt.links.new
++
++                def math_(op, a, b, clamp=False):
++                    n = N("ShaderNodeMath")
++                    n.operation, n.use_clamp = op, clamp
++                    for sock, v in zip(n.inputs, (a, b)):
++                        if isinstance(v, (int, float)):
++                            sock.default_value = v
++                        else:
++                            L(v, sock)
++                    return n.outputs[0]
++                src = out.inputs["Surface"].links[0].from_socket
++                geo, sep, tc = N("ShaderNodeNewGeometry"), N("ShaderNodeSeparateXYZ"), N("ShaderNodeTexCoord")
++                L(geo.outputs["Position"], sep.inputs[0])
++                snap = N("ShaderNodeVectorMath"); snap.operation = "SNAP"
++                off = N("ShaderNodeVectorMath"); off.operation = "ADD"           # no cell border right on a flat face
++                L(tc.outputs["Object"], off.inputs[0]); off.inputs[1].default_value = (0.0371, 0.0413, 0.0297)
++                L(off.outputs[0], snap.inputs[0]); snap.inputs[1].default_value = (0.23, 0.23, 0.23)
++                rnd = N("ShaderNodeTexWhiteNoise"); rnd.noise_dimensions = "3D"
++                L(snap.outputs[0], rnd.inputs["Vector"])
++                lev = N("ShaderNodeValue"); lev.outputs[0].default_value = -99.0
++                gone = math_("MINIMUM", math_("DIVIDE", math_("SUBTRACT", lev.outputs[0], sep.outputs["Z"]), 1.1, True), 0.93)
++                lost = math_("LESS_THAN", rnd.outputs["Value"], gone)
++                rim = math_("MULTIPLY", math_("LESS_THAN", rnd.outputs["Value"], math_("ADD", gone, 0.16)), math_("GREATER_THAN", gone, 0.02))
++                glow, clear = N("ShaderNodeEmission"), N("ShaderNodeBsdfTransparent")
++                glow.inputs["Color"].default_value = (0.25, 0.85, 1.0, 1)
++                glow.inputs["Strength"].default_value = 1.6
++                m1, m2 = N("ShaderNodeMixShader"), N("ShaderNodeMixShader")
++                L(rim, m1.inputs[0]); L(src, m1.inputs[1]); L(glow.outputs[0], m1.inputs[2])
++                L(lost, m2.inputs[0]); L(m1.outputs[0], m2.inputs[1]); L(clear.outputs[0], m2.inputs[2])
++                L(m2.outputs[0], out.inputs["Surface"])
++                levels.append(lev.outputs[0])
++                done[m.name] = c
++            slot.material = done[m.name]
++    FADES[aname] = levels
++
++
++for aname, rig in rigs.items():
++    if any(fr["actors"].get(aname, {}).get("fade", 0) > 0 for fr in frames):
++        _fade_kit(aname, rig)
++
++
++# "wear": {"me": "mustache"}: a prop-library piece on the front of the head
++for aname, kind in (data.get("wear") or {}).items():
++    import proplib
++    head = rigs[aname]["parts"]["Head"]
++    bb = [tuple(c) for c in head.bound_box]
++    lo, hi = [min(c[i] for c in bb) for i in range(3)], [max(c[i] for c in bb) for i in range(3)]
++    root = proplib.build(kind, parent=head)
++    root.location = ((lo[0] + hi[0]) / 2, hi[1], lo[2] + (hi[2] - lo[2]) * 0.40)
++    for ob in [root] + list(root.children_recursive):
++        if ob.name not in rigs[aname]["collection"].objects:
++            rigs[aname]["collection"].objects.link(ob)
++
++
  # holes: anyone below the floor stands in a visible pit (dark hole + cracked rim chunks) that follows them
  HOLES = {}
  
-@@ -374,7 +449,7 @@ def _make_hole(aname):
+@@ -374,7 +522,7 @@ def _make_hole(aname):
  
  
  for aname in rigs:
@@ -183,7 +280,7 @@ index 22d0662..2bfe0e6 100644
          _make_hole(aname)
  
  GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
-@@ -581,13 +656,19 @@ def _apply_frame(scn, *_):
+@@ -581,13 +729,24 @@ def _apply_frame(scn, *_):
          if name in HOLES:
              root, objs = HOLES[name]
              depth = -st["loc"][2]
@@ -201,10 +298,15 @@ index 22d0662..2bfe0e6 100644
 +            lv = 99.0 if g >= 1 else -99.0 if g <= 0 else st["loc"][2] + 0.5 + g * 7.0
 +            for sock in STONES[name]:
 +                sock.default_value = lv
++        if name in FADES:
++            g = st.get("fade", 0.0)
++            lv = 99.0 if g >= 1 else -99.0 if g <= 0 else st["loc"][2] + 0.6 + g * 5.6
++            for sock in FADES[name]:
++                sock.default_value = lv
          if name in BUGS:
              _bug_update(name, st, vis, t_now)
          if name in BELLY:
-@@ -639,5 +720,12 @@ os.makedirs(outdir, exist_ok=True)
+@@ -639,5 +798,12 @@ os.makedirs(outdir, exist_ok=True)
  scene.render.filepath = os.path.join(outdir, "")
  scene.render.use_file_extension = True
  print("LOOK", LOOK["name"], "quality", QUALITY, "dof", "auto" if DOF == 0 else DOF)
@@ -219,10 +321,10 @@ index 22d0662..2bfe0e6 100644
 +    bpy.ops.render.render(animation=True)
  print("RENDERED", scene.frame_start, scene.frame_end, "->", outdir)
 diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
-index 87e808e..425b61b 100644
+index 87e808e..573358e 100644
 --- a/bounce/render/proplib.py
 +++ b/bounce/render/proplib.py
-@@ -606,12 +606,103 @@ def finish_ribbon(k):
+@@ -606,12 +606,188 @@ def finish_ribbon(k):
          k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
  
  
@@ -268,6 +370,14 @@ index 87e808e..425b61b 100644
 +
 +def town_clock_300(k):
 +    _town_clock(k, 3, 0)
++
++
++def town_clock_1159(k):
++    _town_clock(k, 11, 59)
++
++
++def town_clock_1200(k):
++    _town_clock(k, 12, 0)
 +
 +
 +def _shoe(k, x, col, lace):
@@ -316,6 +426,82 @@ index 87e808e..425b61b 100644
 +        k.torus(R, r, (0, 0, 0.1), col, seg=40, emit=e)
 +
 +
++def mustache(k):
++    """Worn on a face (plan "wear"): origin = middle of the upper lip, front +y."""
++    for s in (-1, 1):
++        for x, z, r in ((0.10, 0.0, 0.085), (0.2, -0.015, 0.085), (0.3, 0.0, 0.07), (0.385, 0.04, 0.055), (0.45, 0.1, 0.04)):
++            k.sphere(r, (s * x, 0.03, z), "#15100d", scale=(1.15, 0.7, 1.0), rough=0.6)
++
++
++def school_desk(k):
++    k.box((2.8, 1.8, 0.22), (0, 0, 2.5), "#c98d4b", bevel=0.06)
++    k.box((2.5, 1.5, 0.4), (0, 0, 2.2), "#6b7280", bevel=0.05)
++    for x in (-1.15, 1.15):
++        for y in (-0.65, 0.65):
++            k.cyl(0.09, 2.1, (x, y, 1.05), "#374151", sides=12)
++    k.box((0.9, 1.1, 0.18), (-0.5, 0, 2.7), "#ef4444", rot=(0, 0, 10), bevel=0.03)        # a book
++    k.cyl(0.05, 0.9, (0.7, 0.1, 2.67), "#facc15", rot=(90, 0, 25), sides=8, bevel=0.0)
++
++
++def school_door(k):
++    """A shut school door in a piece of brick wall; the window is open so a face shows through it (front +y)."""
++    brick, blue = "#b4553f", "#2563eb"
++    for s in (-1, 1):
++        k.box((5.0, 0.8, 9.0), (s * 4.5, 0, 4.5), brick, rough=0.9, bevel=0.03)
++    k.box((4.0, 0.8, 1.6), (0, 0, 8.2), brick, rough=0.9, bevel=0.03)
++    for s in (-1, 1):
++        k.box((0.25, 1.0, 7.4), (s * 1.9, 0, 3.7), "#e5e7eb")
++        k.box((0.55, 0.3, 7.2), (s * 1.5, 0, 3.6), blue)
++    k.box((4.0, 1.0, 0.25), (0, 0, 7.4), "#e5e7eb")
++    k.box((2.6, 0.3, 3.0), (0, 0, 1.5), blue)
++    k.box((2.6, 0.3, 0.9), (0, 0, 6.8), blue)
++    k.box((2.4, 0.2, 0.35), (0, 0.3, 2.6), "#d1d5db", rough=0.3)
++    k.box((3.4, 0.2, 0.9), (0, 0.45, 8.3), "#facc15", bevel=0.03)
++
++
++def one_plate(k):
++    k.cyl(0.85, 0.12, (0, 0, 0.06), "#f8fafc", sides=36, rough=0.3)
++    k.cyl(0.55, 0.05, (0, 0, 0.13), "#dbeafe", sides=36, rough=0.3)
++    k.box((0.1, 1.2, 0.05), (1.15, 0, 0.04), "#cbd5e1", rough=0.25, bevel=0.01)
++    k.box((0.1, 1.2, 0.05), (-1.15, 0, 0.04), "#cbd5e1", rough=0.25, bevel=0.01)
++
++
++def _town_photo(k, img):
++    """The big framed town photo on a stand (assets/generated/<img>.jpg), front +y."""
++    import os
++    W, H, zc = 7.8, 5.2, 4.7
++    k.box((W + 0.9, 0.3, H + 0.9), (0, -0.2, zc), "#d4a017", rough=0.35, bevel=0.1)
++    k.box((W + 0.3, 0.32, H + 0.3), (0, -0.16, zc), "#fff7e0", bevel=0.02)
++    for s in (-1, 1):
++        k.box((0.35, 0.35, 2.0), (s * 3.0, -0.3, 1.0), "#7c4a1e")
++        k.box((0.5, 2.2, 0.25), (s * 3.0, -0.3, 0.12), "#7c4a1e")
++    me = bpy.data.meshes.new(img)
++    me.from_pydata([(W / 2, 0.03, zc - H / 2), (-W / 2, 0.03, zc - H / 2), (-W / 2, 0.03, zc + H / 2), (W / 2, 0.03, zc + H / 2)], [], [(0, 1, 2, 3)])
++    uv = me.uv_layers.new(name="uv")
++    for i, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
++        uv.data[i].uv = c
++    m = S.mat("photo_" + img, "#ffffff", 0.6)
++    nt = m.node_tree
++    tex = nt.nodes.new("ShaderNodeTexImage")
++    tex.image = bpy.data.images.load(os.path.join(S.ROOT, "assets", "generated", img + ".jpg"), check_existing=True)
++    bs = nt.nodes["Principled BSDF"]
++    nt.links.new(tex.outputs[0], bs.inputs["Base Color"])
++    nt.links.new(tex.outputs[0], bs.inputs["Emission Color"])
++    bs.inputs["Emission Strength"].default_value = 0.35
++    me.materials.append(m)
++    ob = bpy.data.objects.new(img, me)
++    bpy.context.scene.collection.objects.link(ob)
++    ob.parent = k.root
++
++
++def _photo_builder(n):
++    return lambda k: _town_photo(k, "town_photo_%d" % n)
++
++
++for _n in range(5):                                  # 0 = the gap, 1 hat, 2 bow, 3 smile, 4 mustache
++    globals()["town_photo_%d" % _n] = _photo_builder(_n)
++
++
  BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
      "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
      "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
@@ -323,10 +509,85 @@ index 87e808e..425b61b 100644
      "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
 -    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
 +    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cherry_hat "
-+    "town_clock_258 town_clock_259 town_clock_300 shoe_pair one_shoe note dollar_bill crumb sky_portal").split()}
++    "mustache school_desk school_door one_plate town_photo_0 town_photo_1 town_photo_2 town_photo_3 town_photo_4 "
++    "town_clock_1159 town_clock_1200 town_clock_258 town_clock_259 town_clock_300 shoe_pair one_shoe note dollar_bill crumb sky_portal").split()}
  
  
  def build(name, parent=None):
+diff --git a/bounce/render/setlib/home_kitchen.json b/bounce/render/setlib/home_kitchen.json
+new file mode 100644
+index 0000000..c3046f1
+--- /dev/null
++++ b/bounce/render/setlib/home_kitchen.json
+@@ -0,0 +1 @@
++{"use": "home kitchen, family table, dinner for two, breakfast", "look": "room", "surface": "wood", "ambience": null, "stage": [-10, -8, 10, 6], "lanes": [], "spots": []}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/home_kitchen.py b/bounce/render/setlib/home_kitchen.py
+new file mode 100644
+index 0000000..c5a054c
+--- /dev/null
++++ b/bounce/render/setlib/home_kitchen.py
+@@ -0,0 +1,60 @@
++"""home_kitchen: a cosy family kitchen with an empty round-the-corner table for two (saved set; metadata in
++home_kitchen.json). Put plates on it with props at z 3.0, table centre (0, -1.5). All walls are cutaways.
++"""
++import math
++
++import sets as S
++import sets_school as K
++from sets import Batch, mat, emit_mat, _noise_mat, plane, cutaway
++
++
++def build(rng, lk):
++    X0, X1, Y0, Y1, H = -18.0, 18.0, -13.0, 11.0, 11.0
++    planks = _noise_mat("hk_planks", "#a8683a", "#96592f", scale=6.0, rough=0.5, bump=0.1, detail=2)
++    plane("hk_floor", X0 - 30, Y0 - 30, X1 + 30, Y1 + 30, 0.0, planks)
++    wall, wain = mat("hk_wall", "#cfe8f3", 0.8), mat("hk_wain", "#f1f5f9", 0.6)
++    trim = mat("trim", "#fff8ec", 0.5)
++    sky = emit_mat("hk_window", "#ff9a62", 1.5)
++
++    def wall_group(name, center, size, p, n, extra=None):
++        B = Batch(name)
++        cx, cy = center
++        B.box((cx, cy, 2.0), (size[0], size[1], 4.0), wain)
++        B.box((cx, cy, 4.0 + (H - 4.0) / 2), (size[0], size[1], H - 4.0), wall)
++        if extra:
++            extra(B)
++        cutaway(B.build(), p, n)
++
++    def back(B):                                    # windows with autumn light, garland, pictures
++        for x in (-11.0, 0.0, 11.0):
++            B.box((x, Y0 + 0.3, 6.0), (5.4, 0.2, 4.8), trim)
++            B.box((x, Y0 + 0.42, 6.0), (4.8, 0.1, 4.2), sky)
++            B.box((x, Y0 + 0.5, 6.0), (0.2, 0.1, 4.2), trim)
++
++    def right(B):                                   # kitchen counter + cabinets on x = +X1
++        B.box((X1 - 1.5, 3.0, 1.7), (3.0, 12.0, 3.4), mat("cabinet", "#6b8f71", 0.6))
++        B.box((X1 - 1.5, 3.0, 3.5), (3.2, 12.2, 0.3), mat("counter_top", "#efe7da", 0.3))
++        B.box((X1 - 0.6, 3.0, 7.6), (1.2, 12.0, 3.0), mat("cabinet", "#6b8f71", 0.6))
++        B.box((X1 - 1.2, -1.0, 3.9), (1.0, 1.6, 0.5), mat("cutboard", "#c58a50", 0.6))
++
++    wall_group("hk_back", (0, Y0 - 0.25), (X1 - X0, 0.5), (0, Y0, 0), (0, 1, 0), back)
++    wall_group("hk_front", (0, Y1 + 0.25), (X1 - X0, 0.5), (0, Y1, 0), (0, -1, 0))
++    wall_group("hk_left", (X0 - 0.25, (Y0 + Y1) / 2), (0.5, Y1 - Y0), (X0, 0, 0), (1, 0, 0))
++    wall_group("hk_right", (X1 + 0.25, (Y0 + Y1) / 2), (0.5, Y1 - Y0), (X1 - 3.2, 0, 0), (-1, 0, 0), right)
++    T = Batch("hk_table")
++    wood, seat = mat("hk_wood", "#c98d4b", 0.5), mat("hk_seat", "#ef4444", 0.6)
++    T.box((0, -1.5, 2.8), (8.0, 4.0, 0.35), wood)
++    for x in (-3.5, 3.5):
++        for y in (-3.0, 0.0):
++            T.box((x, y, 1.3), (0.4, 0.4, 2.6), wood)
++    for x in (-2.2, 2.2):                                                    # two chairs behind the table
++        T.box((x, -4.6, 1.5), (1.8, 1.6, 0.3), seat)
++        T.box((x, -5.3, 3.0), (1.8, 0.3, 2.8), wood)
++    T.build()
++    S.point((0, -1.5, 8.0), "#ffcf8a", 200.0, 1.0)
++    C = Batch("hk_ceiling")
++    C.box((0, 0, H + 0.2), (X1 - X0 + 60, Y1 - Y0 + 60, 0.4), mat("ceiling", "#fbf6ee", 0.8))
++    C.cone((0, -1.5, H - 0.6), 1.6, 0.5, 0.6, emit_mat("hk_lamp", "#ffe0a8", 4.0), sides=16)
++    cutaway(C.build(shadows=False), (0, 0, H), (0, 0, -1))
++    K.area_light((0, 0.0, H - 0.4), (8.0, 8.0), 850.0, "#ffe8cc", shadow=True, square=True)
++    K.area_light((0, Y0 + 1.0, 6.0), (30.0, 5.0), 400.0, "#ffd9a0", shadow=False, rot=(math.radians(90), 0, 0))
 diff --git a/bounce/render/sets.py b/bounce/render/sets.py
 index 07ab880..4cb2bb9 100644
 --- a/bounce/render/sets.py
@@ -347,10 +608,10 @@ index 07ab880..4cb2bb9 100644
          root.keyframe_insert("scale", frame=int(round(tt * fps)) + 1)
      return root
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..6199a76 100644
+index 5d795e3..68ac986 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
-@@ -383,6 +383,13 @@ def bug_to(a, t, stage, dur=0.6):
+@@ -383,6 +383,20 @@ def bug_to(a, t, stage, dur=0.6):
      a.bug_keys.append((t, max(0.0, min(3.0, stage)), dur))
  
  
@@ -361,10 +622,17 @@ index 5d795e3..6199a76 100644
 +    a.stone_keys.append((t, max(0.0, min(1.0, val)), dur))
 +
 +
++def fade_to(a, t, val, dur=0.6):
++    """Fading out of existence: a.fade_keys [(t, 0..1, dur)] -> baked "fade" (the body breaks into cells from the feet up)."""
++    if not hasattr(a, "fade_keys"):
++        a.fade_keys = [(0.0, getattr(a, "fade_start", 0.0), 0.0)]
++    a.fade_keys.append((t, max(0.0, min(1.0, val)), dur))
++
++
  def _fly_layer(a):
      """Additive root.z layer from a.fly_keys [(t, height, dur)]: eased take-off/landing, a buzz bob in the air."""
      if getattr(a, "_fly_on", False):
-@@ -474,6 +481,10 @@ def build_beat(plan, i):
+@@ -474,6 +488,15 @@ def build_beat(plan, i):
          if name in actors:
              actors[name].bug_start = float(st)
              bug_to(actors[name], 0.0, float(st), 0.0)
@@ -372,10 +640,15 @@ index 5d795e3..6199a76 100644
 +        if name in actors:
 +            actors[name].stone_start = 1.0
 +            stone_to(actors[name], 0.0, 1.0, 0.0)
++    for name, g in (b.get("faded") or {}).items():      # "faded": {"me": 0.4} = already gone up to there at the start
++        if name in actors:
++            actors[name].fade_start = float(g)
++            fade_to(actors[name], 0.0, float(g), 0.0)
++    S.wear = {k: v for k, v in (b.get("wear") or {}).items() if k in actors}        # "wear": {"me": "mustache"}
      for name, h in (b.get("flying") or {}).items():     # "flying": {"fogg": 5} = starts the beat in the air
          if name in actors:
              actors[name].fly_start = float(h)
-@@ -618,6 +629,8 @@ def build_beat(plan, i):
+@@ -618,6 +641,8 @@ def build_beat(plan, i):
          elif verb == "loop":                         # repeated arm motion: scrub / stir / sharpen
              A.loop(a, t, at(d["until"]) if "until" in d else dur, kind=d.get("kind", "scrub"))
          elif verb == "sit":                          # {"on": "chair2" | "bench1" | "bed" | "swing1" | "floor", "h"}
@@ -384,7 +657,7 @@ index 5d795e3..6199a76 100644
              on = d.get("on", "floor")
              if on == "floor":
                  st_ = dict(h=0.0)
-@@ -685,6 +698,17 @@ def build_beat(plan, i):
+@@ -685,6 +710,23 @@ def build_beat(plan, i):
                  S.effect(t, "sfx", name="boing" if st_ < 3 else "whoosh", gain=0.6)
                  S.effect(t, "sparkle", pos=(px, py, 5.2 if st_ < 3 else 3.5), n=2, area=0.8)
              reactions.append((t, a))
@@ -399,10 +672,16 @@ index 5d795e3..6199a76 100644
 +                S.effect(t, "sparkle", pos=(px, py, 3.0), n=5, area=1.6)
 +                S.effect(t, "sfx", name="sparkle", gain=0.7)
 +            reactions.append((t, a))
++        elif verb == "fade":                         # {"to": 0..1 (0.25 feet, 0.45 legs, 1 all gone), "dur", "sfx"}
++            to = float(d.get("to", 1))
++            fade_to(a, t, to, d.get("dur", 0.6))
++            if d.get("sfx", "sparkle"):
++                S.effect(t, "sfx", name=d.get("sfx", "sparkle"), gain=0.45)
++            reactions.append((t, a))
          elif verb == "cure":                         # drawn cootie shot: spots/antennae/wings gone, lands
              bug_to(a, t, 0.0, 0.15)
              if getattr(a, "fly_keys", None):
-@@ -800,8 +824,9 @@ def build_beat(plan, i):
+@@ -800,8 +842,9 @@ def build_beat(plan, i):
          if "hide" in sg:
              vis.append([at(sg["hide"]), False])
          S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
